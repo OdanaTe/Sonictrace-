@@ -4,8 +4,8 @@ A small research prototype that asks: can aircraft Doppler signatures be found
 in the sound of ordinary video recordings?
 
 **Status: Phase 1 (audio pipeline).** It finds tonal traces and describes their
-shape. It does not identify aircraft. On three real recordings it detected no
-aircraft and gave eight false `falling` traces
+shape. It does not identify aircraft. Across four real recordings, manual review
+found one candidate propeller fly-by and eight false `falling` traces
 ([results](docs/REAL_AUDIO.md)). It has **not** been run on the benchmark.
 
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
