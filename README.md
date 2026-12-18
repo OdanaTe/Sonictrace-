@@ -1,0 +1,103 @@
+# SonicTrace
+
+A small research prototype that asks: can aircraft Doppler signatures be found
+in the sound of ordinary video recordings?
+
+**Status: Phase 1 (audio pipeline).** It finds tonal traces and describes their
+shape. It does not identify aircraft, and it has only been tested on synthetic
+audio so far. It has **not** been run on the benchmark recording.
+
+## Setup
+
+Needs Python 3.11+ and [FFmpeg](https://ffmpeg.org) on your PATH.
+
+```
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Use
+
+```
+python -m sonictrace demo                                  # synthetic example
+python -m sonictrace analyze video.mp4 --out outputs/run1  # your own file
+python -m pytest                                           # tests
+python -m scripts.measure_synthetic                        # error rates, ~2 min
+```
+
+| Output | Content |
+|---|---|
+| `overview.png` | spectrogram, without and with the candidate traces |
+| `falling.png` | close-ups of up to six falling traces, if there are any |
+| `traces.csv` | time, frequency and SNR of every trace point |
+| `report.json` | trace summaries, settings, versions, SHA-256 of the input |
+| `audio.wav` | the extracted audio |
+
+Useful options: `--window 1` for close, fast passes, `--channel 0` for one
+stereo channel, `--peak-snr 7` for fainter signals at the cost of more false
+traces. `python -m sonictrace analyze -h` lists them all.
+
+## How it works
+
+1. **`audio.py`**: FFmpeg converts the first audio stream to mono float WAV at
+   2 kHz. Gaps are padded so that audio time equals video time.
+2. **`spectrogram.py`**: 2 s Hann windows every 0.25 s, 20-500 Hz. Each cell is
+   divided by a local noise floor (running median over 15 Hz).
+3. **`traces.py`**: peaks above 8 dB are linked when they continue a track's
+   recent slope. Traces must last 10 s with peaks in 60% of frames.
+4. **`plots.py`**, **`cli.py`**: diagnostics and commands.
+
+`synthetic.py` makes test fly-bys from sound travel time alone, without using a
+Doppler formula, so it can serve as an independent check on one.
+
+### What a trace means
+
+Every trace is a *candidate*. Its shape (`falling`, `stationary`, `rising` or
+`irregular`) is measured; calling it an aircraft would be a hypothesis that
+this phase does not test.
+
+## Measured performance (synthetic only)
+
+A single tone in white noise, 20 random fly-bys per cell. C/N0 is tone power
+over noise density at closest approach. "Detected" means a falling trace covers
+at least half of the 40 s around closest approach.
+
+| C/N0 | 500 m | 1500 m | 3000 m |
+|---|---|---|---|
+| 6 dB-Hz | 0% | 0% | 0% |
+| 9 dB-Hz | 0% | 25% | 85% |
+| 12 dB-Hz | 15% | 100% | 100% |
+| 15 dB-Hz | 40% | 100% | 100% |
+| 18 dB-Hz | 95% | 100% | 100% |
+| 24 dB-Hz | 100% | 100% | 100% |
+
+Distance looks helpful only because C/N0 is fixed at closest approach: a close
+aircraft fades faster either side of it and its pitch changes faster. In
+reality a distant aircraft is also quieter.
+
+- **Frequency error:** 0.02-0.15 Hz RMS, counting only points already within
+  1.5 Hz of the true curve.
+- **False traces in noise:** none in 180 minutes of white noise.
+- **Look-alikes:** a car passing at 14 m/s, 60 m away, and an engine slowing
+  down **both produce `falling` traces**. These are real false positives.
+
+## Limitations
+
+- Real background sound (wind, traffic, speech, codecs) is not white, so expect
+  worse results than above. Real-world error rates are unknown.
+- One fly-by can be split into several traces; harmonics are not yet grouped.
+- The 2 s window blurs fast pitch changes, which costs sensitivity near the
+  closest approach of nearby aircraft.
+- Noise-floor estimates are less reliable within about 7 Hz of the band edges.
+- There is no calibrated per-point uncertainty yet (Phase 2).
+
+## Scope and privacy
+
+This project detects signals. It does not calculate where a recording was made,
+and that should not be added for arbitrary recordings. The only location-aware
+comparison planned is against the benchmark its creator disclosed.
+
+Recordings stay out of Git: `.gitignore` excludes common media formats.
+
+See [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
