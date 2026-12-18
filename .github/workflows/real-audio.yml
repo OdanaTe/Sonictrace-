@@ -1,0 +1,34 @@
+# Manual only: Actions tab > Real audio > Run workflow.
+# Downloads three openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
+name: Real audio
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Download licensed recordings
+        run: |
+          mkdir -p recordings
+          BASE=https://upload.wikimedia.org/wikipedia/commons
+          for f in 9/96/Jet_airliner_overhead.wav b/bb/Autos_auf_der_Bundesautobahn_23_01.ogg 5/5c/Highway_from_bridge_center.ogg; do
+            curl -fL --retry 3 -A "SonicTrace research" -o "recordings/$(basename "$f")" "$BASE/$f"
+          done
+      - run: python -m scripts.run_real_audio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-audio-results
+          path: |
+            outputs/real_audio/**/*.json
+            outputs/real_audio/**/*.csv
+            outputs/real_audio/**/*.png
