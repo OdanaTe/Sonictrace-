@@ -11,6 +11,16 @@ from scipy.signal import find_peaks
 from scipy.stats import spearmanr
 
 
+def implied_speed(start_hz, end_hz, c=343.0):
+    """Speed (m/s) of a complete straight pass with this pitch change.
+
+    A source at speed v falls from f0 c/(c - v) to f0 c/(c + v), so
+    v = c (start - end) / (start + end). A trace that covers only part of a pass
+    gives too low a value. It is arithmetic on the trace, not proof of motion.
+    """
+    return c * (start_hz - end_hz) / (start_hz + end_hz)
+
+
 @dataclass
 class TraceSettings:
     peak_snr_db: float = 8.0      # a cell must beat this to count as a peak
@@ -64,6 +74,7 @@ class Trace:
             "duration_s": round(self.duration_s, 3),
             "start_hz": round(self.start_hz, 3),
             "end_hz": round(self.end_hz, 3),
+            "implied_speed_m_s": round(implied_speed(self.start_hz, self.end_hz), 1),
             "median_snr_db": round(float(np.median(self.snr_db)), 2),
             "peak_snr_db": round(float(self.snr_db.max()), 2),
             "fill": round(self.fill, 3),
@@ -119,11 +130,18 @@ def find_traces(spec, settings=None):
         pairs = []
         for i, track in enumerate(active):
             if peaks.size:
-                miss = np.abs(peaks - _predict(track, t, s.predict_s))
-                pairs += [(miss[j], -len(track["t"]), i, j)
+                # A wobbling tone turns before its slope predicts, so being
+                # close to the last frequency counts as well as the forecast.
+                miss = np.minimum(
+                    np.abs(peaks - _predict(track, t, s.predict_s)),
+                    np.abs(peaks - track["f"][-1]))
+                # A track that has lost its tone must not outbid the track
+                # that is still following this one.
+                stale = (t - track["t"][-1] - spec.hop_s) / s.max_gap_s
+                pairs += [(miss[j] / s.gate_hz + stale, -len(track["t"]), i, j)
                           for j in np.flatnonzero(miss <= s.gate_hz)]
         used_tracks, used_peaks = set(), set()
-        for _, _, i, j in sorted(pairs):  # closest match first, one-to-one
+        for _, _, i, j in sorted(pairs):  # best match first, one-to-one
             if i in used_tracks or j in used_peaks:
                 continue
             used_tracks.add(i)
