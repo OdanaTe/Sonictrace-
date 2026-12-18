@@ -4,8 +4,9 @@ A small research prototype that asks: can aircraft Doppler signatures be found
 in the sound of ordinary video recordings?
 
 **Status: Phase 1 (audio pipeline).** It finds tonal traces and describes their
-shape. It does not identify aircraft, and it has only been tested on synthetic
-audio so far. It has **not** been run on the benchmark recording.
+shape. It does not identify aircraft. On three real recordings it detected no
+aircraft and gave eight false `falling` traces
+([results](docs/REAL_AUDIO.md)). It has **not** been run on the benchmark.
 
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
 
@@ -59,7 +60,7 @@ Every trace is a *candidate*. Its shape (`falling`, `stationary`, `rising` or
 `irregular`) is measured; calling it an aircraft would be a hypothesis that
 this phase does not test.
 
-## Measured performance (synthetic only)
+## Measured performance (synthetic)
 
 A single tone in white noise, 20 random fly-bys per cell. C/N0 is tone power
 over noise density at closest approach. "Detected" means a falling trace covers
@@ -68,8 +69,8 @@ at least half of the 40 s around closest approach.
 | C/N0 | 500 m | 1500 m | 3000 m |
 |---|---|---|---|
 | 6 dB-Hz | 0% | 0% | 0% |
-| 9 dB-Hz | 0% | 25% | 85% |
-| 12 dB-Hz | 15% | 100% | 100% |
+| 9 dB-Hz | 0% | 25% | 90% |
+| 12 dB-Hz | 10% | 95% | 100% |
 | 15 dB-Hz | 40% | 100% | 100% |
 | 18 dB-Hz | 95% | 100% | 100% |
 | 24 dB-Hz | 100% | 100% | 100% |
@@ -86,8 +87,8 @@ reality a distant aircraft is also quieter.
 
 ## Limitations
 
-- Real background sound (wind, traffic, speech, codecs) is not white, so expect
-  worse results than above. Real-world error rates are unknown.
+- Real background sound is not white. Three real files already gave 1.3 false
+  `falling` traces per minute, against none in white noise.
 - One fly-by can be split into several traces; harmonics are not yet grouped.
 - The 2 s window blurs fast pitch changes, which costs sensitivity near the
   closest approach of nearby aircraft.
@@ -102,5 +103,4 @@ comparison planned is against the benchmark its creator disclosed.
 
 Recordings stay out of Git: `.gitignore` excludes common media formats.
 
-See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md) for the real-recording tests (not run
-yet) and [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
+See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md) for the real-recording tests and [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.

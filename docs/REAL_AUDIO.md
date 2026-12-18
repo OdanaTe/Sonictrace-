@@ -1,21 +1,19 @@
 # Real-audio tests
 
-**Status, 18 December 2026: no real recording has been analysed yet.** None
-could be downloaded in the development environment. The test is ready to run; the
-results table below is empty on purpose.
+**Status, 19 December 2026: three real recordings analysed. No aircraft was
+detected. Eight `falling` traces were found and none is credible evidence of an
+aircraft.** The creator's benchmark has still not been run.
 
-The detector in `sonictrace/` is unchanged from commit `e77b1f5`.
+The recordings were downloaded and analysed by the "Real audio" GitHub workflow.
+Plots, reports and trace points are in [results/](results/) (current detector)
+and [results-v1/](results-v1/) (first detector).
 
-## What was attempted
+## Access
 
 | Recording | Outcome |
 |---|---|
-| Creator's benchmark, [4CxVxuMVkMc](https://youtu.be/4CxVxuMVkMc) | Not downloaded. The page shows no download link or licence, and YouTube's [terms](https://www.youtube.com/t/terms) allow downloads only where the service authorises them or with written permission. The shell could not reach YouTube either. |
-| Jet airliner overhead (aircraft) | Not downloaded. The environment's network settings refuse `upload.wikimedia.org` (HTTP 403 from the proxy). Page and licence were read in a browser. |
-| Two motorway recordings (traffic) | Same refusal. |
-
-What did run: the automated tests, including the runner's checks on synthetic
-audio. They say nothing about real-world performance.
+| Creator's benchmark, [4CxVxuMVkMc](https://youtu.be/4CxVxuMVkMc) | Not downloaded. The page shows no download link or licence, and YouTube's [terms](https://www.youtube.com/t/terms) allow downloads only where the service authorises them or with written permission. |
+| Three Wikimedia Commons files | Downloaded under their licences; SHA-1 checked |
 
 ## Recordings
 
@@ -50,32 +48,96 @@ The runner checks each file's SHA-1 against the Commons record and refuses a
 file that differs. Results go to `outputs/real_audio/`, which Git ignores, as it
 does `.wav` and `.ogg` files.
 
-## How to judge the results
+The workflow does the same on GitHub. On `claude/` branches it also commits the
+results, without audio.
 
-Decided before seeing any results:
+## Rules fixed before the first run
 
 - **Aircraft file:** a `falling` trace that overlaps the period after 20 s is a
   candidate detection. Traces entirely before 20 s are not the aircraft.
 - **Air conditioner:** steady buzzing should appear as `stationary` traces.
 - **Traffic files:** every `falling` trace is a false positive for aircraft.
-  Cars do cause real Doppler shifts, so some are likely.
 
-**A miss on the aircraft file would not show that the method fails.** Jets make
-mostly broadband noise, while this method relies on the steady tones of
-propellers. A propeller recording would be a fairer positive test. With one
-aircraft file and two controls, no error rate can be estimated either.
+**The first rule was badly written.** Four traces in the current run meet it, but
+all start at 1 s, about 20 s before the aircraft is heard. They were there
+already, so we count them as false positives. A better rule for future files: the
+trace must also *start* after the sound does.
 
 ## Results
 
-| Recording | Analysed | Falling | Stationary | Other |
-|---|---|---|---|---|
-| Jet airliner overhead | no | - | - | - |
-| Autobahn 23 | no | - | - | - |
-| Highway from bridge | no | - | - | - |
+| Recording | Length | Traces | Falling | Stationary | Other |
+|---|---|---|---|---|---|
+| Jet airliner overhead | 99.8 s | 20 | 5 | 11 | 4 |
+| Autobahn 23 | 70.2 s | 1 | 1 | 0 | 0 |
+| Highway from bridge | 194.6 s | 13 | 2 | 7 | 4 |
+
+### Aircraft file: missed
+
+- No trace follows the aircraft. What can be seen is indirect: the machine tones
+  fade at about 30 s and return after about 60 s, which fits broadband jet noise
+  covering them (an interpretation, not a measurement).
+- The five `falling` traces drift down by similar proportions and wobble
+  together. That points to one machine changing speed, probably the air
+  conditioner the author mentions.
+- A miss was expected, since jets make mostly broadband noise. It says little
+  about propeller aircraft.
+
+### False positives
+
+- **Traffic:** 3 `falling` traces in 264.8 s, or 0.7 per minute.
+- **All files:** 8 in 364.6 s, or 1.3 per minute.
+
+Three short files cannot give a reliable rate. They do show that white-noise
+tests (none in 180 minutes) are far too optimistic.
+
+**A promising separator.** Each report now gives `implied_speed_m_s`: the speed a
+complete straight pass would need for that drop in pitch.
+
+| Source | Implied speed |
+|---|---|
+| All 8 false positives here | 2.5-5.8 m/s |
+| Simulated fly-bys (50-90 m/s, 12-24 dB-Hz) | 169 of the 170 that gave a `falling` trace had one at 10 m/s or more |
+
+It is reported, not used as a filter. A threshold chosen on these files would
+need testing on others, fragments of real passes also score low, and fast road
+traffic can exceed it.
+
+### Fragmentation
+
+Counted by `scripts/run_real_audio.py`: *continued* pairs (one trace ends, another
+starts within 5 s and 2 Hz) and *parallel* pairs (two run together under 3 Hz
+apart).
+
+| Recording | First detector | Current detector |
+|---|---|---|
+| Jet airliner overhead | 1 continued, 6 parallel | 0 continued, 3 parallel |
+| Autobahn 23 | 0, 0 | 0, 0 |
+| Highway from bridge | 0 continued, 1 parallel | 0 continued, 1 parallel |
+
+The unsteady 200 Hz tone between 66 and 98 s is still only partly followed
+(75-91 s), so fragmentation is reduced, not solved.
+
+## Faults found and fixed
+
+Both were seen in these files, then reproduced with synthetic signals in
+`tests/test_tracking_regressions.py`.
+
+1. **Wobbling tones were dropped.** The tracker extrapolated the recent slope and
+   overshot at each turn. It now also accepts a peak close to the last frequency.
+   For a +/-1 Hz wobble every 4 s, the longest trace in 60 s rose from about 5 s
+   to 52 s.
+2. **A fading track could take over a neighbour** (motorway file, 23-36 s). Tracks
+   that have lost their tone now have lower priority. In 400 random cases this
+   fell from 19 to 5.
+
+Synthetic detection rates changed by no more than one case in 20 in either
+direction, and white noise still gives no false traces in 180 minutes.
+
+The number of `falling` false positives did **not** change (8 before, 8 after).
 
 ## Next steps
 
-1. Run the commands above on a computer with normal internet access and fill in
-   the table from `summary.json`.
-2. Add a propeller-aircraft recording with a clear licence.
+1. Add openly licensed propeller recordings, the fair positive test.
+2. Add more traffic, wind and machinery files, kept separate from any used to
+   choose thresholds.
 3. Ask the benchmark's creator for a file or written permission.
