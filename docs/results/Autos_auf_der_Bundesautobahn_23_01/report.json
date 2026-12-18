@@ -1,0 +1,54 @@
+{
+  "note": "Traces are candidates. Shape describes geometry and does not identify an aircraft.",
+  "input": {
+    "name": "Autos_auf_der_Bundesautobahn_23_01.ogg",
+    "sha256": "f8099dd73adbc0a85a27d3aa7e6851f3cd720bb31bb310fde4eb7f75bf7221a4",
+    "codec": "vorbis",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "start_time_s": "0.000000"
+  },
+  "settings": {
+    "rate_hz": 2000,
+    "channel": null,
+    "window_s": 2.0,
+    "hop_s": 0.25,
+    "band_hz": [
+      20.01953125,
+      500.0
+    ],
+    "traces": {
+      "peak_snr_db": 8.0,
+      "min_duration_s": 10.0,
+      "min_fill": 0.6,
+      "max_gap_s": 1.5,
+      "gate_hz": 1.0,
+      "predict_s": 2.5
+    }
+  },
+  "versions": {
+    "sonictrace": "0.1.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
+  },
+  "recording_duration_s": 70.188,
+  "traces": [
+    {
+      "id": 0,
+      "status": "candidate",
+      "shape": "falling",
+      "start_s": 54.0,
+      "end_s": 64.5,
+      "duration_s": 10.5,
+      "start_hz": 72.027,
+      "end_hz": 70.996,
+      "median_snr_db": 16.22,
+      "peak_snr_db": 25.47,
+      "fill": 0.698,
+      "steepest_fall_s": 64.5,
+      "steepest_fall_hz_per_s": -1.059
+    }
+  ]
+}
