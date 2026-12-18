@@ -100,4 +100,5 @@ comparison planned is against the benchmark its creator disclosed.
 
 Recordings stay out of Git: `.gitignore` excludes common media formats.
 
-See [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
+See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md) for the real-recording tests (not run
+yet) and [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
