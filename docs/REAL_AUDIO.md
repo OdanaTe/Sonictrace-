@@ -130,8 +130,10 @@ Both were seen in these files, then reproduced with synthetic signals in
    that have lost their tone now have lower priority. In 400 random cases this
    fell from 19 to 5.
 
-Synthetic detection rates changed by no more than one case in 20 in either
-direction, and white noise still gives no false traces in 180 minutes.
+**Cost:** very faint signals may be found slightly less often. In the simulated
+benchmark events at 9 dB-Hz, detections fell from 5 to 4 and from 4 to 3 out of 10.
+In the larger test (20 cases per setting) no rate moved by more than one case, up
+or down. White noise still gives no false traces in 180 minutes.
 
 The number of `falling` false positives did **not** change (8 before, 8 after).
 

@@ -147,9 +147,6 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 
 ## Next steps, in order
 
-0. **Owner:** on GitHub, open Settings > General > Default branch and switch from
-   `claude/sonictrace-prototype` to `main`. Until then the manual "Real audio"
-   workflow does not appear in the Actions tab.
 1. Review and merge `claude/real-audio-validation`.
 2. Find openly licensed **propeller** recordings, add them to
    `scripts/run_real_audio.py`, and fix pass rules before running. This is the
