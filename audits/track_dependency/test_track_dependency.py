@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from track_dependency import compare_tracks
+from pathlib import Path
+from track_dependency import compare_tracks, analyze_folder
 
 def trace(t,f):
     return dict(zip(t,f))
@@ -35,5 +36,13 @@ class DependencyTests(unittest.TestCase):
         b=trace(self.t,np.zeros_like(self.t))
         with self.assertRaises(ValueError):
             compare_tracks(self.a,b)
+    def test_real_positive_candidate_and_machine_control_are_both_dependent(self):
+        root=Path(__file__).with_name("fixtures")
+        for name in ("Jet_airliner_overhead","Propeller_plane_and_birds_singing"):
+            result=analyze_folder(root/name)
+            self.assertEqual(result["tracks_selected"],5)
+            self.assertEqual(result["pairs_with_sufficient_overlap"],10)
+            self.assertTrue(all(pair["detrended_pitch_correlation"]>0.85 for pair in result["pairs"]))
+        # This asserts repeatability of the snapshots, not a classification threshold.
 if __name__=="__main__":
     unittest.main()
