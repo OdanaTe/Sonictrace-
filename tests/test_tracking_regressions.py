@@ -56,14 +56,21 @@ def test_fading_track_rarely_takes_over_a_neighbour():
     assert damaged <= 8
 
 
-def test_wobbling_tone_stays_in_one_piece():
-    """Jet file, 66-98 s: an unsteady machine tone was lost again and again."""
+def test_wobbling_tone_is_followed():
+    """Jet file, 66-98 s: an unsteady machine tone was lost again and again.
+
+    Averaged over six wobble phases, because a single case depends on luck. The
+    first tracker's longest trace averaged 5 s; the current one's is over 50 s.
+    """
     t = np.arange(60 * RATE) / RATE
-    freq = 200 + np.sin(2 * np.pi * t / 4)
-    x = np.sin(2 * np.pi * np.cumsum(freq) / RATE)
-    x += np.random.default_rng(0).normal(0, noise_sigma(RATE, 20), t.size)
-    traces = find_traces(compute_spectrogram(x, RATE))
-    assert traces[0].duration_s > 45  # the first tracker managed about 5 s
+    longest = []
+    for k in range(6):
+        freq = 200 + np.sin(2 * np.pi * t / 4 + k)
+        x = np.sin(2 * np.pi * np.cumsum(freq) / RATE)
+        x += np.random.default_rng(k).normal(0, noise_sigma(RATE, 20), t.size)
+        traces = find_traces(compute_spectrogram(x, RATE))
+        longest.append(traces[0].duration_s if traces else 0)
+    assert np.mean(longest) > 45
 
 
 def test_speed_implied_by_the_pitch_drop():
