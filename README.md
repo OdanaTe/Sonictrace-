@@ -100,5 +100,4 @@ comparison planned is against the benchmark its creator disclosed.
 
 Recordings stay out of Git: `.gitignore` excludes common media formats.
 
-See [docs/PLAN.md](docs/PLAN.md) for next phases and review questions, and
-[docs/RESEARCH.md](docs/RESEARCH.md) for the original method and its replications.
+See [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
