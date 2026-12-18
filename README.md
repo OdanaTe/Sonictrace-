@@ -7,6 +7,8 @@ in the sound of ordinary video recordings?
 shape. It does not identify aircraft, and it has only been tested on synthetic
 audio so far. It has **not** been run on the benchmark recording.
 
+**Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
+
 ## Setup
 
 Needs Python 3.11+ and [FFmpeg](https://ffmpeg.org) on your PATH.
