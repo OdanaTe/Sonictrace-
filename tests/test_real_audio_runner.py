@@ -6,9 +6,13 @@ from sonictrace.cli import write_demo
 
 def test_missing_and_altered_files_are_never_analysed(tmp_path):
     (tmp_path / "Jet_airliner_overhead.wav").write_bytes(b"something else")
+    propeller = tmp_path / "Propeller_plane_and_birds_singing.ogg"
+    propeller.write_bytes(b"wrong recording")
     rows = {r["file"]: r for r in runner.run(tmp_path, tmp_path / "out")}
     assert "SHA-1" in rows["Jet_airliner_overhead.wav"]["status"]
     assert rows["Highway_from_bridge_center.ogg"]["status"] == "not run: file missing"
+    assert rows[propeller.name]["role"] == "aircraft"
+    assert "SHA-1" in rows[propeller.name]["status"]
     assert not any("traces" in r for r in rows.values())
 
 

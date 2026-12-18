@@ -1,26 +1,26 @@
 # SonicTrace handover
 
-Updated 19 December 2026 by Claude for the next developer or AI agent (ChatGPT
-included). Everything needed to continue is in this repository.
+Start here for the current validation results and remaining work.
 
 ## Status
 
 | Phase | State |
 |---|---|
-| 1. Audio pipeline | Done; run on three real recordings |
+| 1. Audio pipeline | Done; run on four real recordings |
 | 2. Signal analysis and curve fitting | Not in this repository. The owner says ChatGPT has written a Doppler fitting module; it had not been pushed when this was written |
 | 3. Physics | Straight-flight delay model and tests only; no arbitrary flight paths |
 | 4. Benchmark | **Not run.** No authorised copy of the recording |
-| 5. Validation on real audio | Started: 3 files, no aircraft detected, 8 false `falling` traces |
+| 5. Validation on real audio | 4 files, one candidate propeller fly-by, 8 false `falling` traces |
 
-**No aircraft has been detected in a real recording yet.** The one aircraft file is
-a jet, which this method is not suited to. Details:
-[docs/REAL_AUDIO.md](docs/REAL_AUDIO.md).
+**The first propeller recording passed the candidate rule.** Its five
+falling tones appear to belong to one event. Independent confirmation is
+still missing. The jet was missed. See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md).
 
 `main` contains the former branches `claude/sonictrace-prototype`,
-`claude/research-notes` and `claude/real-audio-tests`. The real-audio results, two
+`claude/research-notes` and `claude/real-audio-tests`. The original three results, two
 tracker fixes and the notebook check are on `claude/real-audio-validation`, which
-needs the owner's approval to merge.
+needs the owner's approval to merge. The fourth recording is on
+`codex/propeller-validation`, based on that branch.
 
 ## Map
 
@@ -33,7 +33,7 @@ needs the owner's approval to merge.
 | `sonictrace/plots.py`, `cli.py` | Plots and commands |
 | `scripts/measure_synthetic.py` | Miss and false-alarm rates on synthetic audio |
 | `scripts/check_research_numbers.py` | Recomputes figures in the research notes |
-| `scripts/run_real_audio.py` | Analyses three checksum-verified recordings |
+| `scripts/run_real_audio.py` | Analyses four checksum-verified recordings |
 | `notebooks/SonicTrace_Colab.ipynb` | Phone-friendly upload and analysis |
 | `docs/RESEARCH.md` | Full research findings with evidence labels |
 | `docs/REAL_AUDIO.md` | Recordings, licences and pass rules |
@@ -49,7 +49,7 @@ python -m sonictrace analyze FILE --out outputs/run1
 ```
 
 **Without a computer:** tests run on every push (GitHub, Actions tab). The manual
-"Real audio" workflow downloads the three licensed files and analyses them;
+"Real audio" workflow downloads the four licensed files and analyses them;
 results appear as an artifact on the run page. The Colab notebook needs a
 read-only GitHub token because the repository is private.
 
@@ -125,6 +125,9 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 
 ## Real-audio results so far
 
+- Propeller file: manual review grouped all five falling traces as one
+  candidate. The tracker misses much of the pitch drop. Only the longest
+  trace reaches 10 m/s implied speed (11.8 m/s).
 - Jet file: aircraft missed. Five `falling` traces come from a machine that was
   running before the aircraft arrived.
 - Traffic files: 3 `falling` traces in 264.8 s, all false positives.
@@ -148,9 +151,8 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 ## Next steps, in order
 
 1. Review and merge `claude/real-audio-validation`.
-2. Find openly licensed **propeller** recordings, add them to
-   `scripts/run_real_audio.py`, and fix pass rules before running. This is the
-   most valuable next test.
+2. Review the propeller results and repeat on independently timed fly-bys.
+   Set pass rules before running and keep fresh negative controls.
 3. Bring in ChatGPT's fitting module on a feature branch. Before merging, check
    that it uses emission time, reports undelayed and heard closest approach
    separately, gives ranges for speed and distance, and recovers known values
