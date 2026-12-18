@@ -20,16 +20,9 @@
 - Reference video: https://youtu.be/UytYrhYLOKI
 - Benchmark recording: https://youtu.be/4CxVxuMVkMc
 
-YouTube asked for a sign-in from the development environment. **Neither video
-nor its transcript has been reviewed.** Only the reference video's written
-description was read. It states that the method used:
-
-- emission-time radial velocity from interpolated ADS-B tracks;
-- sound delay from 3D slant distance, with a terrain model;
-- two fly-bys 920 s apart, scored together so that their spacing stays fixed.
-
-The 920 s spacing is the one published number Phase 4 can test so far. The
-fly-by times and frequencies still need to be read from the video.
+The reference video's transcript has been reviewed; the findings, with sources,
+are in [RESEARCH.md](RESEARCH.md). The benchmark recording has not been analysed:
+no authorised download was found.
 
 ## Questions for the reviewer
 
