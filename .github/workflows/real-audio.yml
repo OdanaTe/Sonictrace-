@@ -1,8 +1,12 @@
-# Manual only: Actions tab > Real audio > Run workflow.
+# Manual: Actions tab > Real audio > Run workflow (needs main as default branch).
+# Also runs when detector or runner code changes on a claude/ branch.
 # Downloads three openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
 name: Real audio
 on:
   workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["sonictrace/**", "scripts/run_real_audio.py", ".github/workflows/real-audio.yml"]
 permissions:
   contents: read
 jobs:
