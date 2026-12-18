@@ -131,6 +131,9 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 
 ## Next steps, in order
 
+0. **Owner:** on GitHub, open Settings > General > Default branch and switch from
+   `claude/sonictrace-prototype` to `main`. Until then the manual "Real audio"
+   workflow does not appear in the Actions tab.
 1. Check that "Tests" is green in the Actions tab.
 2. Run the "Real audio" workflow. Judge it by the rules already fixed in
    `docs/REAL_AUDIO.md`, then fill in that file's results table. Do not change
