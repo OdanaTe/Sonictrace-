@@ -1,6 +1,6 @@
 # Manual: Actions tab > Real audio > Run workflow (needs main as default branch).
 # Also runs when detector or runner code changes on a claude/ branch.
-# Downloads three openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
+# Downloads four openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
 name: Real audio
 on:
   workflow_dispatch:
@@ -23,10 +23,14 @@ jobs:
       - name: Download licensed recordings
         run: |
           mkdir -p recordings
-          BASE=https://upload.wikimedia.org/wikipedia/commons
-          for f in 9/96/Jet_airliner_overhead.wav b/bb/Autos_auf_der_Bundesautobahn_23_01.ogg 5/5c/Highway_from_bridge_center.ogg; do
-            curl -fL --retry 3 -A "SonicTrace research" -o "recordings/$(basename "$f")" "$BASE/$f"
-          done
+          python - <<'PYTHON'
+          import subprocess
+          from scripts.run_real_audio import RECORDINGS
+
+          for name, info in RECORDINGS.items():
+              subprocess.run(["curl", "-fL", "--retry", "3", "-A", "SonicTrace research",
+                              "-o", f"recordings/{name}", info["url"]], check=True)
+          PYTHON
       - run: python -m scripts.run_real_audio
       - uses: actions/upload-artifact@v4
         if: always()

@@ -32,6 +32,11 @@ RECORDINGS = {
         "url": COMMONS + "5/5c/Highway_from_bridge_center.ogg",
         "sha1": "e7412a76e05a6b485cb6d212761e69478cc33c37",
     },
+    "Propeller_plane_and_birds_singing.ogg": {
+        "role": "aircraft",
+        "url": COMMONS + "6/63/Propeller_plane_and_birds_singing.ogg",
+        "sha1": "b3601a034f4caa5273d3d5ebc006b8656f261551",
+    },
 }
 
 

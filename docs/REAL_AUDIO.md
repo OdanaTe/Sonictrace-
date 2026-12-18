@@ -41,6 +41,7 @@ BASE=https://upload.wikimedia.org/wikipedia/commons
 curl -fL -A "SonicTrace research" -o recordings/Jet_airliner_overhead.wav "$BASE/9/96/Jet_airliner_overhead.wav"
 curl -fL -A "SonicTrace research" -o recordings/Autos_auf_der_Bundesautobahn_23_01.ogg "$BASE/b/bb/Autos_auf_der_Bundesautobahn_23_01.ogg"
 curl -fL -A "SonicTrace research" -o recordings/Highway_from_bridge_center.ogg "$BASE/5/5c/Highway_from_bridge_center.ogg"
+curl -fL -A "SonicTrace research" -o recordings/Propeller_plane_and_birds_singing.ogg "$BASE/6/63/Propeller_plane_and_birds_singing.ogg"
 python -m scripts.run_real_audio
 ```
 
@@ -53,7 +54,7 @@ results, without audio.
 
 ## Rules fixed before the first run
 
-- **Aircraft file:** a `falling` trace that overlaps the period after 20 s is a
+- **Jet file:** a `falling` trace that overlaps the period after 20 s is a
   candidate detection. Traces entirely before 20 s are not the aircraft.
 - **Air conditioner:** steady buzzing should appear as `stationary` traces.
 - **Traffic files:** every `falling` trace is a false positive for aircraft.
@@ -62,6 +63,17 @@ results, without audio.
 all start at 1 s, about 20 s before the aircraft is heard. They were there
 already, so we count them as false positives. A better rule for future files: the
 trace must also *start* after the sound does.
+
+### Propeller rule fixed before analysing the fourth file
+
+The author describes one fly-by with birdsong but gives no times. Use the
+unchanged detector over the whole recording. Require a `falling` trace with
+a second visible tone following the same fall at a harmonic ratio for at least
+5 s. Check the spectrogram for unrelated sounds and pre-existing steady tones.
+Count related harmonics or fragments as one candidate event. Count clear
+background matches as false positives and list ambiguous falls separately.
+No qualifying group means a miss. Report implied speed without filtering on it.
+Without independent timing, even a pass is only a candidate.
 
 ## Results
 
