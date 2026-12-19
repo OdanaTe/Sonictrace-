@@ -12,6 +12,8 @@ has **not** been run.
 
 [Paired field comparison](docs/window_field/README.md) — the 1 s window followed more of the Beech drop. Neither window spanned it, and fresh passes lacked independent audible timing.
 
+[Independent peak-linking diagnostic](audits/field_links/README.md) isolates the effect of frame spacing and frequency tolerance using simulated peaks.
+
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
 
 ## Setup

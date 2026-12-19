@@ -1,0 +1,146 @@
+{
+  "field": {
+    "controls": 8,
+    "control_seconds": 1482.6265,
+    "control_falls": {
+      "2s": 0,
+      "1s": 0
+    },
+    "chapter_matches": {
+      "2s": [
+        []
+      ],
+      "1s": [
+        [
+          4
+        ]
+      ]
+    },
+    "contacts": [
+      {
+        "window": "2s",
+        "band": "lower",
+        "visible": 41,
+        "longest": 19,
+        "spanning": 0
+      },
+      {
+        "window": "2s",
+        "band": "upper",
+        "visible": 32,
+        "longest": 6,
+        "spanning": 0
+      },
+      {
+        "window": "1s",
+        "band": "lower",
+        "visible": 40,
+        "longest": 36,
+        "spanning": 0
+      },
+      {
+        "window": "1s",
+        "band": "upper",
+        "visible": 40,
+        "longest": 12,
+        "spanning": 0
+      }
+    ]
+  },
+  "ideal": [
+    {
+      "band": "lower",
+      "hop_s": 0.25,
+      "gate_hz": 1.0,
+      "max_step_hz": 1.25,
+      "links": 3,
+      "longest": 35,
+      "spanning": 0
+    },
+    {
+      "band": "lower",
+      "hop_s": 0.125,
+      "gate_hz": 1.0,
+      "max_step_hz": 0.625,
+      "links": 1,
+      "longest": 41,
+      "spanning": 1
+    },
+    {
+      "band": "lower",
+      "hop_s": 0.0625,
+      "gate_hz": 1.0,
+      "max_step_hz": 0.3125,
+      "links": 1,
+      "longest": 41,
+      "spanning": 1
+    },
+    {
+      "band": "lower",
+      "hop_s": 0.25,
+      "gate_hz": 2.5,
+      "max_step_hz": 1.25,
+      "links": 1,
+      "longest": 41,
+      "spanning": 1
+    },
+    {
+      "band": "upper",
+      "hop_s": 0.25,
+      "gate_hz": 1.0,
+      "max_step_hz": 2.35,
+      "links": 21,
+      "longest": 15,
+      "spanning": 0
+    },
+    {
+      "band": "upper",
+      "hop_s": 0.125,
+      "gate_hz": 1.0,
+      "max_step_hz": 1.175,
+      "links": 11,
+      "longest": 25,
+      "spanning": 0
+    },
+    {
+      "band": "upper",
+      "hop_s": 0.0625,
+      "gate_hz": 1.0,
+      "max_step_hz": 0.5875,
+      "links": 1,
+      "longest": 41,
+      "spanning": 1
+    },
+    {
+      "band": "upper",
+      "hop_s": 0.25,
+      "gate_hz": 2.5,
+      "max_step_hz": 2.35,
+      "links": 1,
+      "longest": 41,
+      "spanning": 1
+    }
+  ],
+  "switch": [
+    {
+      "hop_s": 0.25,
+      "gate_hz": 1.0,
+      "joined": false
+    },
+    {
+      "hop_s": 0.125,
+      "gate_hz": 1.0,
+      "joined": false
+    },
+    {
+      "hop_s": 0.0625,
+      "gate_hz": 1.0,
+      "joined": false
+    },
+    {
+      "hop_s": 0.25,
+      "gate_hz": 2.5,
+      "joined": true
+    }
+  ]
+}
