@@ -7,6 +7,7 @@ to a known recording.
 """
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -31,7 +32,36 @@ RECORDINGS = {
         "url": COMMONS + "5/5c/Highway_from_bridge_center.ogg",
         "sha1": "e7412a76e05a6b485cb6d212761e69478cc33c37",
     },
+    "Propeller_plane_and_birds_singing.ogg": {
+        "role": "aircraft",
+        "url": COMMONS + "6/63/Propeller_plane_and_birds_singing.ogg",
+        "sha1": "b3601a034f4caa5273d3d5ebc006b8656f261551",
+    },
 }
+
+
+def fragmentation(csv_path):
+    """Count trace pairs that look like pieces or copies of one another.
+
+    continued: one ends and another starts within 5 s and 2 Hz.
+    parallel:  two run together for 2 s or more, with a median gap under 3 Hz.
+    These are indicators. Real sounds can also pause or sit close together.
+    """
+    tracks = {}
+    with open(csv_path, newline="") as f:
+        for r in csv.DictReader(f):
+            tracks.setdefault(r["trace_id"], {})[float(r["time_s"])] = float(r["frequency_hz"])
+    items = list(tracks.values())
+    continued = parallel = 0
+    for i, a in enumerate(items):
+        for j, b in enumerate(items):
+            first, last = min(b), max(a)
+            if i != j and 0 < first - last <= 5 and abs(b[first] - a[last]) <= 2:
+                continued += 1
+            shared = sorted(abs(a[t] - b[t]) for t in a.keys() & b.keys())
+            if i < j and len(shared) >= 8 and shared[len(shared) // 2] < 3:
+                parallel += 1
+    return {"continued": continued, "parallel": parallel}
 
 
 def run(folder, out):
@@ -56,6 +86,7 @@ def run(folder, out):
         row["status"] = "analysed"
         row["duration_s"] = report["recording_duration_s"]
         row["traces"] = report["traces"]
+        row["fragmentation"] = fragmentation(Path(out) / path.stem / "traces.csv")
     return results
 
 
@@ -67,9 +98,12 @@ def main(argv=None):
     results = run(args.recordings, args.out)
     for row in results:
         print(f"{row['file']} ({row['role']}): {row['status']}")
+        if "fragmentation" in row:
+            print(f"   fragmentation: {row['fragmentation']}")
         for tr in row.get("traces", []):
             print(f"   {tr['shape']:<10} {tr['start_s']:7.1f}-{tr['end_s']:.1f} s  "
                   f"{tr['start_hz']:.1f} -> {tr['end_hz']:.1f} Hz  "
+                  f"implied {tr['implied_speed_m_s']:.1f} m/s  "
                   f"median SNR {tr['median_snr_db']:.1f} dB")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

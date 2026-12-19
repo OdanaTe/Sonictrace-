@@ -265,7 +265,7 @@ and distances in white noise (10 runs each) **[recomputed]**:
 
 | C/N0 | Event 1 | Event 2 |
 |---|---|---|
-| 9 dB-Hz | 50% | 40% |
+| 9 dB-Hz | 40% | 30% |
 | 12 dB-Hz | 100% | 100% |
 | 15 dB-Hz | 100% | 100% |
 

@@ -1,0 +1,218 @@
+[
+  {
+    "file": "78234021.webm",
+    "role": "aircraft",
+    "title": "HIGH WINDS FullHD Planespotting Compilation Ljubljana Airport (Incl. Saab 2000, Policia Helicopter).webm",
+    "author": "Vienna Plane Spotting",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HIGH_WINDS_FullHD_Planespotting_Compilation_Ljubljana_Airport_(Incl._Saab_2000,_Policia_Helicopter).webm",
+    "original_sha1": "c99da7f43a24f7ae4eaea512216a32502191e7b6",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/HIGH_WINDS_FullHD_Planespotting_Compilation_Ljubljana_Airport_%28Incl._Saab_2000%2C_Policia_Helicopter%29.webm/HIGH_WINDS_FullHD_Planespotting_Compilation_Ljubljana_Airport_%28Incl._Saab_2000%2C_Policia_Helicopter%29.webm.240p.vp9.webm",
+    "sha256": "6c956a95b51e21c5189a6f7fb479070a7d6cbb646ba6ded87187676f8b7acb48",
+    "events": [
+      {
+        "start_s": 0,
+        "end_s": 50,
+        "label": "Saab 2000"
+      },
+      {
+        "start_s": 50,
+        "end_s": 106,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 106,
+        "end_s": 152,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 152,
+        "end_s": 214,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 214,
+        "end_s": 267,
+        "label": "CRJ-700"
+      },
+      {
+        "start_s": 267,
+        "end_s": 320,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 347,
+        "end_s": 395,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 395,
+        "end_s": 477,
+        "label": "CRJ-700"
+      },
+      {
+        "start_s": 477,
+        "end_s": 533,
+        "label": "CRJ-900"
+      },
+      {
+        "start_s": 533,
+        "end_s": 599,
+        "label": "A319-111"
+      }
+    ]
+  },
+  {
+    "file": "189998730.webm",
+    "role": "aircraft",
+    "title": "10 Minutes of Takeoffs & Landings - PORTLAND AIRPORT (PDX).webm",
+    "author": "PDX Spotting",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:10_Minutes_of_Takeoffs_%26_Landings_-_PORTLAND_AIRPORT_(PDX).webm",
+    "original_sha1": "ec5f4183656891cb6b3552ae5f781db26001573f",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/10_Minutes_of_Takeoffs_%26_Landings_-_PORTLAND_AIRPORT_%28PDX%29.webm/10_Minutes_of_Takeoffs_%26_Landings_-_PORTLAND_AIRPORT_%28PDX%29.webm.240p.vp9.webm",
+    "sha256": "0084f29e86fd35dfaf56f86f10fbbe2008ce119ce7423e6b6ba81d2a89a7a964",
+    "events": [
+      {
+        "start_s": 0,
+        "end_s": 43,
+        "label": "A300 landing"
+      },
+      {
+        "start_s": 43,
+        "end_s": 83,
+        "label": "737-900ER landing"
+      },
+      {
+        "start_s": 83,
+        "end_s": 159,
+        "label": "767-300F takeoff"
+      },
+      {
+        "start_s": 159,
+        "end_s": 190,
+        "label": "737-800 landing"
+      },
+      {
+        "start_s": 190,
+        "end_s": 230,
+        "label": "E175 landing"
+      },
+      {
+        "start_s": 230,
+        "end_s": 308,
+        "label": "767-200F takeoff"
+      },
+      {
+        "start_s": 308,
+        "end_s": 362,
+        "label": "747-8F landing"
+      },
+      {
+        "start_s": 362,
+        "end_s": 422,
+        "label": "737-800 takeoff"
+      },
+      {
+        "start_s": 422,
+        "end_s": 482,
+        "label": "Beech C-99 landing"
+      },
+      {
+        "start_s": 482,
+        "end_s": 545,
+        "label": "E175 takeoff"
+      },
+      {
+        "start_s": 545,
+        "end_s": 586,
+        "label": "737-800F landing"
+      },
+      {
+        "start_s": 586,
+        "end_s": null,
+        "label": "A321 takeoff"
+      }
+    ]
+  },
+  {
+    "file": "187347012.ogg",
+    "role": "traffic",
+    "title": "Audio sound of a busy traffic in Porthacourt.ogg",
+    "author": "ElemePodcast",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Audio_sound_of_a_busy_traffic_in_Porthacourt.ogg",
+    "original_sha1": "0c034a1a48c88687ec69fd4c5b936644b3bdc59c",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Audio_sound_of_a_busy_traffic_in_Porthacourt.ogg",
+    "sha256": "9702be26fec457ac8c54df61fbe62f120189119b5734377cda9e5ae442566efd",
+    "events": []
+  },
+  {
+    "file": "147599242.ogg",
+    "role": "traffic",
+    "title": "Sounds of Traffic and Sellers.ogg",
+    "author": "Ready Street",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sounds_of_Traffic_and_Sellers.ogg",
+    "original_sha1": "d080c5177e28d6efa5c612beba4035db64fb5479",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Sounds_of_Traffic_and_Sellers.ogg",
+    "sha256": "5b76d6a93d24ac005e56b23d737916267247d8f3a28533c8a9e2a6b3b73aff31",
+    "events": []
+  },
+  {
+    "file": "42993603.ogg",
+    "role": "machinery",
+    "title": "WWS TractorUrsusC328engine.ogg",
+    "author": "Work With Sounds / Museum of Municipal Engineering",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg",
+    "original_sha1": "23dd0b010c70ecc3171cdf92a8d24bfbaa37b308",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/WWS_TractorUrsusC328engine.ogg",
+    "sha256": "c08b3222c28b907422c023ffc4b97f5fb0cfc10b2d0dd259502bf4c629a6df81",
+    "events": []
+  },
+  {
+    "file": "42996760.ogg",
+    "role": "machinery",
+    "title": "WWS TractorUrsusC342engine.ogg",
+    "author": "Work With Sounds / Museum of Municipal Engineering",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC342engine.ogg",
+    "original_sha1": "704adea30afd2a0aa515b7a06c4c2110365817d1",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/WWS_TractorUrsusC342engine.ogg",
+    "sha256": "27869bc1a328edf94b4e4155151644f871b0a2e696bd408d6ceecae50c5e0bb7",
+    "events": []
+  },
+  {
+    "file": "154780700.ogg",
+    "role": "wind",
+    "title": "Wind in Swedish pine forest at 25 mps.ogg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg",
+    "original_sha1": "b091e2a8cedf14e5839d75781834457e856fb603",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg",
+    "sha256": "964e7d4ec810227bf2435197d3da4ad82aaf8ca16c59e4d1e02b41c6cac02ce6",
+    "events": []
+  },
+  {
+    "file": "85708982.wav",
+    "role": "wind",
+    "title": "Wind in forest (Gravity Sound).wav",
+    "author": "Gravity Sound",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wind_in_forest_(Gravity_Sound).wav",
+    "original_sha1": "5d17c8f682c1ef17971facf3a76cee18a8e6fa96",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Wind_in_forest_%28Gravity_Sound%29.wav",
+    "sha256": "125ad683b7a0840bd98af0721ad181b90b2d37a0909eef75daa723f01337cd1e",
+    "events": []
+  }
+]

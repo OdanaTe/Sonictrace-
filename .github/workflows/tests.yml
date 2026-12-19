@@ -18,3 +18,17 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python -m sonictrace demo
+  notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg zip
+      - run: pip install ipython numpy scipy
+      - run: sudo mkdir -p /content && sudo chown "$USER" /content
+      - run: python scripts/check_notebook.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

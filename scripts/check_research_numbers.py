@@ -92,7 +92,7 @@ def verdicts(root):
 
 
 def simulated_detection(trials=10):
-    print("\n5. SIMULATED benchmark events, unchanged Phase 1 detector")
+    print("\n5. SIMULATED benchmark events, current detector")
     rate = 2000
     t = np.arange(240 * rate) / rate
     for name, f0, v, d in (("event 1", 112.6, 136.8, 6089.6),

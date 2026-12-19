@@ -1,10 +1,14 @@
-# Manual only: Actions tab > Real audio > Run workflow.
-# Downloads three openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
+# Manual: Actions tab > Real audio > Run workflow (needs main as default branch).
+# Also runs when detector or runner code changes on a claude/ branch.
+# Downloads four openly licensed Wikimedia Commons files (docs/REAL_AUDIO.md).
 name: Real audio
 on:
   workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["sonictrace/**", "scripts/run_real_audio.py", ".github/workflows/real-audio.yml"]
 permissions:
-  contents: read
+  contents: write  # only to commit results on claude/ branches
 jobs:
   analyse:
     runs-on: ubuntu-latest
@@ -19,10 +23,14 @@ jobs:
       - name: Download licensed recordings
         run: |
           mkdir -p recordings
-          BASE=https://upload.wikimedia.org/wikipedia/commons
-          for f in 9/96/Jet_airliner_overhead.wav b/bb/Autos_auf_der_Bundesautobahn_23_01.ogg 5/5c/Highway_from_bridge_center.ogg; do
-            curl -fL --retry 3 -A "SonicTrace research" -o "recordings/$(basename "$f")" "$BASE/$f"
-          done
+          python - <<'PYTHON'
+          import subprocess
+          from scripts.run_real_audio import RECORDINGS
+
+          for name, info in RECORDINGS.items():
+              subprocess.run(["curl", "-fL", "--retry", "3", "-A", "SonicTrace research",
+                              "-o", f"recordings/{name}", info["url"]], check=True)
+          PYTHON
       - run: python -m scripts.run_real_audio
       - uses: actions/upload-artifact@v4
         if: always()
@@ -32,3 +40,16 @@ jobs:
             outputs/real_audio/**/*.json
             outputs/real_audio/**/*.csv
             outputs/real_audio/**/*.png
+      - name: Commit plots and reports (never audio)
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p docs/results
+          for d in outputs/real_audio/*/; do
+            n=$(basename "$d"); mkdir -p "docs/results/$n"
+            cp "$d"report.json "$d"traces.csv "$d"*.png "docs/results/$n/"
+          done
+          cp outputs/real_audio/summary.json docs/results/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/results
+          git diff --cached --quiet || { git commit -m "Update real-audio results"; git push; }
