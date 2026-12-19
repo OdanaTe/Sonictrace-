@@ -195,7 +195,7 @@
         "median_snr_db": 12.71,
         "peak_snr_db": 23.4,
         "fill": 0.705,
-        "steepest_fall_s": 10.5,
+        "steepest_fall_s": 10.25,
         "steepest_fall_hz_per_s": -0.589
       },
       {
@@ -509,7 +509,7 @@
         "median_snr_db": 10.07,
         "peak_snr_db": 16.54,
         "fill": 0.625,
-        "steepest_fall_s": 65.75,
+        "steepest_fall_s": 64.75,
         "steepest_fall_hz_per_s": -0.491
       },
       {
