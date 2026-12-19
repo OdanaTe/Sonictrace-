@@ -107,6 +107,12 @@ See [the paired synthetic compression audit](audits/compression/README.md)
 for 192 candidate-recovery analyses across four audio conditions. No detector
 changes or new dependencies. This audit is not field validation.
 
+## Forward physics
+
+See [the synthetic forward model](docs/PHYSICS.md) and its
+[independent verification](audits/physics/README.md). Clean synthetic calculations
+are corroborated; the noisy-input approximation and shadow flag need review.
+
 ## Scope and privacy
 
 This project detects signals. It does not calculate where a recording was made,
