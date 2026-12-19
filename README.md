@@ -12,6 +12,12 @@ has **not** been run.
 
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
 
+We now test two questions in parallel. Can the tracker discover an event?
+Does the spectrogram support a supplied physical prediction, even across gaps?
+Run `python -m scripts.score_locked_pair` for the [synthetic two-event
+experiment](docs/LOCKED_PAIR.md). A strong first event can mask a missing
+second one. No detection threshold has been validated.
+
 ## Setup
 
 Needs Python 3.11+ and [FFmpeg](https://ffmpeg.org) on your PATH.

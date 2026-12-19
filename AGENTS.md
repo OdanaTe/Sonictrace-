@@ -22,6 +22,19 @@ acoustic events and their relative timing, and independent validation.
 Do not substitute a simple frequency shift or reception-time approximation
 for proper physics.
 
+## Research decision of 19 December 2026
+
+Run automatic trace discovery and direct spectrogram scoring in parallel.
+Never require an unbroken linked trace before testing a physical prediction.
+For a controlled pair, fit event one's clock offset and pitch, then keep the
+predicted heard interval fixed and adjust only event two's pitch. Score both
+events separately and test wrong intervals, missing events and competing
+sounds. A missed trace alone cannot establish silence.
+
+Label any hand tracing as manual. The video's faint single-event check uses
+the same footage. Reserve independent validation for a separate recording
+with independent labels. See [the experiment](docs/LOCKED_PAIR.md).
+
 ## Development philosophy
 
 - Keep everything simple, modular and Python-first.

@@ -2,7 +2,13 @@
 
 Start here for the current validation results and remaining work.
 
-Last updated 19 December 2026, when all reviewed branches were merged into `main`.
+Updated 19 December 2026. The results below distinguish the main detector
+from a separate [synthetic scoring experiment](docs/LOCKED_PAIR.md).
+
+**Decision for future sessions.** Continue trace discovery and physics-based
+scoring in parallel. An incomplete automatic track must not veto a direct
+spectrogram comparison. Always report both event scores. A missing track
+is weak evidence of silence, especially before measuring missed detections.
 
 ## Status
 
@@ -45,7 +51,7 @@ candidate that nobody could confirm independently. In a separate labelled test,
 
 ```
 pip install -r requirements.txt      # also needs FFmpeg and Python 3.11+
-python -m pytest -q                  # 140 tests expected
+python -m pytest -q                  # run the full suite
 python -m sonictrace demo
 python -m sonictrace analyze FILE --out outputs/run1
 ```
@@ -91,6 +97,7 @@ Details and evidence labels: [docs/RESEARCH.md](docs/RESEARCH.md).
   f0; event 2 only in f0, its timing locked to the flight paths.
 - 20:12-20:28: grid refined from 200 m to 100 m.
 - 21:38: best pair 20.48, next about 15.
+- 23:32: the separate faint event was traced manually in the same recording.
 - 28:20: the source is "some random security camera".
 
 ### Sources
@@ -166,19 +173,22 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 - Noise-floor estimates are weaker within about 7 Hz of the band edges.
 - Physics: no wind, constant source pitch, flat ground, no reflections.
 
-## Next steps, in order
+## Next steps
 
-1. **Fix the loss of fast drops.** Compare 2 s and 1 s windows, then consider
-   following harmonics together. Use the Beech chapter for development only.
-2. **Test on fresh recordings.** Find uninterrupted propeller passes with
-   independently noted times, plus new machinery controls. Fix the rule first. The
-   design is in `docs/labelled/README.md`.
-3. Decide what `max_gap_s` means and add a test.
-4. Join fragments and group harmonics into one event.
-5. Only once real detections work: fit the physics model to traces, starting with
-   synthetic ones. Report ranges, and compare with a steady tone and a slow drift.
-6. Ask the video's creator for the benchmark file or written permission.
-7. Later: wind.
+1. **Direct scoring.** Start with `python -m scripts.score_locked_pair`.
+   With six-second gaps, the correct interval won 61/64 synthetic trials.
+   The exploratory rule also passed 16/64 clips missing event two. Test
+   whether each event clears its own background controls. Freeze the rule
+   before testing fresh seeds, pitch drift and authorised machinery recordings.
+2. **Discovery, in parallel.** Keep improving fast-drop tracking, grouping
+   harmonics, joining fragments and testing gap expiry. Keep the Beech chapter
+   for development only. Keep one agent editing the tracker at a time.
+3. **Validation.** Use fresh authorised recordings with independently timed
+   passes and negative controls. Keep the pre-existing tracker test separate
+   from model scoring and manual tracing. See `docs/labelled/README.md`.
+4. **Benchmark.** Obtain a permitted copy before analysis. Use a separate
+   recording for independent validation. Wind and free-parameter fitting
+   remain open research questions.
 
 ## Rules for the next agent
 

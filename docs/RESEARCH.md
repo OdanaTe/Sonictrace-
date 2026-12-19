@@ -20,8 +20,9 @@ Each claim carries one of these labels:
    **[recomputed]** from its tables.
 3. **The video's second test is not an independent recording.** It uses
    another, fainter fly-by that the video presents as an earlier curve from the
-   same footage (22:49). Our project notes call it independent; that should be
-   corrected.
+   same footage (22:49). The creator describes manual tracing at
+   [23:32](https://youtu.be/UytYrhYLOKI?t=1412). Independent validation still
+   requires a separate recording.
 4. **The single-flight result has not been reproduced.** See
    [Single-flight test](#single-flight-test).
 5. **The middle of a heard curve is not the moment closest approach is heard.**
@@ -246,7 +247,11 @@ security camera" (28:20), so he may not own it.
 **Recommended:** ask the creator for the file or written permission, and record
 the answer here. His channel lists a Discord server and Instagram.
 
-### Detection test
+### Tracker-only detection test
+
+Keep the following protocol intact for automatic discovery. Evaluate
+[direct scoring](LOCKED_PAIR.md) separately even if no track passes. Manual
+annotations must be reported as such and kept separate from automatic results.
 
 With a permitted copy saved as `recordings/benchmark.webm`:
 
