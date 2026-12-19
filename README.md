@@ -43,6 +43,12 @@ Useful options: `--window 1` for close, fast passes, `--channel 0` for one
 stereo channel, `--peak-snr 7` for fainter signals at the cost of more false
 traces. `python -m sonictrace analyze -h` lists them all.
 
+## Fast pitch changes
+
+The [paired window experiment](audits/window_check/README.md) measures how well
+single traces span rapid simulated drops and how often machinery triggers.
+The production detector settings remain unchanged.
+
 ## How it works
 
 1. **`audio.py`**: FFmpeg converts the first audio stream to mono float WAV at

@@ -1,0 +1,2690 @@
+[
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      103.2920602897314,
+      71.69395185122583,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      103.2920602897314,
+      71.69395185122583,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      103.2920602897314,
+      71.69395185122583,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      100.00450286202096,
+      66.83734922147636,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 4
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      100.00450286202096,
+      66.83734922147636,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      100.00450286202096,
+      66.83734922147636,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      95.28623636022263,
+      68.16084801610053,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      95.28623636022263,
+      68.16084801610053,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      95.28623636022263,
+      68.16084801610053,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      95.90648422145938,
+      70.32530479768278,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      95.90648422145938,
+      70.32530479768278,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      95.90648422145938,
+      70.32530479768278,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      103.95251213011197,
+      67.22385957072544,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      103.95251213011197,
+      67.22385957072544,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      103.95251213011197,
+      67.22385957072544,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      104.97686730500655,
+      74.6626172817535,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      104.97686730500655,
+      74.6626172817535,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      104.97686730500655,
+      74.6626172817535,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      101.87922359098964,
+      62.20289786343791,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      101.87922359098964,
+      62.20289786343791,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      101.87922359098964,
+      62.20289786343791,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      101.48702019883021,
+      69.652073884971,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      101.48702019883021,
+      69.652073884971,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      101.48702019883021,
+      69.652073884971,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 1
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.88320407280307,
+      76.87042816295828,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 4
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.88320407280307,
+      76.87042816295828,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.88320407280307,
+      76.87042816295828,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      102.09024058305545,
+      65.09084620651875,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      102.09024058305545,
+      65.09084620651875,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      102.09024058305545,
+      65.09084620651875,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      85.67233294348792,
+      79.26935413434285,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 4
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      85.67233294348792,
+      79.26935413434285,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      85.67233294348792,
+      79.26935413434285,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      90.78429150216785,
+      63.06405853111179,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      90.78429150216785,
+      63.06405853111179,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      90.78429150216785,
+      63.06405853111179,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      95.07920526542469,
+      64.3259221305702,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      95.07920526542469,
+      64.3259221305702,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      95.07920526542469,
+      64.3259221305702,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      91.56221225997014,
+      74.85423580990711,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      91.56221225997014,
+      74.85423580990711,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      91.56221225997014,
+      74.85423580990711,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      90.08184359677115,
+      76.48644829629029,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 4
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      90.08184359677115,
+      76.48644829629029,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      90.08184359677115,
+      76.48644829629029,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      88.5385639155844,
+      79.40930871520712,
+      500,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      false,
+      false
+    ],
+    "falls": 4
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      88.5385639155844,
+      79.40930871520712,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "fast",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      88.5385639155844,
+      79.40930871520712,
+      500,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      94.79437070067901,
+      67.14698531335647,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      94.79437070067901,
+      67.14698531335647,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 0,
+    "case": [
+      94.79437070067901,
+      67.14698531335647,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      90.83879591163789,
+      64.38486997710257,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      90.83879591163789,
+      64.38486997710257,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 1,
+    "case": [
+      90.83879591163789,
+      64.38486997710257,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      104.52541867893734,
+      73.72682827188623,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      104.52541867893734,
+      73.72682827188623,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 2,
+    "case": [
+      104.52541867893734,
+      73.72682827188623,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      104.50672332831043,
+      76.24853015602672,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      false
+    ],
+    "falls": 3
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      104.50672332831043,
+      76.24853015602672,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 3,
+    "case": [
+      104.50672332831043,
+      76.24853015602672,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      100.88098460227833,
+      62.45817264678584,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      100.88098460227833,
+      62.45817264678584,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 4,
+    "case": [
+      100.88098460227833,
+      62.45817264678584,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      85.83785011218022,
+      69.61241455427448,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      85.83785011218022,
+      69.61241455427448,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 5,
+    "case": [
+      85.83785011218022,
+      69.61241455427448,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      93.92892994347488,
+      78.92790081262827,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      93.92892994347488,
+      78.92790081262827,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 6,
+    "case": [
+      93.92892994347488,
+      78.92790081262827,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      100.90059009827122,
+      60.17302523626784,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      100.90059009827122,
+      60.17302523626784,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 15,
+    "seed": 7,
+    "case": [
+      100.90059009827122,
+      60.17302523626784,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.27041773491595,
+      67.90228457424358,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.27041773491595,
+      67.90228457424358,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 0,
+    "case": [
+      96.27041773491595,
+      67.90228457424358,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      86.80729452662854,
+      63.0882614010936,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      86.80729452662854,
+      63.0882614010936,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 1,
+    "case": [
+      86.80729452662854,
+      63.0882614010936,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      90.91590042272652,
+      73.54094655694004,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      90.91590042272652,
+      73.54094655694004,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 2,
+    "case": [
+      90.91590042272652,
+      73.54094655694004,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      87.43355609459239,
+      61.76775330966631,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      87.43355609459239,
+      61.76775330966631,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 3,
+    "case": [
+      87.43355609459239,
+      61.76775330966631,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      100.70110287266985,
+      73.26091809575573,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      100.70110287266985,
+      73.26091809575573,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 4,
+    "case": [
+      100.70110287266985,
+      73.26091809575573,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      99.89179218597702,
+      60.16518785393875,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      99.89179218597702,
+      60.16518785393875,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 5,
+    "case": [
+      99.89179218597702,
+      60.16518785393875,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      94.64041791846536,
+      71.80323734410652,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      94.64041791846536,
+      71.80323734410652,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 6,
+    "case": [
+      94.64041791846536,
+      71.80323734410652,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      89.23077427209601,
+      66.2707153222641,
+      3000,
+      20.0
+    ],
+    "window": 2,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      89.23077427209601,
+      66.2707153222641,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.25,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "slow",
+    "level": 24,
+    "seed": 7,
+    "case": [
+      89.23077427209601,
+      66.2707153222641,
+      3000,
+      20.0
+    ],
+    "window": 1,
+    "hop": 0.125,
+    "support": [
+      true,
+      true
+    ],
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 1
+  },
+  {
+    "kind": "machine",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 2
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 15,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 0,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 1,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 2,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 3,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 4,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 5,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 6,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 2,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.25,
+    "support": null,
+    "falls": 0
+  },
+  {
+    "kind": "noise",
+    "level": 24,
+    "seed": 7,
+    "case": null,
+    "window": 1,
+    "hop": 0.125,
+    "support": null,
+    "falls": 0
+  }
+]
