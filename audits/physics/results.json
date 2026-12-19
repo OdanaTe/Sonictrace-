@@ -1,0 +1,446 @@
+{
+  "commit": "478af3e7edab7cab89c7209c0bc34dcf3567236d",
+  "clean": [
+    {
+      "path": "level",
+      "gradient": 0.0,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 9.922260346684197e-09
+    },
+    {
+      "path": "level",
+      "gradient": -0.0039,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 1.1190763871127274e-08
+    },
+    {
+      "path": "climb",
+      "gradient": 0.0,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 7.826812975508801e-09
+    },
+    {
+      "path": "climb",
+      "gradient": -0.0039,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 9.9801269470845e-09
+    },
+    {
+      "path": "braking descent",
+      "gradient": 0.0,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 1.1184454251633724e-08
+    },
+    {
+      "path": "braking descent",
+      "gradient": -0.0039,
+      "max_emission_error_s": 2.1316282072803006e-14,
+      "max_frequency_error_hz": 1.1620585382843274e-08
+    },
+    {
+      "path": "turn",
+      "gradient": 0.0,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 9.110138421419833e-09
+    },
+    {
+      "path": "turn",
+      "gradient": -0.0039,
+      "max_emission_error_s": 1.4210854715202004e-14,
+      "max_frequency_error_hz": 8.787793603914906e-09
+    }
+  ],
+  "sampled_paths": [
+    {
+      "path": "braking descent",
+      "trial": 0,
+      "max_frequency_error_vs_clean_hz": 0.6100009225002907,
+      "max_phase_inconsistency_hz": 25.20830705499617,
+      "rms_phase_inconsistency_hz": 6.175366829417299,
+      "max_emission_error_s": 7.416645075863926e-11,
+      "max_component_velocity_mismatch_m_s": 77.35495687294696
+    },
+    {
+      "path": "braking descent",
+      "trial": 1,
+      "max_frequency_error_vs_clean_hz": 0.5477589757236103,
+      "max_phase_inconsistency_hz": 18.885889961985953,
+      "rms_phase_inconsistency_hz": 4.684094693845957,
+      "max_emission_error_s": 1.8900436771218665e-11,
+      "max_component_velocity_mismatch_m_s": 61.536419437162834
+    },
+    {
+      "path": "braking descent",
+      "trial": 2,
+      "max_frequency_error_vs_clean_hz": 0.5860805588387308,
+      "max_phase_inconsistency_hz": 32.430261263409136,
+      "rms_phase_inconsistency_hz": 6.014994054843486,
+      "max_emission_error_s": 1.4791368130318006e-10,
+      "max_component_velocity_mismatch_m_s": 92.55336435743988
+    },
+    {
+      "path": "braking descent",
+      "trial": 3,
+      "max_frequency_error_vs_clean_hz": 0.6129591042889047,
+      "max_phase_inconsistency_hz": 27.475284216984733,
+      "rms_phase_inconsistency_hz": 6.250750431926973,
+      "max_emission_error_s": 6.564704335687566e-11,
+      "max_component_velocity_mismatch_m_s": 65.66993369013748
+    },
+    {
+      "path": "braking descent",
+      "trial": 4,
+      "max_frequency_error_vs_clean_hz": 0.6827460850578717,
+      "max_phase_inconsistency_hz": 19.266603599279165,
+      "rms_phase_inconsistency_hz": 5.501144173811932,
+      "max_emission_error_s": 4.1026737562788185e-11,
+      "max_component_velocity_mismatch_m_s": 52.18877489828866
+    },
+    {
+      "path": "braking descent",
+      "trial": 5,
+      "max_frequency_error_vs_clean_hz": 0.608681055102636,
+      "max_phase_inconsistency_hz": 32.26321880429501,
+      "rms_phase_inconsistency_hz": 5.664226510099595,
+      "max_emission_error_s": 1.1902301366717438e-10,
+      "max_component_velocity_mismatch_m_s": 81.6163886174302
+    },
+    {
+      "path": "braking descent",
+      "trial": 6,
+      "max_frequency_error_vs_clean_hz": 0.5572427703177709,
+      "max_phase_inconsistency_hz": 24.30635771833576,
+      "rms_phase_inconsistency_hz": 5.727971181113923,
+      "max_emission_error_s": 4.354205884737894e-11,
+      "max_component_velocity_mismatch_m_s": 75.49458332495823
+    },
+    {
+      "path": "braking descent",
+      "trial": 7,
+      "max_frequency_error_vs_clean_hz": 0.818625107121477,
+      "max_phase_inconsistency_hz": 21.807142289889953,
+      "rms_phase_inconsistency_hz": 5.550458577577113,
+      "max_emission_error_s": 2.7924329515371937e-11,
+      "max_component_velocity_mismatch_m_s": 83.68523692469469
+    },
+    {
+      "path": "braking descent",
+      "trial": 8,
+      "max_frequency_error_vs_clean_hz": 0.5394183347569736,
+      "max_phase_inconsistency_hz": 26.097250232769397,
+      "rms_phase_inconsistency_hz": 5.455913364409098,
+      "max_emission_error_s": 4.572697775984125e-11,
+      "max_component_velocity_mismatch_m_s": 96.55430722590445
+    },
+    {
+      "path": "braking descent",
+      "trial": 9,
+      "max_frequency_error_vs_clean_hz": 0.503389043256874,
+      "max_phase_inconsistency_hz": 26.690152138707305,
+      "rms_phase_inconsistency_hz": 7.143404075051639,
+      "max_emission_error_s": 7.992895234565367e-11,
+      "max_component_velocity_mismatch_m_s": 51.12859667885971
+    },
+    {
+      "path": "braking descent",
+      "trial": 10,
+      "max_frequency_error_vs_clean_hz": 0.8525011438073591,
+      "max_phase_inconsistency_hz": 21.695771313994555,
+      "rms_phase_inconsistency_hz": 5.4933140376909755,
+      "max_emission_error_s": 9.959677527149324e-11,
+      "max_component_velocity_mismatch_m_s": 78.33079341517752
+    },
+    {
+      "path": "braking descent",
+      "trial": 11,
+      "max_frequency_error_vs_clean_hz": 0.6434384218861879,
+      "max_phase_inconsistency_hz": 16.784150044966793,
+      "rms_phase_inconsistency_hz": 5.501229685536702,
+      "max_emission_error_s": 4.6070702808265196e-11,
+      "max_component_velocity_mismatch_m_s": 72.75168722218723
+    },
+    {
+      "path": "braking descent",
+      "trial": 12,
+      "max_frequency_error_vs_clean_hz": 0.6601781404539224,
+      "max_phase_inconsistency_hz": 33.39355846582504,
+      "rms_phase_inconsistency_hz": 6.421194744782943,
+      "max_emission_error_s": 4.008171572422725e-11,
+      "max_component_velocity_mismatch_m_s": 60.15103589718518
+    },
+    {
+      "path": "braking descent",
+      "trial": 13,
+      "max_frequency_error_vs_clean_hz": 0.5260165369437573,
+      "max_phase_inconsistency_hz": 21.433823293631008,
+      "rms_phase_inconsistency_hz": 5.441523920839254,
+      "max_emission_error_s": 8.638423310003418e-11,
+      "max_component_velocity_mismatch_m_s": 74.31360513730775
+    },
+    {
+      "path": "braking descent",
+      "trial": 14,
+      "max_frequency_error_vs_clean_hz": 0.5344282643563076,
+      "max_phase_inconsistency_hz": 29.3189082186517,
+      "rms_phase_inconsistency_hz": 6.4153859220780225,
+      "max_emission_error_s": 2.665956344571896e-11,
+      "max_component_velocity_mismatch_m_s": 84.49429795914244
+    },
+    {
+      "path": "braking descent",
+      "trial": 15,
+      "max_frequency_error_vs_clean_hz": 0.7889161943602119,
+      "max_phase_inconsistency_hz": 14.519085628398471,
+      "rms_phase_inconsistency_hz": 4.97661484908431,
+      "max_emission_error_s": 5.652278645129627e-11,
+      "max_component_velocity_mismatch_m_s": 51.85960411753321
+    },
+    {
+      "path": "braking descent",
+      "trial": 16,
+      "max_frequency_error_vs_clean_hz": 0.6934251956828632,
+      "max_phase_inconsistency_hz": 18.633979123372796,
+      "rms_phase_inconsistency_hz": 5.350417015134165,
+      "max_emission_error_s": 1.0733813837759953e-10,
+      "max_component_velocity_mismatch_m_s": 59.091464791387594
+    },
+    {
+      "path": "braking descent",
+      "trial": 17,
+      "max_frequency_error_vs_clean_hz": 0.4762891540247267,
+      "max_phase_inconsistency_hz": 27.29402190671756,
+      "rms_phase_inconsistency_hz": 6.194412717580544,
+      "max_emission_error_s": 3.026201511602267e-11,
+      "max_component_velocity_mismatch_m_s": 60.352580523222706
+    },
+    {
+      "path": "braking descent",
+      "trial": 18,
+      "max_frequency_error_vs_clean_hz": 0.6847726003749273,
+      "max_phase_inconsistency_hz": 24.224205567415268,
+      "rms_phase_inconsistency_hz": 5.805752176758335,
+      "max_emission_error_s": 7.395328793791123e-11,
+      "max_component_velocity_mismatch_m_s": 63.27530104232401
+    },
+    {
+      "path": "braking descent",
+      "trial": 19,
+      "max_frequency_error_vs_clean_hz": 0.8529246381869768,
+      "max_phase_inconsistency_hz": 18.92618719833584,
+      "rms_phase_inconsistency_hz": 5.606231774328792,
+      "max_emission_error_s": 2.2808421817899216e-11,
+      "max_component_velocity_mismatch_m_s": 73.18019902145453
+    },
+    {
+      "path": "turn",
+      "trial": 0,
+      "max_frequency_error_vs_clean_hz": 0.37772560741895234,
+      "max_phase_inconsistency_hz": 16.11110393742969,
+      "rms_phase_inconsistency_hz": 5.012068743122837,
+      "max_emission_error_s": 2.461320036672987e-11,
+      "max_component_velocity_mismatch_m_s": 146.0179044049559
+    },
+    {
+      "path": "turn",
+      "trial": 1,
+      "max_frequency_error_vs_clean_hz": 0.5607452250550296,
+      "max_phase_inconsistency_hz": 16.458018997156444,
+      "rms_phase_inconsistency_hz": 4.001195948251459,
+      "max_emission_error_s": 2.7561952720134286e-11,
+      "max_component_velocity_mismatch_m_s": 65.98582927155023
+    },
+    {
+      "path": "turn",
+      "trial": 2,
+      "max_frequency_error_vs_clean_hz": 0.5093936116086013,
+      "max_phase_inconsistency_hz": 12.678754177998954,
+      "rms_phase_inconsistency_hz": 4.417958637386728,
+      "max_emission_error_s": 2.4979129875646322e-11,
+      "max_component_velocity_mismatch_m_s": 68.52129165803228
+    },
+    {
+      "path": "turn",
+      "trial": 3,
+      "max_frequency_error_vs_clean_hz": 0.4770807166311357,
+      "max_phase_inconsistency_hz": 17.341715720695035,
+      "rms_phase_inconsistency_hz": 4.387814497909693,
+      "max_emission_error_s": 1.928768256220792e-11,
+      "max_component_velocity_mismatch_m_s": 62.17661122500472
+    },
+    {
+      "path": "turn",
+      "trial": 4,
+      "max_frequency_error_vs_clean_hz": 0.503527556403057,
+      "max_phase_inconsistency_hz": 20.325012721957293,
+      "rms_phase_inconsistency_hz": 5.0087522723925195,
+      "max_emission_error_s": 3.9264591578103136e-11,
+      "max_component_velocity_mismatch_m_s": 67.86983558036879
+    },
+    {
+      "path": "turn",
+      "trial": 5,
+      "max_frequency_error_vs_clean_hz": 0.7692005271782136,
+      "max_phase_inconsistency_hz": 17.574513845859514,
+      "rms_phase_inconsistency_hz": 4.730201965657948,
+      "max_emission_error_s": 2.6115998252862482e-11,
+      "max_component_velocity_mismatch_m_s": 61.978715386442246
+    },
+    {
+      "path": "turn",
+      "trial": 6,
+      "max_frequency_error_vs_clean_hz": 0.6180894268242696,
+      "max_phase_inconsistency_hz": 20.568663633378947,
+      "rms_phase_inconsistency_hz": 4.759361698554922,
+      "max_emission_error_s": 1.063931165390386e-10,
+      "max_component_velocity_mismatch_m_s": 80.8050921784091
+    },
+    {
+      "path": "turn",
+      "trial": 7,
+      "max_frequency_error_vs_clean_hz": 0.5260291405652993,
+      "max_phase_inconsistency_hz": 11.876546318454785,
+      "rms_phase_inconsistency_hz": 3.5339904886046494,
+      "max_emission_error_s": 1.7404744312443654e-11,
+      "max_component_velocity_mismatch_m_s": 139.7599454760882
+    },
+    {
+      "path": "turn",
+      "trial": 8,
+      "max_frequency_error_vs_clean_hz": 0.5362453370304934,
+      "max_phase_inconsistency_hz": 13.648194129740872,
+      "rms_phase_inconsistency_hz": 4.537901962593456,
+      "max_emission_error_s": 1.554312234475219e-11,
+      "max_component_velocity_mismatch_m_s": 60.24194617272205
+    },
+    {
+      "path": "turn",
+      "trial": 9,
+      "max_frequency_error_vs_clean_hz": 0.42210852418908473,
+      "max_phase_inconsistency_hz": 13.991978192008276,
+      "rms_phase_inconsistency_hz": 4.444989167951846,
+      "max_emission_error_s": 3.894662370385049e-11,
+      "max_component_velocity_mismatch_m_s": 78.9231435218822
+    },
+    {
+      "path": "turn",
+      "trial": 10,
+      "max_frequency_error_vs_clean_hz": 0.4833699488256684,
+      "max_phase_inconsistency_hz": 18.994694247141084,
+      "rms_phase_inconsistency_hz": 4.827216978130245,
+      "max_emission_error_s": 5.74331693314889e-11,
+      "max_component_velocity_mismatch_m_s": 104.54251404086448
+    },
+    {
+      "path": "turn",
+      "trial": 11,
+      "max_frequency_error_vs_clean_hz": 0.46651043135116765,
+      "max_phase_inconsistency_hz": 19.417799941467578,
+      "rms_phase_inconsistency_hz": 4.910785062518698,
+      "max_emission_error_s": 9.165290748569532e-11,
+      "max_component_velocity_mismatch_m_s": 70.88466578606811
+    },
+    {
+      "path": "turn",
+      "trial": 12,
+      "max_frequency_error_vs_clean_hz": 0.4247809784479841,
+      "max_phase_inconsistency_hz": 16.555403066037854,
+      "rms_phase_inconsistency_hz": 5.123876613151699,
+      "max_emission_error_s": 1.85170767608156e-11,
+      "max_component_velocity_mismatch_m_s": 66.84967887106768
+    },
+    {
+      "path": "turn",
+      "trial": 13,
+      "max_frequency_error_vs_clean_hz": 0.49642676502612915,
+      "max_phase_inconsistency_hz": 16.863914943916797,
+      "rms_phase_inconsistency_hz": 5.090122952109554,
+      "max_emission_error_s": 9.027267822148133e-11,
+      "max_component_velocity_mismatch_m_s": 78.1531286664314
+    },
+    {
+      "path": "turn",
+      "trial": 14,
+      "max_frequency_error_vs_clean_hz": 0.5160106183979565,
+      "max_phase_inconsistency_hz": 15.13813168107147,
+      "rms_phase_inconsistency_hz": 4.56681402729027,
+      "max_emission_error_s": 1.5162981981120538e-11,
+      "max_component_velocity_mismatch_m_s": 78.50499846079391
+    },
+    {
+      "path": "turn",
+      "trial": 15,
+      "max_frequency_error_vs_clean_hz": 0.5317729480855036,
+      "max_phase_inconsistency_hz": 26.959162555104285,
+      "rms_phase_inconsistency_hz": 5.043720483049656,
+      "max_emission_error_s": 4.531131025942159e-11,
+      "max_component_velocity_mismatch_m_s": 120.76216731540217
+    },
+    {
+      "path": "turn",
+      "trial": 16,
+      "max_frequency_error_vs_clean_hz": 0.5058466851609893,
+      "max_phase_inconsistency_hz": 16.506717082235184,
+      "rms_phase_inconsistency_hz": 4.816198828324219,
+      "max_emission_error_s": 3.054800856716611e-11,
+      "max_component_velocity_mismatch_m_s": 70.13837186559576
+    },
+    {
+      "path": "turn",
+      "trial": 17,
+      "max_frequency_error_vs_clean_hz": 0.4467361538362553,
+      "max_phase_inconsistency_hz": 15.81701979803863,
+      "rms_phase_inconsistency_hz": 5.222206957223281,
+      "max_emission_error_s": 8.547829111194005e-11,
+      "max_component_velocity_mismatch_m_s": 112.12581004283925
+    },
+    {
+      "path": "turn",
+      "trial": 18,
+      "max_frequency_error_vs_clean_hz": 0.4328399865964059,
+      "max_phase_inconsistency_hz": 12.815714599697202,
+      "rms_phase_inconsistency_hz": 4.301630757260627,
+      "max_emission_error_s": 5.989142515261392e-11,
+      "max_component_velocity_mismatch_m_s": 55.78944547780436
+    },
+    {
+      "path": "turn",
+      "trial": 19,
+      "max_frequency_error_vs_clean_hz": 0.5116638597146306,
+      "max_phase_inconsistency_hz": 26.209179102124764,
+      "rms_phase_inconsistency_hz": 5.444200446421872,
+      "max_emission_error_s": 2.6897595262198593e-11,
+      "max_component_velocity_mismatch_m_s": 60.527796180589995
+    }
+  ],
+  "medians": {
+    "braking descent": {
+      "max_frequency_error_vs_clean_hz": 0.6114800133945977,
+      "max_phase_inconsistency_hz": 24.265281642875514,
+      "rms_phase_inconsistency_hz": 5.635229142214193,
+      "max_emission_error_s": 5.129674462978073e-11,
+      "max_component_velocity_mismatch_m_s": 72.96594312182089
+    },
+    "turn": {
+      "max_frequency_error_vs_clean_hz": 0.5046871207820232,
+      "max_phase_inconsistency_hz": 16.53106007413652,
+      "rms_phase_inconsistency_hz": 4.78778026343957,
+      "max_emission_error_s": 2.9054980643650197e-11,
+      "max_component_velocity_mismatch_m_s": 70.51151882583193
+    }
+  },
+  "elevated_observer_shadow": {
+    "observer_m": [
+      0.0,
+      0.0,
+      600.0
+    ],
+    "source_m": [
+      1000.0,
+      0.0,
+      500.0
+    ],
+    "minimum_ray_height_m": 500.0,
+    "expected_shadow": false,
+    "reported_shadow": true
+  }
+}
