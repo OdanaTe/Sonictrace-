@@ -1,5 +1,7 @@
 # SonicTrace
 
+**[1 video = 1 place](docs/PROGRESS.md)** is the research hypothesis. Can one authorised video distinguish its known recording site from alternatives? This remains unverified.
+
 A small research prototype that asks: can aircraft Doppler signatures be found
 in the sound of ordinary video recordings?
 

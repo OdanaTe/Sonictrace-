@@ -1,5 +1,7 @@
 # SonicTrace handover
 
+**[1 video = 1 place](docs/PROGRESS.md)** is the research hypothesis. Can one authorised video distinguish its known recording site from alternatives? This remains unverified.
+
 Start here for the current validation results and remaining work.
 
 Updated 19 December 2026. The results below distinguish the main detector
