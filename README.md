@@ -18,6 +18,10 @@ Run `python -m scripts.score_locked_pair` for the [synthetic two-event
 experiment](docs/LOCKED_PAIR.md). A strong first event can mask a missing
 second one. No detection threshold has been validated.
 
+The [per-event evidence test](docs/EVENT_EVIDENCE.md) checks nearby
+frequencies and missing events. Run `python -m scripts.check_pair_evidence`.
+Both rules accepted only 46/64 simulated pairs with a 5% speed mismatch.
+
 ## Setup
 
 Needs Python 3.11+ and [FFmpeg](https://ffmpeg.org) on your PATH.

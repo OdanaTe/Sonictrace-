@@ -78,3 +78,6 @@ off-curve controls using the same search budget. Freeze it before testing
 fresh seeds, smooth pitch changes, single events in either position and
 authorised machinery recordings. Retain separate results for blind tracking,
 manual annotation and supplied predictions.
+
+The [per-event comparison](EVENT_EVIDENCE.md) now reports results on fresh
+synthetic trials. Field calibration remains open.

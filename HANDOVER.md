@@ -175,11 +175,11 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
 
 ## Next steps
 
-1. **Direct scoring.** Start with `python -m scripts.score_locked_pair`.
-   With six-second gaps, the correct interval won 61/64 synthetic trials.
-   The exploratory rule also passed 16/64 clips missing event two. Test
-   whether each event clears its own background controls. Freeze the rule
-   before testing fresh seeds, pitch drift and authorised machinery recordings.
+1. **Direct scoring.** Read [the fresh synthetic results](docs/EVENT_EVIDENCE.md).
+   The frozen per-event screen passed 0/64 first-only and 1/64 second-only
+   controls. With speeds 5% higher than predicted, both rules accepted only
+   46/64 pairs. Next separate speed uncertainty from pitch drift on fresh
+   seeds and test authorised machinery audio. Retain the frozen baseline.
 2. **Discovery, in parallel.** Keep improving fast-drop tracking, grouping
    harmonics, joining fragments and testing gap expiry. Keep the Beech chapter
    for development only. Keep one agent editing the tracker at a time.
