@@ -89,6 +89,12 @@ reality a distant aircraft is also quieter.
 - **Look-alikes:** a car passing at 14 m/s, 60 m away, and an engine slowing
   down **both produce `falling` traces**. These are real false positives.
 
+## Independent reliability study
+
+The [paired window and curve comparison](audits/reliability/README.md) checks
+how often stationary sounds can mimic simulated motion. It includes a second
+test on fresh synthetic cases, uncertainty intervals and reproducible scripts.
+
 ## Limitations
 
 - Real background sound is not white. Three real files already gave 1.3 false
