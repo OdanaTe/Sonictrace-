@@ -11,12 +11,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
 from sonictrace import physics
 from sonictrace.physics import (Air, Trajectory, check_velocity, closest_approach,
-                                emission_time, from_samples, heard, polynomial,
-                                sound_speed, waveform)
+                                emission_time, fit_track, from_samples, heard,
+                                polynomial, sound_speed, waveform)
 from sonictrace.spectrogram import compute_spectrogram
 from sonictrace.synthetic import noise_sigma, received_frequency
 from sonictrace.traces import find_traces
@@ -285,6 +286,194 @@ def test_range_follows_from_the_curve_only_up_to_a_constant():
 @pytest.mark.parametrize("name", PATHS)
 def test_velocity_is_the_derivative_of_position(name):
     assert check_velocity(PATHS[name]) < 1e-5
+
+
+# --- position, velocity, arrival time and phase must agree ----------------
+
+def noisy_samples(path, step, seed):
+    rng, s = np.random.default_rng(seed), np.arange(-60, 60 + step, step, dtype=float)
+    return (s, path.position(s) + rng.normal(0, 10, (s.size, 3)),
+            path.velocity(s) + rng.normal(0, 0.5, (s.size, 3)))
+
+
+def arrival_phase(position, t):
+    """Reference phase in cycles at 100 Hz: bisection on positions only."""
+    low, high = np.full_like(t, -60.0), np.full_like(t, 60.0)
+    for _ in range(60):
+        mid = (low + high) / 2
+        early = mid + np.linalg.norm(position(mid), axis=-1) / C < t
+        low, high = np.where(early, mid, low), np.where(early, high, mid)
+    return 100.0 * (low + high) / 2
+
+
+def test_separately_interpolated_position_and_velocity_are_refused():
+    """Review finding 1: such a path gives two different sounds at once."""
+    s, x, v = noisy_samples(PATHS["braking descent"], 1, 0)
+    with pytest.raises(ValueError, match="differs from the slope of position"):
+        Trajectory(CubicSpline(s, x), CubicSpline(s, v), -60, 60)
+
+
+def test_small_steady_velocity_error_is_refused():
+    path = PATHS["straight"]
+    with pytest.raises(ValueError, match="slope of position"):
+        Trajectory(path.position, lambda t: path.velocity(t) + [0.1, 0, 0], -60, 60)
+
+
+def test_sudden_but_consistent_speed_change_is_accepted():
+    def position(t):
+        return np.stack([np.where(t < 0.013, 50 * t, 90 * t - 0.52), 0 * t + 900, 0 * t + 800], axis=-1)
+
+    def velocity(t):
+        return np.stack([np.where(t < 0.013, 50.0, 90.0), 0 * t, 0 * t], axis=-1)
+
+    assert check_velocity(Trajectory(position, velocity, -60, 60)) < 0.5 * 0.1
+
+
+@pytest.mark.parametrize("name", PATHS)
+@pytest.mark.parametrize("step", [1, 10])
+def test_fitted_track_has_one_phase(name, step):
+    """Integrated frequency equals phase from arrival times, to 0.001 cycle."""
+    path = fit_track(*noisy_samples(PATHS[name], step, 3), 10, 0.5, 20).path
+    t = np.linspace(-20, 45, 13001)
+    f = heard(path, GROUND, t, 100.0, Air(C)).frequency
+    integral = np.concatenate([[0], np.cumsum((f[1:] + f[:-1]) / 2 * np.diff(t))])
+    reference = arrival_phase(path.position, t)
+    assert np.abs(integral - (reference - reference[0])).max() < 1e-3
+    tone = np.sin(2 * np.pi * reference)
+    assert np.allclose(waveform(path, GROUND, t, 100.0, Air(C)), tone, atol=1e-6)
+
+
+@pytest.mark.parametrize("name", PATHS)
+def test_fitted_track_beats_a_spline_through_noisy_positions(name):
+    t = np.linspace(-20, 45, 601)
+    truth = heard(PATHS[name], GROUND, t, 100.0).frequency
+    fitted, spline = [], []
+    for seed in range(5):
+        s, x, v = noisy_samples(PATHS[name], 1, seed)
+        fit = fit_track(s, x, v, 10, 0.5, 20)
+        assert 0.8 < fit.position_misfit < 1.2 and 0.8 < fit.velocity_misfit < 1.2
+        for path, errors in ((fit.path, fitted), (from_samples(s, x), spline)):
+            errors.append(np.abs(heard(path, GROUND, t, 100.0).frequency - truth).max())
+    assert np.median(fitted) < 0.3 < 5 < np.median(spline)
+
+
+def test_fitted_track_is_exact_for_noise_free_quadratics_and_clock_times():
+    path, s = PATHS["braking descent"], np.arange(-60, 61, 5.0)
+    fit = fit_track(s + 1.8e9, path.position(s), path.velocity(s), 10, 0.5, 20)
+    assert np.allclose(fit.path.position(s + 1.8e9), path.position(s), atol=1e-6)
+    assert np.allclose(fit.path.velocity(s + 1.8e9), path.velocity(s), atol=1e-6)
+
+
+def test_misfit_exposes_a_track_that_is_too_stiff():
+    def position(t):
+        return np.stack([70 * t, 900 + 40 * np.sin(t / 2), 0 * t + 1000], axis=-1)
+
+    def velocity(t):
+        return np.stack([0 * t + 70, 20 * np.cos(t / 2), 0 * t], axis=-1)
+
+    weaving = Trajectory(position, velocity, -60, 60)
+    stiff = fit_track(*noisy_samples(weaving, 1, 0), 10, 0.5, 60)
+    flexible = fit_track(*noisy_samples(weaving, 1, 0), 10, 0.5, 2)
+    assert stiff.velocity_misfit > 5 and flexible.velocity_misfit < 1.5
+
+
+def test_fit_track_refuses_bad_input():
+    s, x, v = noisy_samples(PATHS["straight"], 20, 0)
+    with pytest.raises(ValueError, match="too few samples"):
+        fit_track(s, x, v, 10, 0.5, 2)
+    with pytest.raises(ValueError, match="must be positive"):
+        fit_track(s, x, v, 0, 0.5, 20)
+
+
+# --- shadow for a listener at any height (review finding 2) ---------------
+
+def test_reported_elevated_listener_case_is_not_shadowed():
+    """600 m listener, 500 m source, 1 km apart: the ray never drops below 500 m."""
+    a, b = np.array([0.0, 0, 600]), np.array([1000.0, 0, 500])
+    assert not STANDARD.in_shadow(b, a) and not STANDARD.in_shadow(a, b)
+
+
+def ray_heights(height, angle, gradient, duration=60.0):
+    """Follow one ray numerically; return horizontal distance and height."""
+    def ray(_, s):
+        c = 340.3 + gradient * s[1]
+        return [c * np.cos(s[2]), c * np.sin(s[2]), -gradient * np.cos(s[2])]
+
+    run = solve_ivp(ray, (0, duration), [0, height, angle], max_step=0.05, rtol=1e-9, atol=1e-6)
+    return run.y[0], run.y[1]
+
+
+def test_shadow_matches_numerically_traced_rays_at_many_heights():
+    """Shoot rays from a listener, put the source somewhere along each ray, and
+    compare the flag with the lowest height the ray actually reached."""
+    rng, seen = np.random.default_rng(0), []
+    for _ in range(150):
+        height, gradient = rng.choice([0.5, 2, 30, 200, 600]), rng.choice([-0.0039, -0.02])
+        x, z = ray_heights(height, rng.uniform(-0.12, 0.08), gradient, 45)
+        for i in rng.integers(20, x.size, 4):
+            lowest = z[:i + 1].min()
+            if z[i] < 1 or abs(lowest) < 0.1:  # source underground, or too close to call
+                continue
+            source, listener = np.array([x[i], 0, z[i]]), np.array([0, 0, height])
+            air = Air(340.3, gradient)
+            assert air.in_shadow(source, listener) == (lowest < 0)
+            assert air.in_shadow(listener, source) == (lowest < 0)
+            seen.append((lowest < 0, height > 10))
+    for case in ((True, True), (True, False), (False, True), (False, False)):
+        assert seen.count(case) >= 10  # every combination really was tested
+
+
+def test_shadow_special_cases():
+    up, over = np.array([0.0, 0, 50]), np.array([0.0, 0, 900])
+    assert not STANDARD.in_shadow(over, up)  # straight up, no horizontal distance
+    far = np.array([60000.0, 0, 300])
+    assert STANDARD.in_shadow(far, GROUND)
+    assert not Air(C).in_shadow(far, GROUND) and not Air(C, 0.0039).in_shadow(far, GROUND)
+    buried = np.array([100.0, 0, -5])
+    assert Air(C).in_shadow(buried, GROUND) and Air(C).in_shadow(GROUND, buried)
+
+
+# --- what the sampled checks can miss -------------------------------------
+
+def test_subsonic_check_is_only_a_sample():
+    """A 0.01 s burst to Mach 1.6 slips between samples 0.06 s apart.
+
+    This records a known limit. No aircraft can do this (about 5,000 g).
+    """
+    width, centre, jump = 0.005, 0.03, 500.0
+
+    def position(t):
+        return np.stack([50 * t + jump * width * np.tanh((t - centre) / width),
+                         0 * t + 900, 0 * t + 800], axis=-1)
+
+    def velocity(t):
+        # cosh overflows far from the burst, where the term is zero anyway
+        u = np.clip((t - centre) / width, -50, 50)
+        return np.stack([50 + jump / np.cosh(u) ** 2, 0 * t, 0 * t], axis=-1)
+
+    path = Trajectory(position, velocity, -60, 60)
+    physics._require_subsonic(path, Air(C))  # not caught
+    with pytest.raises(ValueError, match="Mach"):
+        physics._require_subsonic(path, Air(C), points=200001)
+
+
+def test_closest_approach_compares_every_dip_and_respects_its_bound():
+    """Two dips whose depths differ by less than the sampling error."""
+    def position(t):
+        return np.stack([400 * np.sin(0.2 * t), 0 * t, 1000 - 0.001 * t], axis=-1)
+
+    def velocity(t):
+        return np.stack([80 * np.cos(0.2 * t), 0 * t, 0 * t - 0.001], axis=-1)
+
+    path = Trajectory(position, velocity, 0, 50)
+    fine = closest_approach(path, GROUND)
+    for points in (37, 60, 101):
+        coarse = closest_approach(path, GROUND, points=points)
+        assert coarse.distance == pytest.approx(fine.distance, abs=1e-6)
+        assert coarse.t_emit == pytest.approx(fine.t_emit, abs=1e-3)
+    # Three samples are far too few, but the error stays inside the stated bound.
+    rough = closest_approach(path, GROUND, points=3)
+    assert 0 <= rough.distance - fine.distance <= 80.01 * 25 / 2
 
 
 # --- limits --------------------------------------------------------------

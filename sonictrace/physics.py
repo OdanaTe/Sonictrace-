@@ -12,8 +12,8 @@ In uniform air T = r/c and (2) is the familiar f0 c / (c + v_r), with the range
 r and radial velocity v_r (positive = receding) taken AT THE EMISSION TIME.
 This module never evaluates the aircraft at the reception time.
 
-Coordinates are local metres (x, y, z up). They are relative: nothing here uses
-or produces a geographic position. Assumptions, errors and limits are in
+Coordinates are local metres (x, y, z up), with flat ground at z = 0. They are
+relative: nothing here uses or produces a geographic position. Assumptions, errors and limits are in
 docs/PHYSICS.md.
 """
 
@@ -21,7 +21,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.interpolate import CubicHermiteSpline, CubicSpline
+from scipy.interpolate import BSpline, CubicHermiteSpline, CubicSpline
 from scipy.optimize import brentq
 
 
@@ -77,26 +77,48 @@ class Air:
         return 2 * q_rate / np.sqrt(1 + (g * r / (2 * root)) ** 2)
 
     def in_shadow(self, source, observer):
-        """True where the direct ray would have to pass below a flat ground.
+        """True where the direct ray would pass below flat ground at z = 0.
 
-        Only possible when sound speed falls with height. Real sound still leaks
-        into this region, so treat it as "this model does not apply".
+        Holds for a listener at any height. With sound speed falling with height
+        the ray is an arc of a circle centred at the height where c would reach
+        zero, so it can sag below both of its ends. Its lowest point is under the
+        centre, and only counts if the centre lies between the two ends.
+        Otherwise the ray is lowest at an end. A source or listener below z = 0
+        is also reported as True.
+
+        Flat ground only: no terrain. Real sound leaks into a shadow, so read
+        True as "this model does not apply", not as silence.
         """
+        below = (source[..., 2] < 0) | (observer[2] < 0)
         if self.gradient >= 0:
-            return np.zeros(source.shape[:-1], dtype=bool)
-        horizontal2 = np.sum((source - observer)[..., :2] ** 2, axis=-1)
-        c_o, c_s = self.speed(observer[2]), self.speed(source[..., 2])
-        return horizontal2 > (c_o**2 - c_s**2) / self.gradient**2
+            return np.broadcast_to(below, source.shape[:-1]).copy()
+        x2 = np.sum((source - observer)[..., :2] ** 2, axis=-1)
+        # Squared distances of listener, source and ground below the centre.
+        d_o, d_s, d_g = (np.square(self.speed(z) / self.gradient)
+                         for z in (observer[2], source[..., 2], 0.0))
+        # Centre at horizontal distance u from the listener: 2 x u = x2 + d_s - d_o
+        twice_xu = x2 + d_s - d_o
+        between = (twice_xu > 0) & (twice_xu < 2 * x2)
+        # Radius^2 = u^2 + d_o exceeds d_g exactly when the arc dips below ground.
+        dips = twice_xu**2 > 4 * x2 * (d_g - d_o)
+        return below | (between & dips)
 
 
 # --- aircraft paths ------------------------------------------------------
+
+# Largest accepted disagreement between velocity and the slope of position.
+# It limits the resulting error to about 0.015 Hz at 100 Hz.
+VELOCITY_TOLERANCE = 0.05  # m/s
+
 
 @dataclass(frozen=True)
 class Trajectory:
     """Position (m) and velocity (m/s) as functions of time, on [start, end].
 
     Both functions take an array of shape (n,) and return (n, 3). ``velocity``
-    must be the true derivative of ``position``; :func:`check_velocity` tests it.
+    must be the derivative of ``position``. Arrival time and phase follow from
+    position, frequency from velocity, so a mismatch would make them describe
+    different sounds. Such a path is refused here (see :func:`check_velocity`).
     """
 
     position: Callable
@@ -107,6 +129,12 @@ class Trajectory:
     def __post_init__(self):
         if not self.end > self.start:
             raise ValueError("a trajectory must end after it starts")
+        mismatch = check_velocity(self)
+        if not mismatch <= VELOCITY_TOLERANCE:
+            raise ValueError(
+                f"velocity differs from the slope of position by {mismatch:.3g} m/s. "
+                "Do not interpolate the two separately; use fit_track for noisy "
+                "position and velocity samples.")
 
 
 def polynomial(coefficients, start, end):
@@ -149,11 +177,89 @@ def from_samples(times, positions, velocities=None):
                       lambda s: rate(np.atleast_1d(s)), float(t[0]), float(t[-1]))
 
 
-def check_velocity(path, points=200, step=1e-3):
-    """Largest mismatch (m/s) between ``velocity`` and the slope of ``position``."""
-    t = np.linspace(path.start + step, path.end - step, points)
-    slope = (path.position(t + step) - path.position(t - step)) / (2 * step)
-    return float(np.abs(slope - path.velocity(t)).max())
+@dataclass(frozen=True)
+class FittedTrack:
+    """A smooth path and how well it explains the samples it came from.
+
+    The misfits are RMS residuals divided by the stated noise: near 1 is what
+    noise alone gives. Well above 1 means the path is too stiff (knots too far
+    apart) or the noise is underestimated; well below 1 means the reverse.
+    """
+
+    path: Trajectory
+    position_misfit: float
+    velocity_misfit: float
+
+
+def fit_track(times, positions, velocities, position_sigma, velocity_sigma,
+              knot_spacing):
+    """One smooth path fitted to noisy positions and velocities together.
+
+    Weighted least squares on a cubic spline. The reported velocity is the exact
+    derivative of the fitted position, so position, velocity, arrival time and
+    phase all describe the same motion. ``knot_spacing`` (s) sets the shortest
+    manoeuvre the path can follow; check the returned misfits.
+    """
+    t, x = np.asarray(times, dtype=float), np.asarray(positions, dtype=float)
+    v = np.asarray(velocities, dtype=float)
+    if t.ndim != 1 or x.shape != (t.size, 3) or v.shape != x.shape:
+        raise ValueError("need times (n,), positions (n, 3) and velocities (n, 3)")
+    if t.size < 4 or np.any(np.diff(t) <= 0):
+        raise ValueError("need at least 4 samples in increasing time order")
+    if not (position_sigma > 0 and velocity_sigma > 0 and knot_spacing > 0):
+        raise ValueError("noise levels and knot spacing must be positive")
+    origin, span = t[0], t[-1] - t[0]
+    s = t - origin
+    pieces = max(1, int(round(span / knot_spacing)))
+    knots = np.concatenate([[0.0] * 3, np.linspace(0, span, pieces + 1), [span] * 3])
+    basis = BSpline(knots, np.eye(pieces + 3), 3)
+    rows = np.vstack([basis(s) / position_sigma,
+                      basis.derivative()(s) / velocity_sigma])
+    data = np.vstack([x / position_sigma, v / velocity_sigma])
+    coefficients, _, rank, _ = np.linalg.lstsq(rows, data, rcond=None)
+    if rank < pieces + 3:
+        raise ValueError("too few samples for this knot spacing; increase it")
+    curve = BSpline(knots, coefficients, 3)
+    rate = curve.derivative()
+    residual = rows @ coefficients - data
+    return FittedTrack(
+        Trajectory(lambda q: curve(np.atleast_1d(q) - origin),
+                   lambda q: rate(np.atleast_1d(q) - origin), float(t[0]), float(t[-1])),
+        float(np.sqrt(np.mean(residual[:t.size] ** 2))),
+        float(np.sqrt(np.mean(residual[t.size:] ** 2))))
+
+
+def check_velocity(path, points=2000):
+    """Largest gap (m/s) between ``velocity`` and the slope of ``position``.
+
+    The path is cut into ``points`` intervals. In each, the distance covered is
+    compared with the integral of velocity (5-point Gauss rule). Intervals that
+    disagree are integrated again in 64 parts, so a sudden but genuine change of
+    speed is not mistaken for an inconsistency.
+
+    This is a sampled check: a mismatch that averages out inside every interval,
+    such as a very fast wiggle, can escape it.
+    """
+    nodes, weights = np.polynomial.legendre.leggauss(5)
+
+    def gap(a, b):
+        middle, half = (a + b) / 2, (b - a) / 2
+        when = middle[:, None] + half[:, None] * nodes
+        v = np.asarray(path.velocity(when.ravel())).reshape(len(a), 5, 3)
+        mean = np.einsum("j,ijk->ik", weights, v) / 2
+        return (path.position(b) - path.position(a)) / (b - a)[:, None] - mean
+
+    edges = np.linspace(path.start, path.end, points + 1)
+    a, b = edges[:-1], edges[1:]
+    worst = np.abs(gap(a, b)).max(axis=1)
+    if not np.all(np.isfinite(worst)):
+        raise ValueError("position or velocity is not finite everywhere on the path")
+    for i in np.flatnonzero(worst > VELOCITY_TOLERANCE / 2):
+        fine = np.linspace(a[i], b[i], 65)
+        worst[i] = np.abs(gap(fine[:-1], fine[1:]).mean(axis=0)).max()
+        if worst[i] > VELOCITY_TOLERANCE:
+            break  # already refused; no need to refine the rest
+    return float(worst.max())
 
 
 # --- what is heard -------------------------------------------------------
@@ -189,6 +295,12 @@ def _observer(observer):
 
 
 def _require_subsonic(path, air, points=2001):
+    """Refuse paths that reach Mach 1 at any of ``points`` sampled times.
+
+    This is a sample, not a proof: a burst of speed shorter than the spacing can
+    pass unseen. Between samples speed can exceed the sampled maximum by at most
+    (top acceleration) x (spacing) / 2, so ordinary aircraft have ample margin.
+    """
     t = np.linspace(path.start, path.end, points)
     mach = np.linalg.norm(path.velocity(t), axis=-1) / air.speed(path.position(t)[:, 2])
     if not mach.max() < 1:
@@ -230,6 +342,8 @@ def emission_time(path, observer, t_heard, air=Air(), tolerance=1e-10):
         te = np.where((step >= low) & (step <= high), step, (low + high) / 2)
     else:
         raise RuntimeError("emission time did not converge; check the path for jumps")
+    if np.any(1 + air.travel_time_rate(path.position(te), path.velocity(te), o) <= 0):
+        raise ValueError("the aircraft approaches faster than sound at a solution")
     result[ok] = te
     return result
 
@@ -254,21 +368,39 @@ def heard(path, observer, t_heard, f0, air=Air()):
 
 
 def closest_approach(path, observer, air=Air(), points=5001):
-    """Global minimum of straight-line distance, with both of its times."""
+    """Smallest straight-line distance, with both of its times.
+
+    Distance is sampled at ``points`` times, then every promising dip is refined.
+    A dip that falls entirely between two samples is missed. Distance cannot
+    change faster than the aircraft moves, so the result is at most
+    (top speed) x (sample spacing) / 2 too large. If several approaches are
+    equally close, the earliest one found is returned.
+    """
     o = _observer(observer)
+
+    def distance(t):
+        return np.linalg.norm(path.position(np.atleast_1d(t)) - o, axis=-1)
 
     def range_rate(t):
         t = np.atleast_1d(t)
         return float(np.sum((path.position(t) - o) * path.velocity(t)))
 
     t = np.linspace(path.start, path.end, points)
-    i = int(np.argmin(np.linalg.norm(path.position(t) - o, axis=-1)))
-    a, b = t[max(i - 1, 0)], t[min(i + 1, points - 1)]
-    interior = range_rate(a) < 0 < range_rate(b)
-    te = brentq(range_rate, a, b, xtol=1e-12) if interior else float(t[i])
+    r = distance(t)
+    padded = np.concatenate([[np.inf], r, [np.inf]])
+    dips = np.flatnonzero((r <= padded[:-2]) & (r <= padded[2:]))
+    dips = np.sort(dips[np.argsort(r[dips], kind="stable")][:20])
+    best = None
+    for i in dips:
+        a, b = t[max(i - 1, 0)], t[min(i + 1, points - 1)]
+        interior = range_rate(a) < 0 < range_rate(b)
+        te = brentq(range_rate, a, b, xtol=1e-12) if interior else float(t[i])
+        d = float(distance(te)[0])
+        if best is None or d < best[0] - 1e-9:
+            best = (d, te, interior)
+    d, te, interior = best
     x = path.position(np.array([te]))
-    return ClosestApproach(te, te + float(air.travel_time(x, o)[0]),
-                           float(np.linalg.norm(x - o)), interior)
+    return ClosestApproach(te, te + float(air.travel_time(x, o)[0]), d, interior)
 
 
 def waveform(path, observer, t_heard, f0, air=Air()):

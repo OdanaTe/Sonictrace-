@@ -9,7 +9,8 @@ from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
 
 from sonictrace.physics import (Air, Trajectory, closest_approach, emission_time,
-                                from_samples, heard, polynomial, sound_speed)
+                                fit_track, from_samples, heard, polynomial,
+                                sound_speed)
 
 F0 = 100.0
 GROUND = np.zeros(3)
@@ -130,45 +131,123 @@ def layered_air():
               f"{row[1]}; shadowed samples {int(true.in_shadow.sum())}/{t.size}")
 
 
+def phase_gap(position, velocity, t, te):
+    """Largest phase disagreement (cycles) between two routes to the same sound.
+
+    Route A: f0 x (change in emission time), which uses positions only.
+    Route B: the integral over time of f0 c / (c + v_r), which uses velocity.
+    Route B is written out here instead of calling heard().
+    """
+    x, v = position(te), velocity(te)
+    f = F0 * 343 / (343 + np.sum(x * v, axis=-1) / np.linalg.norm(x, axis=-1))
+    integral = np.concatenate([[0], np.cumsum((f[1:] + f[:-1]) / 2 * np.diff(t))])
+    return np.abs(F0 * (te - te[0]) - integral).max(), f
+
+
+def emission_by_bisection(position, start, end, t):
+    """Emission times from positions alone, independent of sonictrace.physics."""
+    low, high = np.full_like(t, start), np.full_like(t, end)
+    for _ in range(60):
+        mid = (low + high) / 2
+        early = mid + np.linalg.norm(position(mid), axis=-1) / 343 < t
+        low, high = np.where(early, mid, low), np.where(early, high, mid)
+    return (low + high) / 2
+
+
+def straight_lines(s, x):
+    def velocity(t):
+        i = np.clip(np.searchsorted(s, t, side="right") - 1, 0, s.size - 2)
+        return (x[i + 1] - x[i]) / (s[i + 1] - s[i])[:, None]
+    return Trajectory(
+        lambda t: np.stack([np.interp(t, s, x[:, k]) for k in range(3)], axis=-1),
+        velocity, s[0], s[-1])
+
+
 def sampling():
-    print("\n5. Error from sampled paths (worst case over the pass, braking descent "
-          "and turn)")
-    rng = np.random.default_rng(0)
+    """Compare ways to build a path from noisy samples.
 
-    def straight_lines(s, x):
-        def velocity(t):
-            i = np.clip(np.searchsorted(s, t, side="right") - 1, 0, s.size - 2)
-            return (x[i + 1] - x[i]) / (s[i + 1] - s[i])[:, None]
-        return Trajectory(
-            lambda t: np.stack([np.interp(t, s, x[:, k]) for k in range(3)], axis=-1),
-            velocity, s[0], s[-1])
-
-    def direct(s, x, v):
-        """Position and velocity interpolated separately, so position noise
-        never gets differentiated. The two are then slightly inconsistent."""
-        return Trajectory(CubicSpline(s, x), CubicSpline(s, v), s[0], s[-1])
-
-    for step in (1, 5, 10, 20):
-        result = {}
-        for path in (PATHS["braking descent"], PATHS["turn"]):
-            t = window(path)
-            true = heard(path, GROUND, t, F0).frequency
+    Rule set before the first run. The fitted track replaces the old shortcut
+    (position and velocity interpolated separately) only if, for both paths and
+    every sample spacing,
+      1. its two phase routes agree within 0.01 cycle, and
+      2. its frequency error against the true path is below that of a spline
+         through the noisy positions.
+    Its error is also reported beside the shortcut's, whichever is smaller.
+    Noise: 10 m in position, 0.5 m/s in velocity, independent. 20 trials.
+    Knots every 20 s, chosen before seeing results.
+    """
+    print("\n5. Paths from samples: median over 20 trials of the largest error "
+          "within 40 s\n   of the heard closest approach (80 s in all)")
+    passed = True
+    for name in ("braking descent", "turn"):
+        path = PATHS[name]
+        mid = closest_approach(path, GROUND).t_heard
+        t = np.linspace(mid - 40, mid + 40, 16001)
+        te_true = emission_by_bisection(path.position, *SPAN, t)
+        _, f_true = phase_gap(path.position, path.velocity, t, te_true)
+        print(f"   {name}")
+        for step in (1, 5, 10, 20):
+            rng = np.random.default_rng([step, len(name)])
             s = np.unique(np.append(np.arange(SPAN[0], SPAN[1], step), SPAN[1])).astype(float)
             x, v = path.position(s), path.velocity(s)
-            noisy = [x + rng.normal(0, 10, x.shape) for _ in range(20)]
-            cases = {"straight lines": [straight_lines(s, x)],
-                     "spline": [from_samples(s, x)],
-                     "spline, 10 m noise": [from_samples(s, n) for n in noisy],
-                     "Hermite, 10 m noise": [from_samples(s, n, v) for n in noisy],
-                     "reported velocity used directly, 10 m and 0.5 m/s noise": [
-                         direct(s, n, v + rng.normal(0, 0.5, v.shape)) for n in noisy]}
-            for label, made in cases.items():
-                errors = [np.abs(heard(p, GROUND, t, F0).frequency - true).max()
-                          for p in made]
-                result[label] = max(result.get(label, 0), np.median(errors))
-        print(f"   every {step:>2} s:")
-        for label, worst in result.items():
-            print(f"      {label:<56} {worst:.2g} Hz")
+            rows = {}
+            for _ in range(20):
+                nx, nv = x + rng.normal(0, 10, x.shape), v + rng.normal(0, 0.5, v.shape)
+                fit = fit_track(s, nx, nv, 10, 0.5, 20)
+                spline = from_samples(s, nx)
+                for label, p, q in (
+                    ("spline through positions", spline.position, spline.velocity),
+                    ("old shortcut", CubicSpline(s, nx), CubicSpline(s, nv)),
+                    ("fitted track", fit.path.position, fit.path.velocity),
+                ):
+                    te = emission_by_bisection(p, *SPAN, t)
+                    gap, f = phase_gap(p, q, t, te)
+                    if label == "fitted track":
+                        own = heard(fit.path, GROUND, t, F0)
+                        gap = max(gap, F0 * np.abs(own.t_emit - te).max(),
+                                  np.abs(own.frequency - f).max())
+                    rows.setdefault(label, []).append(
+                        (np.abs(f - f_true).max(), np.abs(te - te_true).max() * 1e3, gap,
+                         fit.position_misfit, fit.velocity_misfit))
+            clean = [np.abs(heard(made, GROUND, t, F0).frequency - f_true).max()
+                     for made in (straight_lines(s, x), from_samples(s, x))]
+            print(f"      every {step:>2} s, no noise: straight lines {clean[0]:.2g} Hz, "
+                  f"spline {clean[1]:.2g} Hz")
+            for label, values in rows.items():
+                f_err, t_err, gap, m_x, m_v = np.median(values, axis=0)
+                extra = f", misfits {m_x:.2f} {m_v:.2f}" if label == "fitted track" else ""
+                print(f"         {label:<25} {f_err:6.2f} Hz, timing {t_err:5.1f} ms, "
+                      f"phase gap {np.max(np.array(values)[:, 2]):.2g} cycles{extra}")
+            ok = (np.max(np.array(rows["fitted track"])[:, 2]) < 0.01
+                  and np.median(np.array(rows["fitted track"])[:, 0])
+                  < np.median(np.array(rows["spline through positions"])[:, 0]))
+            passed &= bool(ok)
+    print(f"   Rule met in every case: {passed}")
+
+    path, t = PATHS["braking descent"], window(PATHS["braking descent"])
+    true = heard(path, GROUND, t, F0).frequency
+    s = np.arange(SPAN[0], SPAN[1] + 1.0)
+    print("   Knot spacing matters (braking descent and a 12 s weave, samples every 1 s)")
+    weave = Trajectory(
+        lambda q: path.position(q) + np.stack([0 * q, 40 * np.sin(q / 2), 0 * q], axis=-1),
+        lambda q: path.velocity(q) + np.stack([0 * q, 20 * np.cos(q / 2), 0 * q], axis=-1),
+        *SPAN)
+    weave_true = heard(weave, GROUND, t, F0).frequency
+    for spacing in (5, 20, 60):
+        cells = []
+        for target, reference in ((path, true), (weave, weave_true)):
+            runs = []
+            for k in range(20):
+                rng = np.random.default_rng([spacing, k])
+                fit = fit_track(s, target.position(s) + rng.normal(0, 10, (s.size, 3)),
+                                target.velocity(s) + rng.normal(0, 0.5, (s.size, 3)),
+                                10, 0.5, spacing)
+                runs.append((np.abs(heard(fit.path, GROUND, t, F0).frequency
+                                    - reference).max(), fit.position_misfit,
+                             fit.velocity_misfit))
+            e, m_x, m_v = np.median(runs, axis=0)
+            cells.append(f"{e:.2f} Hz (misfits {m_x:.2f}, {m_v:.2f})")
+        print(f"      knots every {spacing:>2} s: smooth {cells[0]}, weaving {cells[1]}")
 
 
 def ambiguity():
