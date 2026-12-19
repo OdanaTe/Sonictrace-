@@ -1,5 +1,9 @@
 # Real-audio tests
 
+See the separate [independent chapter validation](labelled/README.md) for
+22 aircraft chapters and six new controls. The results below cover only the
+original four recordings.
+
 **Four recordings analysed.** The propeller recording yielded one candidate
 fly-by across five falling tones. The jet was missed. Eight false positives
 remain across the jet and traffic files. The creator's benchmark is still unrun.

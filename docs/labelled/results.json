@@ -1,0 +1,355 @@
+{
+  "totals": {
+    "candidates": 0,
+    "misses": 22,
+    "candidates_ge10": 0,
+    "controls": 6,
+    "controls_with_falls": 1,
+    "control_seconds": 537.208,
+    "false_positives": 4,
+    "false_positives_per_min": 0.447,
+    "false_positives_ge10": 0
+  },
+  "recordings": [
+    {
+      "file": "78234021.webm",
+      "role": "aircraft",
+      "duration_s": 600.057,
+      "traces": 0,
+      "falls": [],
+      "events": [
+        {
+          "start_s": 0,
+          "end_s": 50,
+          "label": "Saab 2000",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 50,
+          "end_s": 106,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 106,
+          "end_s": 152,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 152,
+          "end_s": 214,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 214,
+          "end_s": 267,
+          "label": "CRJ-700",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 267,
+          "end_s": 320,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 347,
+          "end_s": 395,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 395,
+          "end_s": 477,
+          "label": "CRJ-700",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 477,
+          "end_s": 533,
+          "label": "CRJ-900",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 533,
+          "end_s": 599,
+          "label": "A319-111",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        }
+      ],
+      "unmatched_ids": []
+    },
+    {
+      "file": "189998730.webm",
+      "role": "aircraft",
+      "duration_s": 655.332,
+      "traces": 6,
+      "falls": [],
+      "events": [
+        {
+          "start_s": 0,
+          "end_s": 43,
+          "label": "A300 landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 43,
+          "end_s": 83,
+          "label": "737-900ER landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 83,
+          "end_s": 159,
+          "label": "767-300F takeoff",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 159,
+          "end_s": 190,
+          "label": "737-800 landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 190,
+          "end_s": 230,
+          "label": "E175 landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 230,
+          "end_s": 308,
+          "label": "767-200F takeoff",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 308,
+          "end_s": 362,
+          "label": "747-8F landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 362,
+          "end_s": 422,
+          "label": "737-800 takeoff",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 422,
+          "end_s": 482,
+          "label": "Beech C-99 landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 482,
+          "end_s": 545,
+          "label": "E175 takeoff",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 545,
+          "end_s": 586,
+          "label": "737-800F landing",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        },
+        {
+          "start_s": 586,
+          "end_s": 655.332,
+          "label": "A321 takeoff",
+          "outcome": "miss",
+          "trace_ids": [],
+          "any_ge10": false
+        }
+      ],
+      "unmatched_ids": []
+    },
+    {
+      "file": "187347012.ogg",
+      "role": "traffic",
+      "duration_s": 24.427,
+      "traces": 0,
+      "falls": [],
+      "false_positives": 0,
+      "false_positives_ge10": 0
+    },
+    {
+      "file": "147599242.ogg",
+      "role": "traffic",
+      "duration_s": 303.625,
+      "traces": 109,
+      "falls": [],
+      "false_positives": 0,
+      "false_positives_ge10": 0
+    },
+    {
+      "file": "42993603.ogg",
+      "role": "machinery",
+      "duration_s": 63.77,
+      "traces": 57,
+      "falls": [
+        {
+          "id": 23,
+          "status": "candidate",
+          "shape": "falling",
+          "start_s": 1.75,
+          "end_s": 17.5,
+          "duration_s": 15.75,
+          "start_hz": 206.984,
+          "end_hz": 203.499,
+          "implied_speed_m_s": 2.9,
+          "median_snr_db": 15.11,
+          "peak_snr_db": 21.23,
+          "fill": 0.938,
+          "steepest_fall_s": 9.0,
+          "steepest_fall_hz_per_s": -0.668
+        },
+        {
+          "id": 25,
+          "status": "candidate",
+          "shape": "falling",
+          "start_s": 2.75,
+          "end_s": 17.25,
+          "duration_s": 14.5,
+          "start_hz": 247.343,
+          "end_hz": 242.772,
+          "implied_speed_m_s": 3.2,
+          "median_snr_db": 13.6,
+          "peak_snr_db": 17.19,
+          "fill": 0.881,
+          "steepest_fall_s": 9.0,
+          "steepest_fall_hz_per_s": -0.905
+        },
+        {
+          "id": 27,
+          "status": "candidate",
+          "shape": "falling",
+          "start_s": 3.0,
+          "end_s": 17.0,
+          "duration_s": 14.0,
+          "start_hz": 126.941,
+          "end_hz": 124.686,
+          "implied_speed_m_s": 3.1,
+          "median_snr_db": 12.31,
+          "peak_snr_db": 15.34,
+          "fill": 1.0,
+          "steepest_fall_s": 6.25,
+          "steepest_fall_hz_per_s": -0.476
+        },
+        {
+          "id": 44,
+          "status": "candidate",
+          "shape": "falling",
+          "start_s": 17.75,
+          "end_s": 28.5,
+          "duration_s": 10.75,
+          "start_hz": 140.117,
+          "end_hz": 138.574,
+          "implied_speed_m_s": 1.9,
+          "median_snr_db": 20.08,
+          "peak_snr_db": 23.54,
+          "fill": 1.0,
+          "steepest_fall_s": 28.5,
+          "steepest_fall_hz_per_s": -0.858
+        }
+      ],
+      "false_positives": 4,
+      "false_positives_ge10": 0
+    },
+    {
+      "file": "42996760.ogg",
+      "role": "machinery",
+      "duration_s": 32.906,
+      "traces": 18,
+      "falls": [],
+      "false_positives": 0,
+      "false_positives_ge10": 0
+    },
+    {
+      "file": "154780700.ogg",
+      "role": "wind",
+      "duration_s": 60.48,
+      "traces": 0,
+      "falls": [],
+      "false_positives": 0,
+      "false_positives_ge10": 0
+    },
+    {
+      "file": "85708982.wav",
+      "role": "wind",
+      "duration_s": 52.0,
+      "traces": 0,
+      "falls": [],
+      "false_positives": 0,
+      "false_positives_ge10": 0
+    }
+  ],
+  "settings": {
+    "rate_hz": 2000,
+    "channel": null,
+    "window_s": 2.0,
+    "hop_s": 0.25,
+    "band_hz": [
+      20.01953125,
+      500.0
+    ],
+    "traces": {
+      "peak_snr_db": 8.0,
+      "min_duration_s": 10.0,
+      "min_fill": 0.6,
+      "max_gap_s": 1.5,
+      "gate_hz": 1.0,
+      "predict_s": 2.5
+    }
+  },
+  "versions": {
+    "sonictrace": "0.1.0",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  }
+}
