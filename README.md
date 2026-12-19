@@ -29,6 +29,7 @@ python -m sonictrace demo                                  # synthetic example
 python -m sonictrace analyze video.mp4 --out outputs/run1  # your own file
 python -m pytest                                           # tests
 python -m scripts.measure_synthetic                        # error rates, ~2 min
+python -m sonictrace.grouping outputs/run1/traces.csv      # optional: group traces
 ```
 
 | Output | Content |
@@ -54,6 +55,11 @@ traces. `python -m sonictrace analyze -h` lists them all.
 4. **`plots.py`**, **`cli.py`**: diagnostics and commands.
 5. **`physics.py`**: predicts the heard frequency for a given path. The detector
    does not use it.
+6. **`grouping.py`** (optional): groups traces into candidate events, harmonics
+   whose ratio stays constant while their pitch changes, and fragments of one
+   partial. Trace IDs are kept and every group says why it was formed.
+   `discriminator.py` is an experimental fly-by/machine check that **failed its
+   held-out test**; its label is advisory. See [docs/GROUPING.md](docs/GROUPING.md).
 
 `synthetic.py` makes test fly-bys from sound travel time alone, without using a
 Doppler formula, so it can serve as an independent check on one.
@@ -93,7 +99,9 @@ reality a distant aircraft is also quieter.
 
 - Real background sound is not white. Three real files already gave 1.3 false
   `falling` traces per minute, against none in white noise.
-- One fly-by can be split into several traces; harmonics are not yet grouped.
+- One fly-by can be split into several traces. Optional grouping joins harmonics
+  and short gaps, but not the long gap the detector often leaves at closest
+  approach (docs/GROUPING.md).
 - The 2 s window blurs fast pitch changes, which costs sensitivity near the
   closest approach of nearby aircraft.
 - Noise-floor estimates are less reliable within about 7 Hz of the band edges.
@@ -110,6 +118,7 @@ reality a distant aircraft is also quieter.
 | Independent audio audits | [audits/](audits/README.md) |
 | Tracker speed and equivalence | [docs/TRACK_PERFORMANCE.md](docs/TRACK_PERFORMANCE.md) |
 | Original method and replications | [docs/RESEARCH.md](docs/RESEARCH.md) |
+| Harmonic grouping, fly-by/machine check (synthetic) | [docs/GROUPING.md](docs/GROUPING.md) |
 
 ## Scope and privacy
 

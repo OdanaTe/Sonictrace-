@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    python -m scripts.measure_grouping                 # everything, ~3 min
+    python -m scripts.measure_grouping                 # everything, ~3-4 min
     python -m scripts.measure_grouping --part dev      # discriminator dev set only
     python -m scripts.measure_grouping --out docs/grouping/results.json
 
@@ -32,6 +32,9 @@ from sonictrace.traces import find_traces
 
 RATE = 2000
 SECONDS = 160.0
+# Grouping scenes. Stream 7 was the first look and stream 17 was used to diagnose
+# failures and choose the continuation slope rule; stream 8 is reported.
+SEED_STREAM = 8
 
 # Written before the held-out run; see docs/GROUPING.md.
 PASS_RULE = {
@@ -170,7 +173,7 @@ def measure_grouping(trials):
         for fi, family in enumerate(GROUPING_FAMILIES):
             total = {}
             for k in range(trials):
-                rng = np.random.default_rng([7, fi, k])
+                rng = np.random.default_rng([SEED_STREAM, fi, k])
                 sources = grouping_scene(family, rng)
                 kinds = {i: s.kind for i, s in enumerate(sources)}
                 if mode == "ideal":
@@ -196,6 +199,7 @@ def measure_grouping(trials):
                   f"/ {total.get('merged_groups', 0):>2} groups | splits "
                   f"{pairs.get('false_split', 0):>3} pairs / {total.get('split_sources', 0):>2} "
                   f"of {total.get('sources_seen', 0):>2} sources {total.get('split_sources_by_kind', {})}"
+                  f" ({total.get('split_across_long_gap', 0)} across >6 s gaps)"
                   f" | mixed traces {total.get('mixed_traces', 0)}")
     return out
 
@@ -293,7 +297,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--part", choices=["all", "grouping", "dev", "held-out"], default="all")
     p.add_argument("--trials", type=int, default=12, help="scenes per grouping family")
-    p.add_argument("--disc-trials", type=int, default=20, help="cases per discriminator family")
+    p.add_argument("--dev-trials", type=int, default=15, help="cases per development family")
+    p.add_argument("--disc-trials", type=int, default=20, help="cases per held-out family")
     p.add_argument("--out", help="write results as JSON")
     args = p.parse_args(argv)
     results = {"settings": {"grouping": GroupSettings().__dict__,
@@ -303,7 +308,7 @@ def main(argv=None):
         results["grouping"] = measure_grouping(args.trials)
     for split, name in ((0, "dev"), (1, "held-out")):
         if args.part in ("all", name):
-            rows = measure_discriminator(split, args.disc_trials)
+            rows = measure_discriminator(split, args.dev_trials if split == 0 else args.disc_trials)
             fam, auc = summarise(rows)
             entry = {"families": fam, "auc_flyby_above_machine": auc}
             if split == 1:

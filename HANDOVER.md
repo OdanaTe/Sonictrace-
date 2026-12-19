@@ -3,6 +3,7 @@
 Start here for the current validation results and remaining work.
 
 Last updated 19 December 2026, when all reviewed branches were merged into `main`.
+Branch `claude/harmonic-grouping` (not merged) adds optional grouping.
 
 ## Status
 
@@ -27,6 +28,11 @@ candidate that nobody could confirm independently. In a separate labelled test,
 | `sonictrace/traces.py` | Links spectral peaks into candidate traces |
 | `sonictrace/synthetic.py` | Fly-bys built from sound travel time, for tests |
 | `sonictrace/physics.py` | Forward Doppler model; not used by the detector |
+| `sonictrace/grouping.py` | Optional: groups traces into candidate events, keeping trace IDs |
+| `sonictrace/discriminator.py` | Experimental fly-by/machine check; **failed its held-out test** |
+| `sonictrace/scenes.py` | Synthetic scenes with known sources, for grouping tests |
+| `scripts/measure_grouping.py` | False merges, false splits, discriminator dev/held-out |
+| `docs/GROUPING.md` | Grouping rules, error rates and the discriminator result |
 | `sonictrace/plots.py`, `cli.py` | Plots and commands |
 | `scripts/measure_synthetic.py` | Miss and false-alarm rates on synthetic audio |
 | `scripts/check_research_numbers.py` | Recomputes figures in the research notes |
@@ -45,7 +51,7 @@ candidate that nobody could confirm independently. In a separate labelled test,
 
 ```
 pip install -r requirements.txt      # also needs FFmpeg and Python 3.11+
-python -m pytest -q                  # 140 tests expected
+python -m pytest -q                  # 162 tests expected
 python -m sonictrace demo
 python -m sonictrace analyze FILE --out outputs/run1
 ```
@@ -154,7 +160,14 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
   miss and of the partial propeller trace. Not yet proven.
 - `falling` does not mean aircraft. Machines changing speed look the same, and
   their harmonics move together just as an aircraft's do.
-- Fragments are not joined and harmonics are not grouped.
+- Optional grouping (`docs/GROUPING.md`, synthetic only): harmonics and gaps up
+  to 6 s are joined. In detector runs it merged sources in 5 of 84 scenes and split
+  64 of 144 sources, 22 across gaps no link can bridge (mostly the lost drop at
+  closest approach). Steady tones are never grouped.
+- The fly-by/machine discriminator failed its pre-set held-out rule. It called
+  no machine fly-by-like, but 2 of 19 braking descents machinery-like, and it
+  called only 18 of 39 fly-bys fly-by-like. Its straight-flight shape test does not
+  suit non-straight paths.
 - `max_gap_s` allows slightly longer gaps than its name says: matching happens
   before expiry, so a 1.75 s gap passed a 1.5 s limit
   (`audits/phase1/REVIEW.md`). Decide the meaning, then fix or rename it.
@@ -174,7 +187,10 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
    independently noted times, plus new machinery controls. Fix the rule first. The
    design is in `docs/labelled/README.md`.
 3. Decide what `max_gap_s` means and add a test.
-4. Join fragments and group harmonics into one event.
+4. Grouping exists (`docs/GROUPING.md`). Next: try it on the detector's real
+   outputs in `docs/results/` and `docs/labelled/`, and only then consider
+   bridging the closest-approach gap with the physics model, testing against
+   two fly-bys passing in turn.
 5. Only once real detections work: fit the physics model to traces, starting with
    synthetic ones. Report ranges, and compare with a steady tone and a slow drift.
 6. Ask the video's creator for the benchmark file or written permission.

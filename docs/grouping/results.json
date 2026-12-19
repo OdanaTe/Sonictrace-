@@ -1,0 +1,3565 @@
+{
+ "settings": {
+  "grouping": {
+   "max_harmonic": 8,
+   "min_overlap_s": 4.0,
+   "min_modulation": 0.01,
+   "max_ratio_spread": 0.004,
+   "ratio_tol": 0.008,
+   "min_comodulation": 5.0,
+   "max_join_gap_s": 6.0,
+   "join_tol": 0.012,
+   "join_tol_per_s": 0.004,
+   "join_fit_s": 4.0,
+   "join_slope_tol": 0.002,
+   "join_slope_rel": 0.5,
+   "max_join_overlap_s": 0.5
+  },
+  "discriminator": {
+   "sigma_hz": 0.1,
+   "flyby_shape": 0.5,
+   "machine_shape": -0.5,
+   "flyby_envelope_db": 0.3,
+   "machine_envelope_db": -0.5
+  },
+  "pass_rule": {
+   "max_flyby_called_machinery": 0.1,
+   "max_machinery_called_flyby": 0.1,
+   "min_flyby_called_flyby": 0.5,
+   "min_machinery_called_machinery": 0.5
+  },
+  "seconds": 160.0,
+  "rate_hz": 2000
+ },
+ "grouping": {
+  "ideal": {
+   "overlapping_harmonics": {
+    "scenes": 12,
+    "traces": 36,
+    "traces_with_one_source": 36,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 36,
+     "false_merge": 0,
+     "false_split": 0,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 0,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "flyby": 0
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.0
+   },
+   "missing_fundamental": {
+    "scenes": 12,
+    "traces": 36,
+    "traces_with_one_source": 36,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 36,
+     "false_merge": 0,
+     "false_split": 0,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 0,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "flyby": 0
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.0
+   },
+   "fragmented": {
+    "scenes": 12,
+    "traces": 235,
+    "traces_with_one_source": 235,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 1797,
+     "false_merge": 0,
+     "false_split": 423,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 5,
+    "split_across_long_gap": 2,
+    "split_sources_by_kind": {
+     "flyby": 5
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.191
+   },
+   "crossing_tones": {
+    "scenes": 12,
+    "traces": 60,
+    "traces_with_one_source": 60,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 36,
+     "false_merge": 0,
+     "false_split": 0,
+     "different_source_apart": 84
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 36,
+    "split_sources": 0,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "flyby": 0,
+     "machine": 0,
+     "steady": 0
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.0
+   },
+   "unrelated_simultaneous": {
+    "scenes": 12,
+    "traces": 84,
+    "traces_with_one_source": 84,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 48,
+     "false_merge": 0,
+     "false_split": 12,
+     "different_source_apart": 192
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 36,
+    "split_sources": 12,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "flyby": 0,
+     "machine": 0,
+     "steady": 12
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.2
+   },
+   "slowing_machinery": {
+    "scenes": 12,
+    "traces": 36,
+    "traces_with_one_source": 36,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 36,
+     "false_merge": 0,
+     "false_split": 0,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 0,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "machine": 0
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.0
+   },
+   "two_flybys": {
+    "scenes": 12,
+    "traces": 72,
+    "traces_with_one_source": 72,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 72,
+     "false_merge": 0,
+     "false_split": 0,
+     "different_source_apart": 108
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 24,
+    "split_sources": 0,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "flyby": 0
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.0
+   }
+  },
+  "detector": {
+   "overlapping_harmonics": {
+    "scenes": 12,
+    "traces": 55,
+    "traces_with_one_source": 55,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 96,
+     "false_merge": 0,
+     "false_split": 8,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 3,
+    "split_across_long_gap": 3,
+    "split_sources_by_kind": {
+     "flyby": 3
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.077
+   },
+   "missing_fundamental": {
+    "scenes": 12,
+    "traces": 62,
+    "traces_with_one_source": 62,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 101,
+     "false_merge": 0,
+     "false_split": 34,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 4,
+    "split_across_long_gap": 4,
+    "split_sources_by_kind": {
+     "flyby": 4
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.252
+   },
+   "fragmented": {
+    "scenes": 12,
+    "traces": 157,
+    "traces_with_one_source": 157,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 926,
+     "false_merge": 0,
+     "false_split": 152,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 7,
+    "split_across_long_gap": 3,
+    "split_sources_by_kind": {
+     "flyby": 7
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.141
+   },
+   "crossing_tones": {
+    "scenes": 12,
+    "traces": 83,
+    "traces_with_one_source": 81,
+    "mixed_traces": 2,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 93,
+     "false_merge": 1,
+     "false_split": 12,
+     "different_source_apart": 136
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 1,
+    "sources_seen": 36,
+    "split_sources": 4,
+    "split_across_long_gap": 2,
+    "split_sources_by_kind": {
+     "flyby": 2,
+     "machine": 1,
+     "steady": 1
+    },
+    "false_merge_share_of_grouped_pairs": 0.011,
+    "false_split_share_of_same_source_pairs": 0.114
+   },
+   "unrelated_simultaneous": {
+    "scenes": 12,
+    "traces": 137,
+    "traces_with_one_source": 133,
+    "mixed_traces": 4,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 104,
+     "false_merge": 2,
+     "false_split": 123,
+     "different_source_apart": 479
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 1,
+    "sources_seen": 36,
+    "split_sources": 24,
+    "split_across_long_gap": 3,
+    "split_sources_by_kind": {
+     "flyby": 7,
+     "machine": 6,
+     "steady": 11
+    },
+    "false_merge_share_of_grouped_pairs": 0.019,
+    "false_split_share_of_same_source_pairs": 0.542
+   },
+   "slowing_machinery": {
+    "scenes": 12,
+    "traces": 62,
+    "traces_with_one_source": 62,
+    "mixed_traces": 0,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 49,
+     "false_merge": 0,
+     "false_split": 86,
+     "different_source_apart": 0
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 0,
+    "sources_seen": 12,
+    "split_sources": 10,
+    "split_across_long_gap": 0,
+    "split_sources_by_kind": {
+     "machine": 10
+    },
+    "false_merge_share_of_grouped_pairs": 0.0,
+    "false_split_share_of_same_source_pairs": 0.637
+   },
+   "two_flybys": {
+    "scenes": 12,
+    "traces": 128,
+    "traces_with_one_source": 122,
+    "mixed_traces": 6,
+    "unmatched_traces": 0,
+    "pairs": {
+     "same_source_same_group": 215,
+     "false_merge": 11,
+     "false_split": 79,
+     "different_source_apart": 284
+    },
+    "wrong_harmonic_ratio_pairs": 0,
+    "merged_groups": 3,
+    "sources_seen": 24,
+    "split_sources": 12,
+    "split_across_long_gap": 7,
+    "split_sources_by_kind": {
+     "flyby": 12
+    },
+    "false_merge_share_of_grouped_pairs": 0.049,
+    "false_split_share_of_same_source_pairs": 0.269
+   }
+  }
+ },
+ "discriminator_dev": {
+  "families": {
+   "flyby/straight": {
+    "cases": 15,
+    "flyby-like": 15,
+    "assessed": 15
+   },
+   "machine/linear": {
+    "cases": 15,
+    "machinery-like": 11,
+    "no falling group": 3,
+    "uncertain": 1,
+    "assessed": 12
+   },
+   "machine/exponential": {
+    "cases": 15,
+    "machinery-like": 14,
+    "no falling group": 1,
+    "assessed": 14
+   }
+  },
+  "auc_flyby_above_machine": {
+   "shape_score": 1.0,
+   "envelope_gain_db": 1.0,
+   "implied_speed_m_s": 0.826
+  },
+  "cases": {
+   "flyby/straight": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 85.3,
+     "shape_score": 1.764,
+     "envelope_gain_db": 1.029,
+     "straight_flight_fit": {
+      "f0_hz": 66.43,
+      "speed_m_s": 89.9,
+      "distance_m": 2123.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.79
+     },
+     "tanh_fit_rms_sigma": 4.62,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.79 sigma, tanh 4.62 sigma (shape score +1.76)",
+      "spreading loss explains loudness +1.03 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 50.5,
+     "shape_score": 1.194,
+     "envelope_gain_db": 0.604,
+     "straight_flight_fit": {
+      "f0_hz": 79.529,
+      "speed_m_s": 60.0,
+      "distance_m": 2657.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.48
+     },
+     "tanh_fit_rms_sigma": 1.58,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.48 sigma, tanh 1.58 sigma (shape score +1.19)",
+      "spreading loss explains loudness +0.60 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 96.6,
+     "shape_score": 1.706,
+     "envelope_gain_db": 1.215,
+     "straight_flight_fit": {
+      "f0_hz": 79.632,
+      "speed_m_s": 101.9,
+      "distance_m": 2445.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.85
+     },
+     "tanh_fit_rms_sigma": 4.67,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.85 sigma, tanh 4.67 sigma (shape score +1.71)",
+      "spreading loss explains loudness +1.21 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 54.4,
+     "shape_score": 1.35,
+     "envelope_gain_db": 1.0,
+     "straight_flight_fit": {
+      "f0_hz": 100.008,
+      "speed_m_s": 56.6,
+      "distance_m": 1124.0,
+      "t_cpa_emit_s": 75.02,
+      "rms_sigma": 1.0
+     },
+     "tanh_fit_rms_sigma": 3.87,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 1.00 sigma, tanh 3.87 sigma (shape score +1.35)",
+      "spreading loss explains loudness +1.00 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 62.7,
+     "shape_score": 2.136,
+     "envelope_gain_db": 0.804,
+     "straight_flight_fit": {
+      "f0_hz": 93.959,
+      "speed_m_s": 69.2,
+      "distance_m": 2248.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.43
+     },
+     "tanh_fit_rms_sigma": 3.65,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.43 sigma, tanh 3.65 sigma (shape score +2.14)",
+      "spreading loss explains loudness +0.80 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 123.5,
+     "shape_score": 2.268,
+     "envelope_gain_db": 0.598,
+     "straight_flight_fit": {
+      "f0_hz": 89.159,
+      "speed_m_s": 127.5,
+      "distance_m": 2230.0,
+      "t_cpa_emit_s": 75.02,
+      "rms_sigma": 0.92
+     },
+     "tanh_fit_rms_sigma": 8.89,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.92 sigma, tanh 8.89 sigma (shape score +2.27)",
+      "spreading loss explains loudness +0.60 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 48.9,
+     "shape_score": 1.056,
+     "envelope_gain_db": 0.66,
+     "straight_flight_fit": {
+      "f0_hz": 65.173,
+      "speed_m_s": 54.0,
+      "distance_m": 1625.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.59
+     },
+     "tanh_fit_rms_sigma": 1.71,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.59 sigma, tanh 1.71 sigma (shape score +1.06)",
+      "spreading loss explains loudness +0.66 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 1,
+     "shape": "falling",
+     "implied_speed_m_s": 23.4,
+     "shape_score": 1.479,
+     "envelope_gain_db": 0.888,
+     "straight_flight_fit": {
+      "f0_hz": 81.698,
+      "speed_m_s": 126.7,
+      "distance_m": 1219.0,
+      "t_cpa_emit_s": 75.03,
+      "rms_sigma": 0.86
+     },
+     "tanh_fit_rms_sigma": 3.77,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.86 sigma, tanh 3.77 sigma (shape score +1.48)",
+      "spreading loss explains loudness +0.89 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 55.5,
+     "shape_score": 1.066,
+     "envelope_gain_db": 0.615,
+     "straight_flight_fit": {
+      "f0_hz": 73.314,
+      "speed_m_s": 65.4,
+      "distance_m": 2830.0,
+      "t_cpa_emit_s": 75.01,
+      "rms_sigma": 0.58
+     },
+     "tanh_fit_rms_sigma": 1.69,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.58 sigma, tanh 1.69 sigma (shape score +1.07)",
+      "spreading loss explains loudness +0.61 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 119.7,
+     "shape_score": 1.836,
+     "envelope_gain_db": 0.709,
+     "straight_flight_fit": {
+      "f0_hz": 76.579,
+      "speed_m_s": 125.1,
+      "distance_m": 1929.0,
+      "t_cpa_emit_s": 74.98,
+      "rms_sigma": 1.19
+     },
+     "tanh_fit_rms_sigma": 7.48,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 1.19 sigma, tanh 7.48 sigma (shape score +1.84)",
+      "spreading loss explains loudness +0.71 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 67.2,
+     "shape_score": 1.695,
+     "envelope_gain_db": 0.803,
+     "straight_flight_fit": {
+      "f0_hz": 99.413,
+      "speed_m_s": 71.4,
+      "distance_m": 1773.0,
+      "t_cpa_emit_s": 74.99,
+      "rms_sigma": 0.87
+     },
+     "tanh_fit_rms_sigma": 4.73,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.87 sigma, tanh 4.73 sigma (shape score +1.70)",
+      "spreading loss explains loudness +0.80 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 82.9,
+     "shape_score": 1.856,
+     "envelope_gain_db": 0.845,
+     "straight_flight_fit": {
+      "f0_hz": 104.79,
+      "speed_m_s": 86.2,
+      "distance_m": 1692.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.9
+     },
+     "tanh_fit_rms_sigma": 5.73,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.90 sigma, tanh 5.73 sigma (shape score +1.86)",
+      "spreading loss explains loudness +0.84 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 111.1,
+     "shape_score": 2.436,
+     "envelope_gain_db": 1.074,
+     "straight_flight_fit": {
+      "f0_hz": 90.633,
+      "speed_m_s": 113.3,
+      "distance_m": 1687.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.72
+     },
+     "tanh_fit_rms_sigma": 8.26,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.72 sigma, tanh 8.26 sigma (shape score +2.44)",
+      "spreading loss explains loudness +1.07 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 69.2,
+     "shape_score": 1.061,
+     "envelope_gain_db": 1.045,
+     "straight_flight_fit": {
+      "f0_hz": 65.527,
+      "speed_m_s": 74.0,
+      "distance_m": 1585.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.97
+     },
+     "tanh_fit_rms_sigma": 2.79,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.97 sigma, tanh 2.79 sigma (shape score +1.06)",
+      "spreading loss explains loudness +1.05 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 50.2,
+     "shape_score": 0.733,
+     "envelope_gain_db": 0.502,
+     "straight_flight_fit": {
+      "f0_hz": 101.792,
+      "speed_m_s": 58.6,
+      "distance_m": 2422.0,
+      "t_cpa_emit_s": 75.03,
+      "rms_sigma": 0.97
+     },
+     "tanh_fit_rms_sigma": 2.01,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.97 sigma, tanh 2.01 sigma (shape score +0.73)",
+      "spreading loss explains loudness +0.50 dB better than constant"
+     ]
+    }
+   ],
+   "machine/linear": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 68.3,
+     "shape_score": -0.344,
+     "envelope_gain_db": -5.196,
+     "straight_flight_fit": {
+      "f0_hz": 65.507,
+      "speed_m_s": 70.9,
+      "distance_m": 706.0,
+      "t_cpa_emit_s": 92.63,
+      "rms_sigma": 10.77
+     },
+     "tanh_fit_rms_sigma": 7.64,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.77 sigma, tanh 7.64 sigma (shape score -0.34)",
+      "spreading loss explains loudness -5.20 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 31.0,
+     "shape_score": -0.261,
+     "envelope_gain_db": -3.986,
+     "straight_flight_fit": {
+      "f0_hz": 107.148,
+      "speed_m_s": 33.8,
+      "distance_m": 660.0,
+      "t_cpa_emit_s": 104.0,
+      "rms_sigma": 12.23
+     },
+     "tanh_fit_rms_sigma": 9.43,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.23 sigma, tanh 9.43 sigma (shape score -0.26)",
+      "spreading loss explains loudness -3.99 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 25.8,
+     "shape_score": -0.348,
+     "envelope_gain_db": -5.002,
+     "straight_flight_fit": {
+      "f0_hz": 88.304,
+      "speed_m_s": 26.7,
+      "distance_m": 223.0,
+      "t_cpa_emit_s": 87.83,
+      "rms_sigma": 6.58
+     },
+     "tanh_fit_rms_sigma": 4.65,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 6.58 sigma, tanh 4.65 sigma (shape score -0.35)",
+      "spreading loss explains loudness -5.00 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 37.1,
+     "shape_score": -0.363,
+     "envelope_gain_db": -4.824,
+     "straight_flight_fit": {
+      "f0_hz": 68.064,
+      "speed_m_s": 38.2,
+      "distance_m": 312.0,
+      "t_cpa_emit_s": 87.68,
+      "rms_sigma": 7.6
+     },
+     "tanh_fit_rms_sigma": 5.29,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.60 sigma, tanh 5.29 sigma (shape score -0.36)",
+      "spreading loss explains loudness -4.82 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 51.0,
+     "shape_score": -0.002,
+     "envelope_gain_db": -0.438,
+     "straight_flight_fit": {
+      "f0_hz": 61.046,
+      "speed_m_s": 179.7,
+      "distance_m": 4651.0,
+      "t_cpa_emit_s": 61.27,
+      "rms_sigma": 2.2
+     },
+     "tanh_fit_rms_sigma": 2.2,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 2.20 sigma, tanh 2.20 sigma (shape score -0.00)",
+      "spreading loss explains loudness -0.44 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 44.1,
+     "shape_score": -0.291,
+     "envelope_gain_db": -4.103,
+     "straight_flight_fit": {
+      "f0_hz": 78.152,
+      "speed_m_s": 46.7,
+      "distance_m": 655.0,
+      "t_cpa_emit_s": 89.12,
+      "rms_sigma": 9.77
+     },
+     "tanh_fit_rms_sigma": 7.3,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.77 sigma, tanh 7.30 sigma (shape score -0.29)",
+      "spreading loss explains loudness -4.10 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 52.0,
+     "shape_score": -0.318,
+     "envelope_gain_db": -4.075,
+     "straight_flight_fit": {
+      "f0_hz": 95.643,
+      "speed_m_s": 54.5,
+      "distance_m": 681.0,
+      "t_cpa_emit_s": 59.21,
+      "rms_sigma": 12.44
+     },
+     "tanh_fit_rms_sigma": 9.06,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.44 sigma, tanh 9.06 sigma (shape score -0.32)",
+      "spreading loss explains loudness -4.08 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 49.8,
+     "shape_score": -0.275,
+     "envelope_gain_db": -2.837,
+     "straight_flight_fit": {
+      "f0_hz": 71.708,
+      "speed_m_s": 53.2,
+      "distance_m": 919.0,
+      "t_cpa_emit_s": 65.86,
+      "rms_sigma": 13.16
+     },
+     "tanh_fit_rms_sigma": 9.99,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 13.16 sigma, tanh 9.99 sigma (shape score -0.28)",
+      "spreading loss explains loudness -2.84 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 38.9,
+     "shape_score": -0.274,
+     "envelope_gain_db": -3.057,
+     "straight_flight_fit": {
+      "f0_hz": 79.125,
+      "speed_m_s": 41.6,
+      "distance_m": 703.0,
+      "t_cpa_emit_s": 66.83,
+      "rms_sigma": 11.24
+     },
+     "tanh_fit_rms_sigma": 8.54,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.24 sigma, tanh 8.54 sigma (shape score -0.27)",
+      "spreading loss explains loudness -3.06 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 29.7,
+     "shape_score": -0.264,
+     "envelope_gain_db": -3.309,
+     "straight_flight_fit": {
+      "f0_hz": 107.37,
+      "speed_m_s": 31.9,
+      "distance_m": 578.0,
+      "t_cpa_emit_s": 76.93,
+      "rms_sigma": 11.74
+     },
+     "tanh_fit_rms_sigma": 9.01,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.74 sigma, tanh 9.01 sigma (shape score -0.26)",
+      "spreading loss explains loudness -3.31 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 68.4,
+     "shape_score": -0.287,
+     "envelope_gain_db": -4.324,
+     "straight_flight_fit": {
+      "f0_hz": 94.24,
+      "speed_m_s": 72.7,
+      "distance_m": 1164.0,
+      "t_cpa_emit_s": 87.0,
+      "rms_sigma": 17.6
+     },
+     "tanh_fit_rms_sigma": 13.22,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 17.60 sigma, tanh 13.22 sigma (shape score -0.29)",
+      "spreading loss explains loudness -4.32 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 63.1,
+     "shape_score": -0.326,
+     "envelope_gain_db": -4.723,
+     "straight_flight_fit": {
+      "f0_hz": 101.166,
+      "speed_m_s": 66.0,
+      "distance_m": 792.0,
+      "t_cpa_emit_s": 88.52,
+      "rms_sigma": 10.2
+     },
+     "tanh_fit_rms_sigma": 7.37,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.20 sigma, tanh 7.37 sigma (shape score -0.33)",
+      "spreading loss explains loudness -4.72 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    }
+   ],
+   "machine/exponential": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 40.5,
+     "shape_score": 0.269,
+     "envelope_gain_db": -3.453,
+     "straight_flight_fit": {
+      "f0_hz": 109.817,
+      "speed_m_s": 43.2,
+      "distance_m": 646.0,
+      "t_cpa_emit_s": 56.0,
+      "rms_sigma": 7.31
+     },
+     "tanh_fit_rms_sigma": 9.56,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.31 sigma, tanh 9.56 sigma (shape score +0.27)",
+      "spreading loss explains loudness -3.45 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 47.0,
+     "shape_score": 0.079,
+     "envelope_gain_db": -3.006,
+     "straight_flight_fit": {
+      "f0_hz": 75.023,
+      "speed_m_s": 49.0,
+      "distance_m": 780.0,
+      "t_cpa_emit_s": 80.24,
+      "rms_sigma": 7.55
+     },
+     "tanh_fit_rms_sigma": 8.17,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.55 sigma, tanh 8.17 sigma (shape score +0.08)",
+      "spreading loss explains loudness -3.01 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 9.5,
+     "shape_score": -1.381,
+     "envelope_gain_db": -4.688,
+     "straight_flight_fit": {
+      "f0_hz": 107.102,
+      "speed_m_s": 35.2,
+      "distance_m": 266.0,
+      "t_cpa_emit_s": 61.01,
+      "rms_sigma": 1.91
+     },
+     "tanh_fit_rms_sigma": 0.48,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.91 sigma, tanh 0.48 sigma (shape score -1.38)",
+      "spreading loss explains loudness -4.69 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 45.0,
+     "shape_score": 0.065,
+     "envelope_gain_db": -3.341,
+     "straight_flight_fit": {
+      "f0_hz": 95.207,
+      "speed_m_s": 47.0,
+      "distance_m": 787.0,
+      "t_cpa_emit_s": 85.87,
+      "rms_sigma": 9.34
+     },
+     "tanh_fit_rms_sigma": 9.96,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.34 sigma, tanh 9.96 sigma (shape score +0.06)",
+      "spreading loss explains loudness -3.34 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 33.9,
+     "shape_score": 0.232,
+     "envelope_gain_db": -5.182,
+     "straight_flight_fit": {
+      "f0_hz": 72.458,
+      "speed_m_s": 35.0,
+      "distance_m": 233.0,
+      "t_cpa_emit_s": 50.67,
+      "rms_sigma": 3.08
+     },
+     "tanh_fit_rms_sigma": 3.88,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.08 sigma, tanh 3.88 sigma (shape score +0.23)",
+      "spreading loss explains loudness -5.18 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 47.6,
+     "shape_score": -1.019,
+     "envelope_gain_db": -2.515,
+     "straight_flight_fit": {
+      "f0_hz": 82.424,
+      "speed_m_s": 105.9,
+      "distance_m": 1961.0,
+      "t_cpa_emit_s": 76.15,
+      "rms_sigma": 2.76
+     },
+     "tanh_fit_rms_sigma": 0.99,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.76 sigma, tanh 0.99 sigma (shape score -1.02)",
+      "spreading loss explains loudness -2.52 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 62.3,
+     "shape_score": 0.117,
+     "envelope_gain_db": -2.648,
+     "straight_flight_fit": {
+      "f0_hz": 101.031,
+      "speed_m_s": 67.1,
+      "distance_m": 1494.0,
+      "t_cpa_emit_s": 84.86,
+      "rms_sigma": 13.98
+     },
+     "tanh_fit_rms_sigma": 15.73,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 13.98 sigma, tanh 15.73 sigma (shape score +0.12)",
+      "spreading loss explains loudness -2.65 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 18.0,
+     "shape_score": -1.133,
+     "envelope_gain_db": -3.48,
+     "straight_flight_fit": {
+      "f0_hz": 97.665,
+      "speed_m_s": 52.0,
+      "distance_m": 561.0,
+      "t_cpa_emit_s": 81.3,
+      "rms_sigma": 2.04
+     },
+     "tanh_fit_rms_sigma": 0.66,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.04 sigma, tanh 0.66 sigma (shape score -1.13)",
+      "spreading loss explains loudness -3.48 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 56.5,
+     "shape_score": 0.101,
+     "envelope_gain_db": -2.324,
+     "straight_flight_fit": {
+      "f0_hz": 71.147,
+      "speed_m_s": 60.6,
+      "distance_m": 1337.0,
+      "t_cpa_emit_s": 79.46,
+      "rms_sigma": 9.36
+     },
+     "tanh_fit_rms_sigma": 10.36,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.36 sigma, tanh 10.36 sigma (shape score +0.10)",
+      "spreading loss explains loudness -2.32 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 46.3,
+     "shape_score": -0.931,
+     "envelope_gain_db": -2.506,
+     "straight_flight_fit": {
+      "f0_hz": 85.105,
+      "speed_m_s": 101.0,
+      "distance_m": 1876.0,
+      "t_cpa_emit_s": 67.92,
+      "rms_sigma": 2.82
+     },
+     "tanh_fit_rms_sigma": 1.11,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.82 sigma, tanh 1.11 sigma (shape score -0.93)",
+      "spreading loss explains loudness -2.51 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 52.6,
+     "shape_score": 0.16,
+     "envelope_gain_db": -2.954,
+     "straight_flight_fit": {
+      "f0_hz": 108.79,
+      "speed_m_s": 55.4,
+      "distance_m": 961.0,
+      "t_cpa_emit_s": 86.19,
+      "rms_sigma": 11.55
+     },
+     "tanh_fit_rms_sigma": 13.56,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.55 sigma, tanh 13.56 sigma (shape score +0.16)",
+      "spreading loss explains loudness -2.95 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 23.6,
+     "shape_score": -0.017,
+     "envelope_gain_db": -3.296,
+     "straight_flight_fit": {
+      "f0_hz": 76.812,
+      "speed_m_s": 24.2,
+      "distance_m": 404.0,
+      "t_cpa_emit_s": 82.25,
+      "rms_sigma": 8.12
+     },
+     "tanh_fit_rms_sigma": 7.99,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 8.12 sigma, tanh 7.99 sigma (shape score -0.02)",
+      "spreading loss explains loudness -3.30 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 9.6,
+     "shape_score": -1.212,
+     "envelope_gain_db": -5.008,
+     "straight_flight_fit": {
+      "f0_hz": 103.147,
+      "speed_m_s": 38.6,
+      "distance_m": 276.0,
+      "t_cpa_emit_s": 56.16,
+      "rms_sigma": 2.01
+     },
+     "tanh_fit_rms_sigma": 0.6,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.01 sigma, tanh 0.60 sigma (shape score -1.21)",
+      "spreading loss explains loudness -5.01 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 57.1,
+     "shape_score": 0.174,
+     "envelope_gain_db": -1.389,
+     "straight_flight_fit": {
+      "f0_hz": 106.046,
+      "speed_m_s": 62.4,
+      "distance_m": 1457.0,
+      "t_cpa_emit_s": 58.53,
+      "rms_sigma": 12.04
+     },
+     "tanh_fit_rms_sigma": 14.34,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.04 sigma, tanh 14.34 sigma (shape score +0.17)",
+      "spreading loss explains loudness -1.39 dB better than constant"
+     ]
+    }
+   ]
+  }
+ },
+ "discriminator_held_out": {
+  "families": {
+   "flyby/straight": {
+    "cases": 20,
+    "flyby-like": 18,
+    "uncertain": 2,
+    "assessed": 20
+   },
+   "machine/linear": {
+    "cases": 20,
+    "machinery-like": 19,
+    "no falling group": 1,
+    "assessed": 19
+   },
+   "machine/exponential": {
+    "cases": 20,
+    "machinery-like": 20,
+    "assessed": 20
+   },
+   "flyby/braking_descent": {
+    "cases": 20,
+    "machinery-like": 2,
+    "no falling group": 1,
+    "uncertain": 17,
+    "assessed": 19
+   },
+   "machine/smooth": {
+    "cases": 20,
+    "machinery-like": 16,
+    "no falling group": 4,
+    "assessed": 16
+   },
+   "machine/resonance": {
+    "cases": 20,
+    "machinery-like": 18,
+    "no falling group": 2,
+    "assessed": 18
+   }
+  },
+  "auc_flyby_above_machine": {
+   "shape_score": 0.906,
+   "envelope_gain_db": 0.999,
+   "implied_speed_m_s": 0.83
+  },
+  "pass_rule_failures": [
+   "flyby/braking_descent: 11% called machinery-like",
+   "only 18/39 flyby cases called flyby-like"
+  ],
+  "separates": false,
+  "cases": {
+   "flyby/straight": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 84.2,
+     "shape_score": 1.586,
+     "envelope_gain_db": 0.886,
+     "straight_flight_fit": {
+      "f0_hz": 68.309,
+      "speed_m_s": 89.7,
+      "distance_m": 2358.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.77
+     },
+     "tanh_fit_rms_sigma": 3.76,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.77 sigma, tanh 3.76 sigma (shape score +1.59)",
+      "spreading loss explains loudness +0.89 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 64.9,
+     "shape_score": 2.135,
+     "envelope_gain_db": 1.122,
+     "straight_flight_fit": {
+      "f0_hz": 80.797,
+      "speed_m_s": 70.2,
+      "distance_m": 2023.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.44
+     },
+     "tanh_fit_rms_sigma": 3.7,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.44 sigma, tanh 3.70 sigma (shape score +2.14)",
+      "spreading loss explains loudness +1.12 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 103.9,
+     "shape_score": 2.107,
+     "envelope_gain_db": 0.725,
+     "straight_flight_fit": {
+      "f0_hz": 83.29,
+      "speed_m_s": 109.5,
+      "distance_m": 2313.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.81
+     },
+     "tanh_fit_rms_sigma": 6.65,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.81 sigma, tanh 6.65 sigma (shape score +2.11)",
+      "spreading loss explains loudness +0.72 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 53.8,
+     "shape_score": 1.349,
+     "envelope_gain_db": 0.511,
+     "straight_flight_fit": {
+      "f0_hz": 92.433,
+      "speed_m_s": 60.5,
+      "distance_m": 2171.0,
+      "t_cpa_emit_s": 74.99,
+      "rms_sigma": 0.66
+     },
+     "tanh_fit_rms_sigma": 2.53,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.66 sigma, tanh 2.53 sigma (shape score +1.35)",
+      "spreading loss explains loudness +0.51 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 58.4,
+     "shape_score": 1.713,
+     "envelope_gain_db": 0.312,
+     "straight_flight_fit": {
+      "f0_hz": 100.137,
+      "speed_m_s": 62.1,
+      "distance_m": 1044.0,
+      "t_cpa_emit_s": 74.99,
+      "rms_sigma": 0.79
+     },
+     "tanh_fit_rms_sigma": 4.4,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.79 sigma, tanh 4.40 sigma (shape score +1.71)",
+      "spreading loss explains loudness +0.31 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 44.1,
+     "shape_score": 0.746,
+     "envelope_gain_db": 0.599,
+     "straight_flight_fit": {
+      "f0_hz": 70.928,
+      "speed_m_s": 50.7,
+      "distance_m": 1979.0,
+      "t_cpa_emit_s": 75.01,
+      "rms_sigma": 0.64
+     },
+     "tanh_fit_rms_sigma": 1.36,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.64 sigma, tanh 1.36 sigma (shape score +0.75)",
+      "spreading loss explains loudness +0.60 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 91.2,
+     "shape_score": 1.723,
+     "envelope_gain_db": 0.926,
+     "straight_flight_fit": {
+      "f0_hz": 73.181,
+      "speed_m_s": 96.1,
+      "distance_m": 2251.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.83
+     },
+     "tanh_fit_rms_sigma": 4.65,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.83 sigma, tanh 4.65 sigma (shape score +1.72)",
+      "spreading loss explains loudness +0.93 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 55.0,
+     "shape_score": 1.38,
+     "envelope_gain_db": 0.748,
+     "straight_flight_fit": {
+      "f0_hz": 70.367,
+      "speed_m_s": 59.2,
+      "distance_m": 876.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.74
+     },
+     "tanh_fit_rms_sigma": 2.96,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.74 sigma, tanh 2.96 sigma (shape score +1.38)",
+      "spreading loss explains loudness +0.75 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 102.1,
+     "shape_score": 2.17,
+     "envelope_gain_db": 0.749,
+     "straight_flight_fit": {
+      "f0_hz": 85.408,
+      "speed_m_s": 104.4,
+      "distance_m": 1568.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.83
+     },
+     "tanh_fit_rms_sigma": 7.24,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.83 sigma, tanh 7.24 sigma (shape score +2.17)",
+      "spreading loss explains loudness +0.75 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 19.3,
+     "shape_score": 0.745,
+     "envelope_gain_db": 0.765,
+     "straight_flight_fit": {
+      "f0_hz": 102.852,
+      "speed_m_s": 105.6,
+      "distance_m": 952.0,
+      "t_cpa_emit_s": 75.88,
+      "rms_sigma": 0.77
+     },
+     "tanh_fit_rms_sigma": 1.61,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.77 sigma, tanh 1.61 sigma (shape score +0.74)",
+      "spreading loss explains loudness +0.77 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 122.3,
+     "shape_score": 2.009,
+     "envelope_gain_db": 0.116,
+     "straight_flight_fit": {
+      "f0_hz": 81.293,
+      "speed_m_s": 125.7,
+      "distance_m": 1600.0,
+      "t_cpa_emit_s": 74.99,
+      "rms_sigma": 0.99
+     },
+     "tanh_fit_rms_sigma": 7.38,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 0.99 sigma, tanh 7.38 sigma (shape score +2.01)",
+      "spreading loss explains loudness +0.12 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 62.9,
+     "shape_score": 1.387,
+     "envelope_gain_db": 1.046,
+     "straight_flight_fit": {
+      "f0_hz": 81.224,
+      "speed_m_s": 67.2,
+      "distance_m": 1711.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.86
+     },
+     "tanh_fit_rms_sigma": 3.44,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.86 sigma, tanh 3.44 sigma (shape score +1.39)",
+      "spreading loss explains loudness +1.05 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 13.5,
+     "shape_score": 0.245,
+     "envelope_gain_db": 1.199,
+     "straight_flight_fit": {
+      "f0_hz": 89.418,
+      "speed_m_s": 58.8,
+      "distance_m": 530.0,
+      "t_cpa_emit_s": 79.0,
+      "rms_sigma": 1.05
+     },
+     "tanh_fit_rms_sigma": 1.34,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 1.05 sigma, tanh 1.34 sigma (shape score +0.25)",
+      "spreading loss explains loudness +1.20 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 43.7,
+     "shape_score": 1.383,
+     "envelope_gain_db": 0.936,
+     "straight_flight_fit": {
+      "f0_hz": 79.229,
+      "speed_m_s": 50.5,
+      "distance_m": 2000.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.4
+     },
+     "tanh_fit_rms_sigma": 1.61,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.40 sigma, tanh 1.61 sigma (shape score +1.38)",
+      "spreading loss explains loudness +0.94 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 110.9,
+     "shape_score": 2.14,
+     "envelope_gain_db": 0.628,
+     "straight_flight_fit": {
+      "f0_hz": 89.191,
+      "speed_m_s": 116.6,
+      "distance_m": 2729.0,
+      "t_cpa_emit_s": 75.01,
+      "rms_sigma": 0.91
+     },
+     "tanh_fit_rms_sigma": 7.75,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.91 sigma, tanh 7.75 sigma (shape score +2.14)",
+      "spreading loss explains loudness +0.63 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 61.4,
+     "shape_score": 1.366,
+     "envelope_gain_db": 1.118,
+     "straight_flight_fit": {
+      "f0_hz": 73.335,
+      "speed_m_s": 66.7,
+      "distance_m": 1949.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.71
+     },
+     "tanh_fit_rms_sigma": 2.79,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.71 sigma, tanh 2.79 sigma (shape score +1.37)",
+      "spreading loss explains loudness +1.12 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 56.5,
+     "shape_score": 1.698,
+     "envelope_gain_db": 0.685,
+     "straight_flight_fit": {
+      "f0_hz": 108.885,
+      "speed_m_s": 60.3,
+      "distance_m": 1543.0,
+      "t_cpa_emit_s": 75.01,
+      "rms_sigma": 0.87
+     },
+     "tanh_fit_rms_sigma": 4.74,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.87 sigma, tanh 4.74 sigma (shape score +1.70)",
+      "spreading loss explains loudness +0.69 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 46.4,
+     "shape_score": 0.742,
+     "envelope_gain_db": 0.645,
+     "straight_flight_fit": {
+      "f0_hz": 66.697,
+      "speed_m_s": 56.6,
+      "distance_m": 2748.0,
+      "t_cpa_emit_s": 75.01,
+      "rms_sigma": 0.55
+     },
+     "tanh_fit_rms_sigma": 1.15,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.55 sigma, tanh 1.15 sigma (shape score +0.74)",
+      "spreading loss explains loudness +0.64 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 89.6,
+     "shape_score": 1.934,
+     "envelope_gain_db": 0.452,
+     "straight_flight_fit": {
+      "f0_hz": 105.057,
+      "speed_m_s": 92.3,
+      "distance_m": 1201.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.93
+     },
+     "tanh_fit_rms_sigma": 6.41,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.93 sigma, tanh 6.41 sigma (shape score +1.93)",
+      "spreading loss explains loudness +0.45 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 107.3,
+     "shape_score": 2.076,
+     "envelope_gain_db": 0.976,
+     "straight_flight_fit": {
+      "f0_hz": 72.334,
+      "speed_m_s": 111.7,
+      "distance_m": 2315.0,
+      "t_cpa_emit_s": 75.0,
+      "rms_sigma": 0.8
+     },
+     "tanh_fit_rms_sigma": 6.39,
+     "label": "flyby-like",
+     "reasons": [
+      "straight-flight fit RMS 0.80 sigma, tanh 6.39 sigma (shape score +2.08)",
+      "spreading loss explains loudness +0.98 dB better than constant"
+     ]
+    }
+   ],
+   "machine/linear": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 28.9,
+     "shape_score": -0.253,
+     "envelope_gain_db": -2.767,
+     "straight_flight_fit": {
+      "f0_hz": 95.297,
+      "speed_m_s": 31.2,
+      "distance_m": 605.0,
+      "t_cpa_emit_s": 72.2,
+      "rms_sigma": 10.2
+     },
+     "tanh_fit_rms_sigma": 7.93,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.20 sigma, tanh 7.93 sigma (shape score -0.25)",
+      "spreading loss explains loudness -2.77 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 31.9,
+     "shape_score": -0.355,
+     "envelope_gain_db": -4.798,
+     "straight_flight_fit": {
+      "f0_hz": 107.377,
+      "speed_m_s": 32.8,
+      "distance_m": 274.0,
+      "t_cpa_emit_s": 80.59,
+      "rms_sigma": 7.64
+     },
+     "tanh_fit_rms_sigma": 5.35,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.64 sigma, tanh 5.35 sigma (shape score -0.36)",
+      "spreading loss explains loudness -4.80 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 69.7,
+     "shape_score": -0.323,
+     "envelope_gain_db": -3.296,
+     "straight_flight_fit": {
+      "f0_hz": 72.424,
+      "speed_m_s": 72.8,
+      "distance_m": 904.0,
+      "t_cpa_emit_s": 70.51,
+      "rms_sigma": 12.6
+     },
+     "tanh_fit_rms_sigma": 9.12,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.60 sigma, tanh 9.12 sigma (shape score -0.32)",
+      "spreading loss explains loudness -3.30 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 42.5,
+     "shape_score": -0.282,
+     "envelope_gain_db": -3.661,
+     "straight_flight_fit": {
+      "f0_hz": 93.484,
+      "speed_m_s": 45.2,
+      "distance_m": 732.0,
+      "t_cpa_emit_s": 87.39,
+      "rms_sigma": 14.35
+     },
+     "tanh_fit_rms_sigma": 10.83,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 14.35 sigma, tanh 10.83 sigma (shape score -0.28)",
+      "spreading loss explains loudness -3.66 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 57.9,
+     "shape_score": -0.359,
+     "envelope_gain_db": -4.738,
+     "straight_flight_fit": {
+      "f0_hz": 88.612,
+      "speed_m_s": 59.7,
+      "distance_m": 524.0,
+      "t_cpa_emit_s": 72.83,
+      "rms_sigma": 7.41
+     },
+     "tanh_fit_rms_sigma": 5.17,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.41 sigma, tanh 5.17 sigma (shape score -0.36)",
+      "spreading loss explains loudness -4.74 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 58.0,
+     "shape_score": -0.341,
+     "envelope_gain_db": -4.515,
+     "straight_flight_fit": {
+      "f0_hz": 105.062,
+      "speed_m_s": 59.7,
+      "distance_m": 555.0,
+      "t_cpa_emit_s": 77.74,
+      "rms_sigma": 11.81
+     },
+     "tanh_fit_rms_sigma": 8.39,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.81 sigma, tanh 8.39 sigma (shape score -0.34)",
+      "spreading loss explains loudness -4.52 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 39.4,
+     "shape_score": -0.301,
+     "envelope_gain_db": -4.094,
+     "straight_flight_fit": {
+      "f0_hz": 109.194,
+      "speed_m_s": 41.5,
+      "distance_m": 543.0,
+      "t_cpa_emit_s": 80.58,
+      "rms_sigma": 11.84
+     },
+     "tanh_fit_rms_sigma": 8.76,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.84 sigma, tanh 8.76 sigma (shape score -0.30)",
+      "spreading loss explains loudness -4.09 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 23.3,
+     "shape_score": -0.252,
+     "envelope_gain_db": -2.961,
+     "straight_flight_fit": {
+      "f0_hz": 83.767,
+      "speed_m_s": 25.2,
+      "distance_m": 487.0,
+      "t_cpa_emit_s": 84.43,
+      "rms_sigma": 7.23
+     },
+     "tanh_fit_rms_sigma": 5.62,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.23 sigma, tanh 5.62 sigma (shape score -0.25)",
+      "spreading loss explains loudness -2.96 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 67.2,
+     "shape_score": -0.325,
+     "envelope_gain_db": -4.809,
+     "straight_flight_fit": {
+      "f0_hz": 101.197,
+      "speed_m_s": 69.5,
+      "distance_m": 713.0,
+      "t_cpa_emit_s": 92.51,
+      "rms_sigma": 12.84
+     },
+     "tanh_fit_rms_sigma": 9.27,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.84 sigma, tanh 9.27 sigma (shape score -0.33)",
+      "spreading loss explains loudness -4.81 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 50.6,
+     "shape_score": -0.358,
+     "envelope_gain_db": -3.98,
+     "straight_flight_fit": {
+      "f0_hz": 105.434,
+      "speed_m_s": 52.1,
+      "distance_m": 450.0,
+      "t_cpa_emit_s": 68.17,
+      "rms_sigma": 7.61
+     },
+     "tanh_fit_rms_sigma": 5.32,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.61 sigma, tanh 5.32 sigma (shape score -0.36)",
+      "spreading loss explains loudness -3.98 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 24.7,
+     "shape_score": -0.333,
+     "envelope_gain_db": -4.28,
+     "straight_flight_fit": {
+      "f0_hz": 77.038,
+      "speed_m_s": 25.7,
+      "distance_m": 283.0,
+      "t_cpa_emit_s": 67.16,
+      "rms_sigma": 6.21
+     },
+     "tanh_fit_rms_sigma": 4.45,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 6.21 sigma, tanh 4.45 sigma (shape score -0.33)",
+      "spreading loss explains loudness -4.28 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 69.1,
+     "shape_score": -0.31,
+     "envelope_gain_db": -3.896,
+     "straight_flight_fit": {
+      "f0_hz": 68.983,
+      "speed_m_s": 72.6,
+      "distance_m": 985.0,
+      "t_cpa_emit_s": 71.3,
+      "rms_sigma": 12.51
+     },
+     "tanh_fit_rms_sigma": 9.18,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 12.51 sigma, tanh 9.18 sigma (shape score -0.31)",
+      "spreading loss explains loudness -3.90 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 63.3,
+     "shape_score": -0.318,
+     "envelope_gain_db": -4.54,
+     "straight_flight_fit": {
+      "f0_hz": 63.669,
+      "speed_m_s": 66.7,
+      "distance_m": 973.0,
+      "t_cpa_emit_s": 95.14,
+      "rms_sigma": 10.55
+     },
+     "tanh_fit_rms_sigma": 7.68,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.55 sigma, tanh 7.68 sigma (shape score -0.32)",
+      "spreading loss explains loudness -4.54 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 33.6,
+     "shape_score": -0.319,
+     "envelope_gain_db": -4.06,
+     "straight_flight_fit": {
+      "f0_hz": 77.137,
+      "speed_m_s": 35.2,
+      "distance_m": 438.0,
+      "t_cpa_emit_s": 74.62,
+      "rms_sigma": 8.83
+     },
+     "tanh_fit_rms_sigma": 6.42,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 8.83 sigma, tanh 6.42 sigma (shape score -0.32)",
+      "spreading loss explains loudness -4.06 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 66.8,
+     "shape_score": -0.304,
+     "envelope_gain_db": -3.983,
+     "straight_flight_fit": {
+      "f0_hz": 85.657,
+      "speed_m_s": 70.4,
+      "distance_m": 1000.0,
+      "t_cpa_emit_s": 68.92,
+      "rms_sigma": 15.12
+     },
+     "tanh_fit_rms_sigma": 11.16,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 15.12 sigma, tanh 11.16 sigma (shape score -0.30)",
+      "spreading loss explains loudness -3.98 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 53.2,
+     "shape_score": -0.382,
+     "envelope_gain_db": -5.027,
+     "straight_flight_fit": {
+      "f0_hz": 63.641,
+      "speed_m_s": 54.4,
+      "distance_m": 347.0,
+      "t_cpa_emit_s": 84.25,
+      "rms_sigma": 4.36
+     },
+     "tanh_fit_rms_sigma": 2.97,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.36 sigma, tanh 2.97 sigma (shape score -0.38)",
+      "spreading loss explains loudness -5.03 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 45.9,
+     "shape_score": -0.324,
+     "envelope_gain_db": -4.595,
+     "straight_flight_fit": {
+      "f0_hz": 77.53,
+      "speed_m_s": 48.0,
+      "distance_m": 561.0,
+      "t_cpa_emit_s": 93.14,
+      "rms_sigma": 9.15
+     },
+     "tanh_fit_rms_sigma": 6.61,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.15 sigma, tanh 6.61 sigma (shape score -0.32)",
+      "spreading loss explains loudness -4.60 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 72.6,
+     "shape_score": -0.359,
+     "envelope_gain_db": -3.379,
+     "straight_flight_fit": {
+      "f0_hz": 65.44,
+      "speed_m_s": 74.9,
+      "distance_m": 768.0,
+      "t_cpa_emit_s": 60.47,
+      "rms_sigma": 9.97
+     },
+     "tanh_fit_rms_sigma": 6.96,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.97 sigma, tanh 6.96 sigma (shape score -0.36)",
+      "spreading loss explains loudness -3.38 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 40.1,
+     "shape_score": -0.378,
+     "envelope_gain_db": -5.039,
+     "straight_flight_fit": {
+      "f0_hz": 81.049,
+      "speed_m_s": 41.0,
+      "distance_m": 290.0,
+      "t_cpa_emit_s": 66.65,
+      "rms_sigma": 6.14
+     },
+     "tanh_fit_rms_sigma": 4.21,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 6.14 sigma, tanh 4.21 sigma (shape score -0.38)",
+      "spreading loss explains loudness -5.04 dB better than constant"
+     ]
+    }
+   ],
+   "machine/exponential": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 51.8,
+     "shape_score": 0.094,
+     "envelope_gain_db": -2.538,
+     "straight_flight_fit": {
+      "f0_hz": 89.686,
+      "speed_m_s": 55.0,
+      "distance_m": 1103.0,
+      "t_cpa_emit_s": 75.84,
+      "rms_sigma": 10.14
+     },
+     "tanh_fit_rms_sigma": 11.13,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.14 sigma, tanh 11.13 sigma (shape score +0.09)",
+      "spreading loss explains loudness -2.54 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 10.3,
+     "shape_score": -1.001,
+     "envelope_gain_db": -4.692,
+     "straight_flight_fit": {
+      "f0_hz": 97.632,
+      "speed_m_s": 36.4,
+      "distance_m": 227.0,
+      "t_cpa_emit_s": 76.49,
+      "rms_sigma": 1.84
+     },
+     "tanh_fit_rms_sigma": 0.68,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.84 sigma, tanh 0.68 sigma (shape score -1.00)",
+      "spreading loss explains loudness -4.69 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 12.6,
+     "shape_score": -0.985,
+     "envelope_gain_db": -4.854,
+     "straight_flight_fit": {
+      "f0_hz": 74.366,
+      "speed_m_s": 45.9,
+      "distance_m": 313.0,
+      "t_cpa_emit_s": 61.84,
+      "rms_sigma": 1.73
+     },
+     "tanh_fit_rms_sigma": 0.65,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.73 sigma, tanh 0.65 sigma (shape score -0.98)",
+      "spreading loss explains loudness -4.85 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 25.8,
+     "shape_score": 0.224,
+     "envelope_gain_db": -4.9,
+     "straight_flight_fit": {
+      "f0_hz": 70.393,
+      "speed_m_s": 26.7,
+      "distance_m": 216.0,
+      "t_cpa_emit_s": 58.8,
+      "rms_sigma": 2.74
+     },
+     "tanh_fit_rms_sigma": 3.42,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.74 sigma, tanh 3.42 sigma (shape score +0.22)",
+      "spreading loss explains loudness -4.90 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 9.0,
+     "shape_score": -1.123,
+     "envelope_gain_db": -4.712,
+     "straight_flight_fit": {
+      "f0_hz": 103.099,
+      "speed_m_s": 32.5,
+      "distance_m": 245.0,
+      "t_cpa_emit_s": 65.18,
+      "rms_sigma": 1.71
+     },
+     "tanh_fit_rms_sigma": 0.56,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.71 sigma, tanh 0.56 sigma (shape score -1.12)",
+      "spreading loss explains loudness -4.71 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 20.1,
+     "shape_score": -0.95,
+     "envelope_gain_db": -3.466,
+     "straight_flight_fit": {
+      "f0_hz": 119.527,
+      "speed_m_s": 50.1,
+      "distance_m": 788.0,
+      "t_cpa_emit_s": 56.96,
+      "rms_sigma": 2.56
+     },
+     "tanh_fit_rms_sigma": 0.99,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.56 sigma, tanh 0.99 sigma (shape score -0.95)",
+      "spreading loss explains loudness -3.47 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 39.5,
+     "shape_score": 0.269,
+     "envelope_gain_db": -3.961,
+     "straight_flight_fit": {
+      "f0_hz": 101.947,
+      "speed_m_s": 42.7,
+      "distance_m": 657.0,
+      "t_cpa_emit_s": 54.23,
+      "rms_sigma": 7.71
+     },
+     "tanh_fit_rms_sigma": 10.08,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.71 sigma, tanh 10.08 sigma (shape score +0.27)",
+      "spreading loss explains loudness -3.96 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 31.5,
+     "shape_score": 0.005,
+     "envelope_gain_db": -3.442,
+     "straight_flight_fit": {
+      "f0_hz": 100.859,
+      "speed_m_s": 33.0,
+      "distance_m": 594.0,
+      "t_cpa_emit_s": 90.82,
+      "rms_sigma": 11.47
+     },
+     "tanh_fit_rms_sigma": 11.53,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 11.47 sigma, tanh 11.53 sigma (shape score +0.01)",
+      "spreading loss explains loudness -3.44 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 49.6,
+     "shape_score": 0.079,
+     "envelope_gain_db": -2.944,
+     "straight_flight_fit": {
+      "f0_hz": 100.868,
+      "speed_m_s": 53.4,
+      "distance_m": 1091.0,
+      "t_cpa_emit_s": 94.23,
+      "rms_sigma": 13.68
+     },
+     "tanh_fit_rms_sigma": 14.81,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 13.68 sigma, tanh 14.81 sigma (shape score +0.08)",
+      "spreading loss explains loudness -2.94 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 44.5,
+     "shape_score": 0.104,
+     "envelope_gain_db": -2.68,
+     "straight_flight_fit": {
+      "f0_hz": 72.778,
+      "speed_m_s": 47.8,
+      "distance_m": 1039.0,
+      "t_cpa_emit_s": 64.53,
+      "rms_sigma": 10.83
+     },
+     "tanh_fit_rms_sigma": 12.01,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 10.83 sigma, tanh 12.01 sigma (shape score +0.10)",
+      "spreading loss explains loudness -2.68 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 23.4,
+     "shape_score": 0.048,
+     "envelope_gain_db": -2.816,
+     "straight_flight_fit": {
+      "f0_hz": 78.201,
+      "speed_m_s": 24.5,
+      "distance_m": 459.0,
+      "t_cpa_emit_s": 64.29,
+      "rms_sigma": 7.9
+     },
+     "tanh_fit_rms_sigma": 8.29,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.90 sigma, tanh 8.29 sigma (shape score +0.05)",
+      "spreading loss explains loudness -2.82 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 27.5,
+     "shape_score": -0.003,
+     "envelope_gain_db": -3.197,
+     "straight_flight_fit": {
+      "f0_hz": 89.045,
+      "speed_m_s": 28.8,
+      "distance_m": 538.0,
+      "t_cpa_emit_s": 92.19,
+      "rms_sigma": 9.5
+     },
+     "tanh_fit_rms_sigma": 9.48,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.50 sigma, tanh 9.48 sigma (shape score -0.00)",
+      "spreading loss explains loudness -3.20 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 25.5,
+     "shape_score": 0.047,
+     "envelope_gain_db": -2.966,
+     "straight_flight_fit": {
+      "f0_hz": 65.887,
+      "speed_m_s": 26.8,
+      "distance_m": 522.0,
+      "t_cpa_emit_s": 64.66,
+      "rms_sigma": 7.32
+     },
+     "tanh_fit_rms_sigma": 7.67,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.32 sigma, tanh 7.67 sigma (shape score +0.05)",
+      "spreading loss explains loudness -2.97 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 51.9,
+     "shape_score": 0.152,
+     "envelope_gain_db": -3.579,
+     "straight_flight_fit": {
+      "f0_hz": 82.99,
+      "speed_m_s": 53.9,
+      "distance_m": 710.0,
+      "t_cpa_emit_s": 87.57,
+      "rms_sigma": 8.31
+     },
+     "tanh_fit_rms_sigma": 9.67,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 8.31 sigma, tanh 9.67 sigma (shape score +0.15)",
+      "spreading loss explains loudness -3.58 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 46.0,
+     "shape_score": 0.182,
+     "envelope_gain_db": -3.344,
+     "straight_flight_fit": {
+      "f0_hz": 79.459,
+      "speed_m_s": 48.6,
+      "distance_m": 788.0,
+      "t_cpa_emit_s": 76.65,
+      "rms_sigma": 7.11
+     },
+     "tanh_fit_rms_sigma": 8.53,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 7.11 sigma, tanh 8.53 sigma (shape score +0.18)",
+      "spreading loss explains loudness -3.34 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 22.3,
+     "shape_score": -1.649,
+     "envelope_gain_db": -4.326,
+     "straight_flight_fit": {
+      "f0_hz": 97.66,
+      "speed_m_s": 61.4,
+      "distance_m": 708.0,
+      "t_cpa_emit_s": 51.53,
+      "rms_sigma": 2.96
+     },
+     "tanh_fit_rms_sigma": 0.57,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.96 sigma, tanh 0.57 sigma (shape score -1.65)",
+      "spreading loss explains loudness -4.33 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 14.4,
+     "shape_score": -0.82,
+     "envelope_gain_db": -4.303,
+     "straight_flight_fit": {
+      "f0_hz": 70.344,
+      "speed_m_s": 42.3,
+      "distance_m": 307.0,
+      "t_cpa_emit_s": 86.75,
+      "rms_sigma": 1.56
+     },
+     "tanh_fit_rms_sigma": 0.69,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.56 sigma, tanh 0.69 sigma (shape score -0.82)",
+      "spreading loss explains loudness -4.30 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 26.0,
+     "shape_score": 0.06,
+     "envelope_gain_db": -3.385,
+     "straight_flight_fit": {
+      "f0_hz": 93.646,
+      "speed_m_s": 27.1,
+      "distance_m": 390.0,
+      "t_cpa_emit_s": 58.03,
+      "rms_sigma": 9.67
+     },
+     "tanh_fit_rms_sigma": 10.27,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 9.67 sigma, tanh 10.27 sigma (shape score +0.06)",
+      "spreading loss explains loudness -3.39 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 36.9,
+     "shape_score": -1.246,
+     "envelope_gain_db": -2.972,
+     "straight_flight_fit": {
+      "f0_hz": 96.305,
+      "speed_m_s": 85.9,
+      "distance_m": 1548.0,
+      "t_cpa_emit_s": 62.38,
+      "rms_sigma": 3.09
+     },
+     "tanh_fit_rms_sigma": 0.89,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.09 sigma, tanh 0.89 sigma (shape score -1.25)",
+      "spreading loss explains loudness -2.97 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 3,
+     "shape": "falling",
+     "implied_speed_m_s": 9.4,
+     "shape_score": -0.986,
+     "envelope_gain_db": -5.2,
+     "straight_flight_fit": {
+      "f0_hz": 112.494,
+      "speed_m_s": 40.4,
+      "distance_m": 253.0,
+      "t_cpa_emit_s": 59.51,
+      "rms_sigma": 2.28
+     },
+     "tanh_fit_rms_sigma": 0.85,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.28 sigma, tanh 0.85 sigma (shape score -0.99)",
+      "spreading loss explains loudness -5.20 dB better than constant"
+     ]
+    }
+   ],
+   "flyby/braking_descent": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 114.7,
+     "shape_score": -0.247,
+     "envelope_gain_db": 0.752,
+     "straight_flight_fit": {
+      "f0_hz": 80.11,
+      "speed_m_s": 121.9,
+      "distance_m": 1710.0,
+      "t_cpa_emit_s": 72.54,
+      "rms_sigma": 10.39
+     },
+     "tanh_fit_rms_sigma": 8.11,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 10.39 sigma, tanh 8.11 sigma (shape score -0.25)",
+      "spreading loss explains loudness +0.75 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 14.8,
+     "shape_score": 0.105,
+     "envelope_gain_db": 0.399,
+     "straight_flight_fit": {
+      "f0_hz": 47.151,
+      "speed_m_s": 253.0,
+      "distance_m": 9855.0,
+      "t_cpa_emit_s": 89.89,
+      "rms_sigma": 2.43
+     },
+     "tanh_fit_rms_sigma": 2.7,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 2.43 sigma, tanh 2.70 sigma (shape score +0.11)",
+      "spreading loss explains loudness +0.40 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 86.6,
+     "shape_score": -0.204,
+     "envelope_gain_db": 0.523,
+     "straight_flight_fit": {
+      "f0_hz": 86.267,
+      "speed_m_s": 89.9,
+      "distance_m": 1815.0,
+      "t_cpa_emit_s": 69.81,
+      "rms_sigma": 15.99
+     },
+     "tanh_fit_rms_sigma": 13.04,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 15.99 sigma, tanh 13.04 sigma (shape score -0.20)",
+      "spreading loss explains loudness +0.52 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 82.4,
+     "shape_score": -0.701,
+     "envelope_gain_db": 0.286,
+     "straight_flight_fit": {
+      "f0_hz": 103.423,
+      "speed_m_s": 93.1,
+      "distance_m": 1389.0,
+      "t_cpa_emit_s": 73.3,
+      "rms_sigma": 5.0
+     },
+     "tanh_fit_rms_sigma": 2.48,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 5.00 sigma, tanh 2.48 sigma (shape score -0.70)",
+      "spreading loss explains loudness +0.29 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 99.3,
+     "shape_score": 0.01,
+     "envelope_gain_db": 0.819,
+     "straight_flight_fit": {
+      "f0_hz": 97.598,
+      "speed_m_s": 103.4,
+      "distance_m": 1999.0,
+      "t_cpa_emit_s": 72.85,
+      "rms_sigma": 7.74
+     },
+     "tanh_fit_rms_sigma": 7.82,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 7.74 sigma, tanh 7.82 sigma (shape score +0.01)",
+      "spreading loss explains loudness +0.82 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 108.3,
+     "shape_score": -0.349,
+     "envelope_gain_db": 0.162,
+     "straight_flight_fit": {
+      "f0_hz": 84.357,
+      "speed_m_s": 118.6,
+      "distance_m": 2083.0,
+      "t_cpa_emit_s": 71.47,
+      "rms_sigma": 9.28
+     },
+     "tanh_fit_rms_sigma": 6.54,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 9.28 sigma, tanh 6.54 sigma (shape score -0.35)",
+      "spreading loss explains loudness +0.16 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 87.3,
+     "shape_score": 0.142,
+     "envelope_gain_db": 1.001,
+     "straight_flight_fit": {
+      "f0_hz": 87.688,
+      "speed_m_s": 90.7,
+      "distance_m": 1804.0,
+      "t_cpa_emit_s": 73.0,
+      "rms_sigma": 5.66
+     },
+     "tanh_fit_rms_sigma": 6.52,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 5.66 sigma, tanh 6.52 sigma (shape score +0.14)",
+      "spreading loss explains loudness +1.00 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 108.6,
+     "shape_score": 0.211,
+     "envelope_gain_db": 1.265,
+     "straight_flight_fit": {
+      "f0_hz": 63.286,
+      "speed_m_s": 111.2,
+      "distance_m": 1326.0,
+      "t_cpa_emit_s": 74.01,
+      "rms_sigma": 5.32
+     },
+     "tanh_fit_rms_sigma": 6.56,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 5.32 sigma, tanh 6.56 sigma (shape score +0.21)",
+      "spreading loss explains loudness +1.27 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 83.0,
+     "shape_score": -0.053,
+     "envelope_gain_db": 1.02,
+     "straight_flight_fit": {
+      "f0_hz": 93.063,
+      "speed_m_s": 85.4,
+      "distance_m": 1505.0,
+      "t_cpa_emit_s": 72.94,
+      "rms_sigma": 9.89
+     },
+     "tanh_fit_rms_sigma": 9.38,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 9.89 sigma, tanh 9.38 sigma (shape score -0.05)",
+      "spreading loss explains loudness +1.02 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 1,
+     "shape": "falling",
+     "implied_speed_m_s": 32.8,
+     "shape_score": -0.606,
+     "envelope_gain_db": -0.352,
+     "straight_flight_fit": {
+      "f0_hz": 90.55,
+      "speed_m_s": 73.0,
+      "distance_m": 826.0,
+      "t_cpa_emit_s": 80.79,
+      "rms_sigma": 3.45
+     },
+     "tanh_fit_rms_sigma": 1.88,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.45 sigma, tanh 1.88 sigma (shape score -0.61)",
+      "spreading loss explains loudness -0.35 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 91.4,
+     "shape_score": -0.22,
+     "envelope_gain_db": 0.763,
+     "straight_flight_fit": {
+      "f0_hz": 72.342,
+      "speed_m_s": 99.4,
+      "distance_m": 2970.0,
+      "t_cpa_emit_s": 65.22,
+      "rms_sigma": 13.93
+     },
+     "tanh_fit_rms_sigma": 11.18,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 13.93 sigma, tanh 11.18 sigma (shape score -0.22)",
+      "spreading loss explains loudness +0.76 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 117.7,
+     "shape_score": -0.128,
+     "envelope_gain_db": 1.131,
+     "straight_flight_fit": {
+      "f0_hz": 89.002,
+      "speed_m_s": 118.6,
+      "distance_m": 1802.0,
+      "t_cpa_emit_s": 71.22,
+      "rms_sigma": 18.93
+     },
+     "tanh_fit_rms_sigma": 16.66,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 18.93 sigma, tanh 16.66 sigma (shape score -0.13)",
+      "spreading loss explains loudness +1.13 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 94.8,
+     "shape_score": -0.281,
+     "envelope_gain_db": 0.345,
+     "straight_flight_fit": {
+      "f0_hz": 88.13,
+      "speed_m_s": 99.4,
+      "distance_m": 1742.0,
+      "t_cpa_emit_s": 71.69,
+      "rms_sigma": 11.4
+     },
+     "tanh_fit_rms_sigma": 8.61,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 11.40 sigma, tanh 8.61 sigma (shape score -0.28)",
+      "spreading loss explains loudness +0.35 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 115.9,
+     "shape_score": 0.054,
+     "envelope_gain_db": 0.97,
+     "straight_flight_fit": {
+      "f0_hz": 76.003,
+      "speed_m_s": 119.5,
+      "distance_m": 1820.0,
+      "t_cpa_emit_s": 73.02,
+      "rms_sigma": 9.24
+     },
+     "tanh_fit_rms_sigma": 9.75,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 9.24 sigma, tanh 9.75 sigma (shape score +0.05)",
+      "spreading loss explains loudness +0.97 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 99.6,
+     "shape_score": -0.411,
+     "envelope_gain_db": 0.01,
+     "straight_flight_fit": {
+      "f0_hz": 88.625,
+      "speed_m_s": 106.7,
+      "distance_m": 1381.0,
+      "t_cpa_emit_s": 73.24,
+      "rms_sigma": 8.0
+     },
+     "tanh_fit_rms_sigma": 5.3,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 8.00 sigma, tanh 5.30 sigma (shape score -0.41)",
+      "spreading loss explains loudness +0.01 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 81.9,
+     "shape_score": -0.27,
+     "envelope_gain_db": 0.808,
+     "straight_flight_fit": {
+      "f0_hz": 82.909,
+      "speed_m_s": 84.8,
+      "distance_m": 1265.0,
+      "t_cpa_emit_s": 71.15,
+      "rms_sigma": 14.52
+     },
+     "tanh_fit_rms_sigma": 11.08,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 14.52 sigma, tanh 11.08 sigma (shape score -0.27)",
+      "spreading loss explains loudness +0.81 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 29.5,
+     "shape_score": 0.029,
+     "envelope_gain_db": 0.168,
+     "straight_flight_fit": {
+      "f0_hz": 43.799,
+      "speed_m_s": 264.4,
+      "distance_m": 13041.0,
+      "t_cpa_emit_s": 81.91,
+      "rms_sigma": 2.32
+     },
+     "tanh_fit_rms_sigma": 2.39,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 2.32 sigma, tanh 2.39 sigma (shape score +0.03)",
+      "spreading loss explains loudness +0.17 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 100.3,
+     "shape_score": -0.127,
+     "envelope_gain_db": 0.935,
+     "straight_flight_fit": {
+      "f0_hz": 110.205,
+      "speed_m_s": 102.5,
+      "distance_m": 1806.0,
+      "t_cpa_emit_s": 70.84,
+      "rms_sigma": 18.02
+     },
+     "tanh_fit_rms_sigma": 15.88,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 18.02 sigma, tanh 15.88 sigma (shape score -0.13)",
+      "spreading loss explains loudness +0.94 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 100.6,
+     "shape_score": 0.021,
+     "envelope_gain_db": 0.936,
+     "straight_flight_fit": {
+      "f0_hz": 111.758,
+      "speed_m_s": 105.0,
+      "distance_m": 2035.0,
+      "t_cpa_emit_s": 72.76,
+      "rms_sigma": 9.33
+     },
+     "tanh_fit_rms_sigma": 9.53,
+     "label": "uncertain",
+     "reasons": [
+      "straight-flight fit RMS 9.33 sigma, tanh 9.53 sigma (shape score +0.02)",
+      "spreading loss explains loudness +0.94 dB better than constant"
+     ]
+    }
+   ],
+   "machine/smooth": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 30.9,
+     "shape_score": -1.736,
+     "envelope_gain_db": -4.712,
+     "straight_flight_fit": {
+      "f0_hz": 74.73,
+      "speed_m_s": 31.6,
+      "distance_m": 282.0,
+      "t_cpa_emit_s": 94.84,
+      "rms_sigma": 2.48
+     },
+     "tanh_fit_rms_sigma": 0.44,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.48 sigma, tanh 0.44 sigma (shape score -1.74)",
+      "spreading loss explains loudness -4.71 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 56.1,
+     "shape_score": -1.555,
+     "envelope_gain_db": -6.393,
+     "straight_flight_fit": {
+      "f0_hz": 77.036,
+      "speed_m_s": 56.6,
+      "distance_m": 198.0,
+      "t_cpa_emit_s": 99.54,
+      "rms_sigma": 2.22
+     },
+     "tanh_fit_rms_sigma": 0.47,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.22 sigma, tanh 0.47 sigma (shape score -1.55)",
+      "spreading loss explains loudness -6.39 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 27.9,
+     "shape_score": -1.912,
+     "envelope_gain_db": -4.588,
+     "straight_flight_fit": {
+      "f0_hz": 111.936,
+      "speed_m_s": 28.7,
+      "distance_m": 283.0,
+      "t_cpa_emit_s": 96.68,
+      "rms_sigma": 3.4
+     },
+     "tanh_fit_rms_sigma": 0.5,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.40 sigma, tanh 0.50 sigma (shape score -1.91)",
+      "spreading loss explains loudness -4.59 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 31.4,
+     "shape_score": -1.748,
+     "envelope_gain_db": -6.33,
+     "straight_flight_fit": {
+      "f0_hz": 71.37,
+      "speed_m_s": 31.6,
+      "distance_m": 96.0,
+      "t_cpa_emit_s": 84.25,
+      "rms_sigma": 0.88
+     },
+     "tanh_fit_rms_sigma": 0.15,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 0.88 sigma, tanh 0.15 sigma (shape score -1.75)",
+      "spreading loss explains loudness -6.33 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 32.8,
+     "shape_score": -2.197,
+     "envelope_gain_db": -5.651,
+     "straight_flight_fit": {
+      "f0_hz": 115.515,
+      "speed_m_s": 33.2,
+      "distance_m": 165.0,
+      "t_cpa_emit_s": 68.62,
+      "rms_sigma": 1.74
+     },
+     "tanh_fit_rms_sigma": 0.19,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.74 sigma, tanh 0.19 sigma (shape score -2.20)",
+      "spreading loss explains loudness -5.65 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 46.4,
+     "shape_score": -2.083,
+     "envelope_gain_db": -4.391,
+     "straight_flight_fit": {
+      "f0_hz": 108.937,
+      "speed_m_s": 47.1,
+      "distance_m": 316.0,
+      "t_cpa_emit_s": 62.03,
+      "rms_sigma": 4.26
+     },
+     "tanh_fit_rms_sigma": 0.53,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.26 sigma, tanh 0.53 sigma (shape score -2.08)",
+      "spreading loss explains loudness -4.39 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 56.4,
+     "shape_score": -1.889,
+     "envelope_gain_db": -4.613,
+     "straight_flight_fit": {
+      "f0_hz": 83.075,
+      "speed_m_s": 57.1,
+      "distance_m": 354.0,
+      "t_cpa_emit_s": 72.66,
+      "rms_sigma": 3.85
+     },
+     "tanh_fit_rms_sigma": 0.58,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.85 sigma, tanh 0.58 sigma (shape score -1.89)",
+      "spreading loss explains loudness -4.61 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 14.9,
+     "shape_score": -1.173,
+     "envelope_gain_db": -5.081,
+     "straight_flight_fit": {
+      "f0_hz": 102.625,
+      "speed_m_s": 38.3,
+      "distance_m": 235.0,
+      "t_cpa_emit_s": 72.16,
+      "rms_sigma": 2.62
+     },
+     "tanh_fit_rms_sigma": 0.81,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.62 sigma, tanh 0.81 sigma (shape score -1.17)",
+      "spreading loss explains loudness -5.08 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 27.7,
+     "shape_score": -1.814,
+     "envelope_gain_db": -4.505,
+     "straight_flight_fit": {
+      "f0_hz": 77.064,
+      "speed_m_s": 28.3,
+      "distance_m": 252.0,
+      "t_cpa_emit_s": 65.84,
+      "rms_sigma": 2.39
+     },
+     "tanh_fit_rms_sigma": 0.39,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.39 sigma, tanh 0.39 sigma (shape score -1.81)",
+      "spreading loss explains loudness -4.50 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 41.6,
+     "shape_score": -1.99,
+     "envelope_gain_db": -4.715,
+     "straight_flight_fit": {
+      "f0_hz": 79.265,
+      "speed_m_s": 42.8,
+      "distance_m": 458.0,
+      "t_cpa_emit_s": 97.44,
+      "rms_sigma": 3.6
+     },
+     "tanh_fit_rms_sigma": 0.49,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.60 sigma, tanh 0.49 sigma (shape score -1.99)",
+      "spreading loss explains loudness -4.72 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 35.8,
+     "shape_score": -1.756,
+     "envelope_gain_db": -4.208,
+     "straight_flight_fit": {
+      "f0_hz": 96.908,
+      "speed_m_s": 36.7,
+      "distance_m": 372.0,
+      "t_cpa_emit_s": 78.37,
+      "rms_sigma": 3.78
+     },
+     "tanh_fit_rms_sigma": 0.65,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.78 sigma, tanh 0.65 sigma (shape score -1.76)",
+      "spreading loss explains loudness -4.21 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 55.7,
+     "shape_score": -1.928,
+     "envelope_gain_db": -4.396,
+     "straight_flight_fit": {
+      "f0_hz": 64.579,
+      "speed_m_s": 56.9,
+      "distance_m": 504.0,
+      "t_cpa_emit_s": 91.18,
+      "rms_sigma": 3.64
+     },
+     "tanh_fit_rms_sigma": 0.53,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.64 sigma, tanh 0.53 sigma (shape score -1.93)",
+      "spreading loss explains loudness -4.40 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 23.5,
+     "shape_score": -1.616,
+     "envelope_gain_db": -4.86,
+     "straight_flight_fit": {
+      "f0_hz": 115.878,
+      "speed_m_s": 24.0,
+      "distance_m": 200.0,
+      "t_cpa_emit_s": 96.15,
+      "rms_sigma": 2.96
+     },
+     "tanh_fit_rms_sigma": 0.59,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.96 sigma, tanh 0.59 sigma (shape score -1.62)",
+      "spreading loss explains loudness -4.86 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 56.3,
+     "shape_score": -1.867,
+     "envelope_gain_db": -3.946,
+     "straight_flight_fit": {
+      "f0_hz": 88.099,
+      "speed_m_s": 57.1,
+      "distance_m": 385.0,
+      "t_cpa_emit_s": 64.77,
+      "rms_sigma": 4.07
+     },
+     "tanh_fit_rms_sigma": 0.63,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.07 sigma, tanh 0.63 sigma (shape score -1.87)",
+      "spreading loss explains loudness -3.95 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 32.3,
+     "shape_score": -1.658,
+     "envelope_gain_db": -4.912,
+     "straight_flight_fit": {
+      "f0_hz": 86.926,
+      "speed_m_s": 33.0,
+      "distance_m": 283.0,
+      "t_cpa_emit_s": 83.66,
+      "rms_sigma": 3.14
+     },
+     "tanh_fit_rms_sigma": 0.6,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.14 sigma, tanh 0.60 sigma (shape score -1.66)",
+      "spreading loss explains loudness -4.91 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 46.0,
+     "shape_score": -1.774,
+     "envelope_gain_db": -4.329,
+     "straight_flight_fit": {
+      "f0_hz": 88.501,
+      "speed_m_s": 46.9,
+      "distance_m": 401.0,
+      "t_cpa_emit_s": 82.68,
+      "rms_sigma": 3.54
+     },
+     "tanh_fit_rms_sigma": 0.6,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.54 sigma, tanh 0.60 sigma (shape score -1.77)",
+      "spreading loss explains loudness -4.33 dB better than constant"
+     ]
+    }
+   ],
+   "machine/resonance": [
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 72.2,
+     "shape_score": -2.073,
+     "envelope_gain_db": -1.135,
+     "straight_flight_fit": {
+      "f0_hz": 91.779,
+      "speed_m_s": 73.6,
+      "distance_m": 641.0,
+      "t_cpa_emit_s": 92.43,
+      "rms_sigma": 5.6
+     },
+     "tanh_fit_rms_sigma": 0.7,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 5.60 sigma, tanh 0.70 sigma (shape score -2.07)",
+      "spreading loss explains loudness -1.14 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 66.8,
+     "shape_score": -2.036,
+     "envelope_gain_db": -1.075,
+     "straight_flight_fit": {
+      "f0_hz": 103.795,
+      "speed_m_s": 68.5,
+      "distance_m": 652.0,
+      "t_cpa_emit_s": 86.29,
+      "rms_sigma": 5.9
+     },
+     "tanh_fit_rms_sigma": 0.77,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 5.90 sigma, tanh 0.77 sigma (shape score -2.04)",
+      "spreading loss explains loudness -1.07 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 64.9,
+     "shape_score": -1.925,
+     "envelope_gain_db": -0.715,
+     "straight_flight_fit": {
+      "f0_hz": 72.792,
+      "speed_m_s": 67.0,
+      "distance_m": 703.0,
+      "t_cpa_emit_s": 69.7,
+      "rms_sigma": 4.54
+     },
+     "tanh_fit_rms_sigma": 0.66,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.54 sigma, tanh 0.66 sigma (shape score -1.93)",
+      "spreading loss explains loudness -0.72 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 61.3,
+     "shape_score": -2.178,
+     "envelope_gain_db": -1.001,
+     "straight_flight_fit": {
+      "f0_hz": 83.439,
+      "speed_m_s": 62.7,
+      "distance_m": 578.0,
+      "t_cpa_emit_s": 89.77,
+      "rms_sigma": 5.19
+     },
+     "tanh_fit_rms_sigma": 0.59,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 5.19 sigma, tanh 0.59 sigma (shape score -2.18)",
+      "spreading loss explains loudness -1.00 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 52.5,
+     "shape_score": -1.859,
+     "envelope_gain_db": -0.971,
+     "straight_flight_fit": {
+      "f0_hz": 81.152,
+      "speed_m_s": 54.1,
+      "distance_m": 546.0,
+      "t_cpa_emit_s": 68.43,
+      "rms_sigma": 4.15
+     },
+     "tanh_fit_rms_sigma": 0.65,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.15 sigma, tanh 0.65 sigma (shape score -1.86)",
+      "spreading loss explains loudness -0.97 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 51.8,
+     "shape_score": -1.769,
+     "envelope_gain_db": -0.291,
+     "straight_flight_fit": {
+      "f0_hz": 96.452,
+      "speed_m_s": 53.7,
+      "distance_m": 524.0,
+      "t_cpa_emit_s": 62.36,
+      "rms_sigma": 3.97
+     },
+     "tanh_fit_rms_sigma": 0.68,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.97 sigma, tanh 0.68 sigma (shape score -1.77)",
+      "spreading loss explains loudness -0.29 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 28.3,
+     "shape_score": -1.726,
+     "envelope_gain_db": -1.128,
+     "straight_flight_fit": {
+      "f0_hz": 109.47,
+      "speed_m_s": 28.6,
+      "distance_m": 159.0,
+      "t_cpa_emit_s": 75.08,
+      "rms_sigma": 2.89
+     },
+     "tanh_fit_rms_sigma": 0.52,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.89 sigma, tanh 0.52 sigma (shape score -1.73)",
+      "spreading loss explains loudness -1.13 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 68.1,
+     "shape_score": -1.828,
+     "envelope_gain_db": -2.373,
+     "straight_flight_fit": {
+      "f0_hz": 99.1,
+      "speed_m_s": 69.1,
+      "distance_m": 346.0,
+      "t_cpa_emit_s": 75.43,
+      "rms_sigma": 4.92
+     },
+     "tanh_fit_rms_sigma": 0.79,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.92 sigma, tanh 0.79 sigma (shape score -1.83)",
+      "spreading loss explains loudness -2.37 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 25.2,
+     "shape_score": -1.055,
+     "envelope_gain_db": -3.33,
+     "straight_flight_fit": {
+      "f0_hz": 118.541,
+      "speed_m_s": 25.6,
+      "distance_m": 94.0,
+      "t_cpa_emit_s": 89.34,
+      "rms_sigma": 1.61
+     },
+     "tanh_fit_rms_sigma": 0.56,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.61 sigma, tanh 0.56 sigma (shape score -1.06)",
+      "spreading loss explains loudness -3.33 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 43.6,
+     "shape_score": -1.686,
+     "envelope_gain_db": -0.696,
+     "straight_flight_fit": {
+      "f0_hz": 94.553,
+      "speed_m_s": 44.4,
+      "distance_m": 392.0,
+      "t_cpa_emit_s": 83.58,
+      "rms_sigma": 4.01
+     },
+     "tanh_fit_rms_sigma": 0.74,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.01 sigma, tanh 0.74 sigma (shape score -1.69)",
+      "spreading loss explains loudness -0.70 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 24.9,
+     "shape_score": -1.13,
+     "envelope_gain_db": -3.566,
+     "straight_flight_fit": {
+      "f0_hz": 108.611,
+      "speed_m_s": 25.2,
+      "distance_m": 96.0,
+      "t_cpa_emit_s": 71.42,
+      "rms_sigma": 1.2
+     },
+     "tanh_fit_rms_sigma": 0.39,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 1.20 sigma, tanh 0.39 sigma (shape score -1.13)",
+      "spreading loss explains loudness -3.57 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 61.1,
+     "shape_score": -1.564,
+     "envelope_gain_db": -1.203,
+     "straight_flight_fit": {
+      "f0_hz": 101.528,
+      "speed_m_s": 62.5,
+      "distance_m": 390.0,
+      "t_cpa_emit_s": 71.34,
+      "rms_sigma": 4.73
+     },
+     "tanh_fit_rms_sigma": 0.99,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.73 sigma, tanh 0.99 sigma (shape score -1.56)",
+      "spreading loss explains loudness -1.20 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 24.0,
+     "shape_score": -1.371,
+     "envelope_gain_db": -0.283,
+     "straight_flight_fit": {
+      "f0_hz": 110.774,
+      "speed_m_s": 24.8,
+      "distance_m": 271.0,
+      "t_cpa_emit_s": 85.17,
+      "rms_sigma": 2.97
+     },
+     "tanh_fit_rms_sigma": 0.75,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.97 sigma, tanh 0.75 sigma (shape score -1.37)",
+      "spreading loss explains loudness -0.28 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 53.3,
+     "shape_score": -1.194,
+     "envelope_gain_db": -1.061,
+     "straight_flight_fit": {
+      "f0_hz": 62.505,
+      "speed_m_s": 54.5,
+      "distance_m": 407.0,
+      "t_cpa_emit_s": 70.94,
+      "rms_sigma": 3.33
+     },
+     "tanh_fit_rms_sigma": 1.01,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.33 sigma, tanh 1.01 sigma (shape score -1.19)",
+      "spreading loss explains loudness -1.06 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 30.5,
+     "shape_score": -1.293,
+     "envelope_gain_db": -1.214,
+     "straight_flight_fit": {
+      "f0_hz": 79.815,
+      "speed_m_s": 31.1,
+      "distance_m": 172.0,
+      "t_cpa_emit_s": 66.28,
+      "rms_sigma": 2.31
+     },
+     "tanh_fit_rms_sigma": 0.63,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.31 sigma, tanh 0.63 sigma (shape score -1.29)",
+      "spreading loss explains loudness -1.21 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 42.9,
+     "shape_score": -1.603,
+     "envelope_gain_db": -1.09,
+     "straight_flight_fit": {
+      "f0_hz": 92.281,
+      "speed_m_s": 43.4,
+      "distance_m": 232.0,
+      "t_cpa_emit_s": 60.23,
+      "rms_sigma": 3.35
+     },
+     "tanh_fit_rms_sigma": 0.67,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 3.35 sigma, tanh 0.67 sigma (shape score -1.60)",
+      "spreading loss explains loudness -1.09 dB better than constant"
+     ]
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 54.8,
+     "shape_score": -2.037,
+     "envelope_gain_db": -1.034,
+     "straight_flight_fit": {
+      "f0_hz": 90.9,
+      "speed_m_s": 55.9,
+      "distance_m": 484.0,
+      "t_cpa_emit_s": 63.86,
+      "rms_sigma": 4.68
+     },
+     "tanh_fit_rms_sigma": 0.61,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 4.68 sigma, tanh 0.61 sigma (shape score -2.04)",
+      "spreading loss explains loudness -1.03 dB better than constant"
+     ]
+    },
+    {
+     "label": "no falling group"
+    },
+    {
+     "group_id": 0,
+     "shape": "falling",
+     "implied_speed_m_s": 49.5,
+     "shape_score": -1.083,
+     "envelope_gain_db": -0.985,
+     "straight_flight_fit": {
+      "f0_hz": 63.858,
+      "speed_m_s": 51.5,
+      "distance_m": 533.0,
+      "t_cpa_emit_s": 83.64,
+      "rms_sigma": 2.79
+     },
+     "tanh_fit_rms_sigma": 0.94,
+     "label": "machinery-like",
+     "reasons": [
+      "straight-flight fit RMS 2.79 sigma, tanh 0.94 sigma (shape score -1.08)",
+      "spreading loss explains loudness -0.98 dB better than constant"
+     ]
+    }
+   ]
+  }
+ }
+}

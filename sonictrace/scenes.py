@@ -124,8 +124,10 @@ class Machine:
 
 
 def steady(freq, harmonics=(1.0,), level=1.0):
-    """A constant tone, such as mains hum."""
-    return Machine(lambda t: np.full(np.shape(t), float(freq)), harmonics, level=level)
+    """A constant tone, such as mains hum (kind "steady")."""
+    m = Machine(lambda t: np.full(np.shape(t), float(freq)), harmonics, level=level)
+    m.kind = "steady"
+    return m
 
 
 def linear_rundown(f_start, f_end, t0, t1, **kw):
@@ -192,6 +194,9 @@ def render(sources, seconds, rate=2000, cn0_dbhz=20.0, seed=0):
 def ideal_tracks(segments, hop=0.25, noise_hz=0.1, seed=0, sources=None):
     """Traces as a perfect detector would give them, plus frequency noise.
 
+    SNR is 20 dB for a unit tone, following the source's loudness, with 0.5 dB
+    of noise.
+
     ``segments`` is a list of (source, harmonic, start_s, end_s). Each becomes
     one trace, numbered in order. Returns the traces and their true identities
     as {trace_id: (source index, harmonic)}. Sources are indexed by their
@@ -205,12 +210,14 @@ def ideal_tracks(segments, hop=0.25, noise_hz=0.1, seed=0, sources=None):
             sources.append(src)
         t = np.round(np.arange(np.ceil(a / hop) * hop, b + 1e-9, hop), 3)
         f = src.frequency(t, n) + rng.normal(0, noise_hz, t.size)
-        tracks.append(TrackPoints(i, t, f, np.full(t.size, 20.0)))
+        amp = src.envelope(t) * (src.harmonics[n - 1] if n <= len(src.harmonics) else 1.0)
+        snr = 20 + 20 * np.log10(np.maximum(amp, 1e-3)) + rng.normal(0, 0.5, t.size)
+        tracks.append(TrackPoints(i, t, f, snr))
         truth[i] = (next(k for k, s in enumerate(sources) if s is src), n)
     return tracks, truth
 
 
-def identify(tracks, sources, tol_hz=1.5, min_share=0.6):
+def identify(tracks, sources, tol_hz=1.5, min_share=0.8):
     """Which source and harmonic made each trace, judged point by point.
 
     A point is credited to the audible (source, harmonic) whose true frequency is
@@ -218,6 +225,10 @@ def identify(tracks, sources, tol_hz=1.5, min_share=0.6):
     ``min_share`` of its points are credited to it; otherwise it is "mixed"
     (credited to two or more sources, e.g. after a swap at a crossing) or
     "unmatched" (noise). Returns {trace_id: (source index, harmonic) | str}.
+
+    With ``min_share`` at 0.6, traces that swapped sources part-way (60-64%
+    one source) counted as pure, and grouping their genuine part with the
+    other source was scored as a false merge; hence 0.8.
     """
     out = {}
     for tr in tracks:
@@ -247,7 +258,7 @@ def identify(tracks, sources, tol_hz=1.5, min_share=0.6):
     return out
 
 
-def score(grouping, identity, kinds=None):
+def score(grouping, identity, kinds=None, long_gap_s=6.0):
     """False merges and false splits against known sources.
 
     Only traces with a single known source count. Pairwise: a *false merge* is a
@@ -257,6 +268,10 @@ def score(grouping, identity, kinds=None):
     label) lets splits of moving and steady sources be reported apart.
     Harmonic numbers are checked too: within a group, members from one source
     must have the ratio of their true harmonic numbers.
+
+    A split source counts as ``split_across_long_gap`` when its pieces are
+    separated in time by more than ``long_gap_s`` everywhere (the continuation
+    limit), so no link could have joined them.
     """
     known = {t: v for t, v in identity.items() if isinstance(v, tuple)}
     gid = {t: grouping.group_of(t).id for t in known}
@@ -282,6 +297,22 @@ def score(grouping, identity, kinds=None):
     for t in ids:
         source_groups.setdefault(known[t][0], set()).add(gid[t])
     split_sources = [k for k, g in source_groups.items() if len(g) > 1]
+    long_gap = 0
+    for k in split_sources:
+        spans = {}
+        for t in ids:
+            if known[t][0] == k:
+                g = gid[t]
+                tr_times = grouping.times_of(t)
+                lo, hi = spans.get(g, (np.inf, -np.inf))
+                spans[g] = (min(lo, tr_times[0]), max(hi, tr_times[-1]))
+        ordered = sorted(spans.values())
+        reach = ordered[0][1]
+        apart = True
+        for lo, hi in ordered[1:]:
+            apart &= lo - reach > long_gap_s
+            reach = max(reach, hi)
+        long_gap += int(apart)
     return {
         "traces": len(identity),
         "traces_with_one_source": len(known),
@@ -292,6 +323,7 @@ def score(grouping, identity, kinds=None):
         "merged_groups": sum(len(v) > 1 for v in groups_sources.values()),
         "sources_seen": len(source_groups),
         "split_sources": len(split_sources),
+        "split_across_long_gap": long_gap,
         "split_sources_by_kind": {
             label: sum(1 for k in split_sources if (kinds or {}).get(k, "source") == label)
             for label in sorted(set((kinds or {}).values()) or {"source"})},

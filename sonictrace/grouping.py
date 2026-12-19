@@ -53,6 +53,8 @@ class GroupSettings:
     join_tol: float = 0.012        # log-frequency mismatch allowed in a gap ...
     join_tol_per_s: float = 0.004  # ... plus this much per second of gap
     join_fit_s: float = 4.0        # end of each fragment used to extrapolate
+    join_slope_tol: float = 0.002  # slopes of d(log f)/dt either side of a gap
+    join_slope_rel: float = 0.5    # may differ by tol + rel x the steeper one
     max_join_overlap_s: float = 0.5  # fragments may overlap this much
 
 
@@ -139,6 +141,10 @@ class Grouping:
     groups: list
     rejected: list   # links considered and refused, with reasons
     settings: GroupSettings
+    tracks: dict = field(default_factory=dict, repr=False)  # trace ID -> TrackPoints
+
+    def times_of(self, trace_id):
+        return self.tracks[trace_id].times
 
     def group_of(self, trace_id):
         for g in self.groups:
@@ -287,6 +293,12 @@ def _continuation(a, b, s):
     mismatch = abs((la + sa * (mid - ta)) - (lb + sb * (mid - tb)))
     tol = s.join_tol + s.join_tol_per_s * max(gap, 0.0)
     kw = dict(gap_s=gap, mismatch=mismatch)
+    slope_limit = s.join_slope_tol + s.join_slope_rel * max(abs(sa), abs(sb))
+    if abs(sa - sb) > slope_limit:
+        return Link("continuation", a.id, b.id, False,
+                    f"slopes differ: {100 * sa:+.2f}%/s before the gap, "
+                    f"{100 * sb:+.2f}%/s after (limit {100 * slope_limit:.2f}%/s); "
+                    "a tone crossing another can look like a continuation", **kw)
     if mismatch > tol:
         return Link("continuation", a.id, b.id, False,
                     f"extrapolations miss by {100 * mismatch:.2f}% in the "
@@ -410,7 +422,7 @@ def group_traces(tracks, settings=None):
             g.reasons.append("no member is harmonic 1: the fundamental is missing "
                              "or the numbering is a multiple of the true one")
         groups.append(g)
-    return Grouping(groups, rejected, s)
+    return Grouping(groups, rejected, s, by_id)
 
 
 def _fundamental(group, by_id):
