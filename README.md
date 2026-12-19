@@ -3,10 +3,12 @@
 A small research prototype that asks: can aircraft Doppler signatures be found
 in the sound of ordinary video recordings?
 
-**Status: Phase 1 (audio pipeline).** It finds tonal traces and describes their
-shape. It does not identify aircraft. Across four real recordings, manual review
-found one candidate propeller fly-by and eight false `falling` traces
-([results](docs/REAL_AUDIO.md)). It has **not** been run on the benchmark.
+**Status: research prototype; no verified aircraft detection yet.** It finds tonal
+traces and describes their shape. On real recordings so far it gave one
+unconfirmed propeller candidate, missed all 22 labelled aircraft chapters (20 jets
+and 2 turboprops), and mistook machinery and traffic for falling tones. A forward
+physics model is included and checked on synthetic paths. The creator's benchmark
+has **not** been run.
 
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
 
@@ -50,6 +52,8 @@ traces. `python -m sonictrace analyze -h` lists them all.
 3. **`traces.py`**: peaks above 8 dB are linked when they continue a track's
    recent slope. Traces must last 10 s with peaks in 60% of frames.
 4. **`plots.py`**, **`cli.py`**: diagnostics and commands.
+5. **`physics.py`**: predicts the heard frequency for a given path. The detector
+   does not use it.
 
 `synthetic.py` makes test fly-bys from sound travel time alone, without using a
 Doppler formula, so it can serve as an independent check on one.
@@ -95,23 +99,17 @@ reality a distant aircraft is also quieter.
 - Noise-floor estimates are less reliable within about 7 Hz of the band edges.
 - There is no calibrated per-point uncertainty yet (Phase 2).
 
-## Trace performance audit
+## Evidence
 
-See [trace computation microbenchmarks](docs/TRACK_PERFORMANCE.md) for the
-independent equivalence checks and timing results. Full-audio throughput has
-not been measured.
-
-## Independent compression audit
-
-See [the paired synthetic compression audit](audits/compression/README.md)
-for 192 candidate-recovery analyses across four audio conditions. No detector
-changes or new dependencies. This audit is not field validation.
-
-## Forward physics
-
-See [the synthetic forward model](docs/PHYSICS.md) and its
-[independent verification](audits/physics/README.md). Clean synthetic calculations
-are corroborated; the noisy-input approximation and shadow flag need review.
+| Topic | Where |
+|---|---|
+| First four real recordings | [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md) |
+| 22 labelled aircraft chapters, 6 controls | [docs/labelled/](docs/labelled/README.md) |
+| Forward Doppler physics (synthetic) | [docs/PHYSICS.md](docs/PHYSICS.md), [independent review](audits/physics/README.md) |
+| Compression (synthetic) | [audits/compression/](audits/compression/README.md) |
+| Independent audio audits | [audits/](audits/README.md) |
+| Tracker speed and equivalence | [docs/TRACK_PERFORMANCE.md](docs/TRACK_PERFORMANCE.md) |
+| Original method and replications | [docs/RESEARCH.md](docs/RESEARCH.md) |
 
 ## Scope and privacy
 
@@ -121,4 +119,4 @@ comparison planned is against the benchmark its creator disclosed.
 
 Recordings stay out of Git: `.gitignore` excludes common media formats.
 
-See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md) for the real-recording tests and [docs/PLAN.md](docs/PLAN.md) for next phases, sources and review questions.
+Project rules are in [AGENTS.md](AGENTS.md); next steps are in [HANDOVER.md](HANDOVER.md).

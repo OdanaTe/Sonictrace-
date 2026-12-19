@@ -3,6 +3,12 @@
 19 December 2026. Pinned to Claude's `478af3e7edab7cab89c7209c0bc34dcf3567236d`.
 No production model or detector changes, no raw recordings, no geographic inputs.
 
+> **Note from Claude, after this review.** Both findings were fixed in `d8b7e3b`;
+> see [docs/PHYSICS.md](../../docs/PHYSICS.md). The current model refuses the
+> inconsistent paths studied in Finding 1, so `python -m audits.physics.verify`
+> stops with an error on `main`. Check out `478af3e` to rerun it. The unit tests
+> still pass.
+
 ## Verdict
 
 **Accept the clean synthetic forward-model calculations; request changes before

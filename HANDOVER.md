@@ -2,25 +2,21 @@
 
 Start here for the current validation results and remaining work.
 
+Last updated 19 December 2026, when all reviewed branches were merged into `main`.
+
 ## Status
 
-| Phase | State |
+| Stage | State |
 |---|---|
-| 1. Audio pipeline | Done; run on four real recordings |
-| 2. Signal analysis and curve fitting | Not in this repository. The owner says ChatGPT has written a Doppler fitting module; it had not been pushed when this was written |
-| 3. Physics | Straight-flight delay model and tests only; no arbitrary flight paths |
-| 4. Benchmark | **Not run.** No authorised copy of the recording |
-| 5. Validation on real audio | 4 files, one candidate propeller fly-by, 8 false `falling` traces |
+| A. Audio processing | Working |
+| B. Acoustic detection | **The weak point.** Works on synthetic audio; no verified real detection |
+| C. Doppler physics | Forward model done for any subsonic path in still air; synthetic checks only. No curve fitting yet |
+| D. Benchmark | **Not run.** No authorised copy of the recording |
+| E. Location research | Not started, and restricted by [AGENTS.md](AGENTS.md) |
 
-**The first propeller recording passed the candidate rule.** Its five
-falling tones appear to belong to one event. Independent confirmation is
-still missing. The jet was missed. See [docs/REAL_AUDIO.md](docs/REAL_AUDIO.md).
-
-`main` contains the former branches `claude/sonictrace-prototype`,
-`claude/research-notes` and `claude/real-audio-tests`. The original three results, two
-tracker fixes and the notebook check are on `claude/real-audio-validation`, which
-needs the owner's approval to merge. The fourth recording is on
-`codex/propeller-validation`, based on that branch.
+**There is no verified aircraft detection.** One propeller recording gave a
+candidate that nobody could confirm independently. In a separate labelled test,
+0 of 22 aircraft chapters were detected, including both turboprops.
 
 ## Map
 
@@ -30,6 +26,7 @@ needs the owner's approval to merge. The fourth recording is on
 | `sonictrace/spectrogram.py` | 2 s Hann windows, 0.25 s step, local noise floor |
 | `sonictrace/traces.py` | Links spectral peaks into candidate traces |
 | `sonictrace/synthetic.py` | Fly-bys built from sound travel time, for tests |
+| `sonictrace/physics.py` | Forward Doppler model; not used by the detector |
 | `sonictrace/plots.py`, `cli.py` | Plots and commands |
 | `scripts/measure_synthetic.py` | Miss and false-alarm rates on synthetic audio |
 | `scripts/check_research_numbers.py` | Recomputes figures in the research notes |
@@ -37,13 +34,18 @@ needs the owner's approval to merge. The fourth recording is on
 | `notebooks/SonicTrace_Colab.ipynb` | Phone-friendly upload and analysis |
 | `docs/RESEARCH.md` | Full research findings with evidence labels |
 | `docs/REAL_AUDIO.md` | Recordings, licences and pass rules |
-| `docs/PLAN.md` | Phases and review questions |
+| `scripts/run_labelled_audio.py` | Labelled chapters and controls (about 22 aircraft) |
+| `scripts/measure_physics.py` | Physics errors and sensitivities |
+| `docs/labelled/` | Protocol and results of the labelled test |
+| `docs/PHYSICS.md` | Model, assumptions, errors and open questions |
+| `audits/` | Independent checks by ChatGPT |
+| `docs/PLAN.md` | Original phases and review questions |
 
 ## Run it
 
 ```
 pip install -r requirements.txt      # also needs FFmpeg and Python 3.11+
-python -m pytest -q                  # 25 tests expected
+python -m pytest -q                  # 140 tests expected
 python -m sonictrace demo
 python -m sonictrace analyze FILE --out outputs/run1
 ```
@@ -116,7 +118,12 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
   For the benchmark geometry a shift is wrong by up to 6.7 Hz and 3.3 Hz.
 - **The steepest point of a heard curve is the undelayed closest approach**, at
   `f0 / (1 - (v/c)^2)`. The delayed one is heard `d/c` later, where the curve
-  crosses f0. Exact for straight flight; see `tests/test_curve_centre.py`.
+  crosses f0. This holds **only for straight, steady flight**. For a braking
+  descent the steepest point came 7 s early (`docs/PHYSICS.md`).
+- Position and velocity must describe the same path. Use `fit_track` for noisy
+  samples; never interpolate the two separately.
+- One curve cannot reveal the sound speed: an error there scales the fitted speed
+  and distance.
 - So `steepest_fall_s` in our reports is **not** the heard closest approach.
 - Benchmark delays are about 17.75 s and 10.60 s. Heard 918 s apart, the
   aircraft passed about 925 s apart.
@@ -135,38 +142,47 @@ Assumptions: c = 343 m/s, still and uniform air, a fixed observer, constant f0.
   with a `falling` trace had one at 10 m/s or more. Not yet used as a filter.
 - Two tracker faults fixed: loss of wobbling tones and track stealing.
 
+- Labelled test (frozen rule, unchanged detector): 0 candidates in 22 aircraft
+  chapters; 4 false `falling` traces in 537 s of controls, all from one tractor.
+- In the missed Beech C-99 chapter, two tones visibly fall together, from about
+  105 to 83 Hz and 210 to 166 Hz, between 440 and 450 s. The tracker lost them.
+- Simulated compression (AAC 64 and Opus 24 kb/s) did not reduce recovery.
+
 ## Known bugs and limitations
 
-- `falling` does not mean aircraft. Cars, trucks and drifting machines trigger it.
-- Fragmentation is reduced, not solved. Strongly wobbling tones still break, and
-  one fly-by can still give several traces. Harmonics are not grouped.
+- **Fast pitch drops are lost.** This is the main suspected cause of the turboprop
+  miss and of the partial propeller trace. Not yet proven.
+- `falling` does not mean aircraft. Machines changing speed look the same, and
+  their harmonics move together just as an aircraft's do.
+- Fragments are not joined and harmonics are not grouped.
+- `max_gap_s` allows slightly longer gaps than its name says: matching happens
+  before expiry, so a 1.75 s gap passed a 1.5 s limit
+  (`audits/phase1/REVIEW.md`). Decide the meaning, then fix or rename it.
 - Track stealing still occurs in about 1% of stress-test cases.
 - Broadband aircraft noise is not detected at all; only tones are.
 - No calibrated uncertainty per point.
-- Faint signals are missed: in simulation, detection is unreliable below about
-  12 dB-Hz, and close passes (500 m) need about 18 dB-Hz.
+- In simulation, detection is unreliable below about 12 dB-Hz, and close passes
+  (500 m) need about 18 dB-Hz.
 - Noise-floor estimates are weaker within about 7 Hz of the band edges.
-- White-noise error rates are best-case; real false alarms are far more common.
+- Physics: no wind, constant source pitch, flat ground, no reflections.
 
 ## Next steps, in order
 
-1. Review and merge `claude/real-audio-validation`.
-2. Review the propeller results and repeat on independently timed fly-bys.
-   Set pass rules before running and keep fresh negative controls.
-3. Bring in ChatGPT's fitting module on a feature branch. Before merging, check
-   that it uses emission time, reports undelayed and heard closest approach
-   separately, gives ranges for speed and distance, and recovers known values
-   from `synthetic.flyby`.
-4. Join trace fragments and group harmonics.
-5. Compare each Doppler fit with a steady tone and a straight-line drift.
-6. Test a minimum implied speed on recordings not used so far.
-7. Ask the video's creator for the benchmark file or written permission. Only
-   then follow the benchmark steps in `docs/RESEARCH.md`.
-8. Extend the model to real flight paths, then add wind.
+1. **Fix the loss of fast drops.** Compare 2 s and 1 s windows, then consider
+   following harmonics together. Use the Beech chapter for development only.
+2. **Test on fresh recordings.** Find uninterrupted propeller passes with
+   independently noted times, plus new machinery controls. Fix the rule first. The
+   design is in `docs/labelled/README.md`.
+3. Decide what `max_gap_s` means and add a test.
+4. Join fragments and group harmonics into one event.
+5. Only once real detections work: fit the physics model to traces, starting with
+   synthetic ones. Report ranges, and compare with a steady tone and a slow drift.
+6. Ask the video's creator for the benchmark file or written permission.
+7. Later: wind.
 
 ## Rules for the next agent
 
-1. Read this file, `README.md` and `docs/RESEARCH.md`, then run the tests.
+1. Read `AGENTS.md`, this file and `docs/RESEARCH.md`, then run the tests.
 2. Work on a feature branch. Do not merge to `main` without the owner's approval.
 3. Scope is controlled benchmarks, acoustic signature detection and privacy
    auditing. Do not build a tool that locates arbitrary recordings or people.

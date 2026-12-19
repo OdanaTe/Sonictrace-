@@ -1,5 +1,7 @@
 # Plan and review notes
 
+The original plan. For current status and next steps see [HANDOVER.md](../HANDOVER.md).
+
 ## Phases
 
 1. **Audio pipeline** (done): extraction, spectrogram, candidate traces, plots.
