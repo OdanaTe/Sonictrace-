@@ -1,0 +1,246 @@
+{
+  "limitation": "Descriptive pitch co-movement metrics, not unique sources, motion, or calibrated confidence. Correlation may arise from unrelated sounds, coincident trends, or overlapping STFT windows.",
+  "recordings": [
+    {
+      "file": "Autos_auf_der_Bundesautobahn_23_01.ogg",
+      "selected_shapes": [
+        "falling"
+      ],
+      "tracks_selected": 1,
+      "pairs_possible": 0,
+      "pairs_with_sufficient_overlap": 0,
+      "pairs": []
+    },
+    {
+      "file": "Highway_from_bridge_center.ogg",
+      "selected_shapes": [
+        "falling"
+      ],
+      "tracks_selected": 2,
+      "pairs_possible": 1,
+      "pairs_with_sufficient_overlap": 0,
+      "pairs": []
+    },
+    {
+      "file": "Jet_airliner_overhead.wav",
+      "selected_shapes": [
+        "falling"
+      ],
+      "tracks_selected": 5,
+      "pairs_possible": 10,
+      "pairs_with_sufficient_overlap": 10,
+      "pairs": [
+        {
+          "trace_ids": [
+            2,
+            4
+          ],
+          "shared_frames": 117,
+          "shared_span_s": 29.0,
+          "median_frequency_ratio": 1.23056,
+          "relative_pitch_difference_rms_cents": 1.6551,
+          "relative_pitch_difference_mad_cents": 0.767,
+          "pitch_correlation": 0.9981,
+          "detrended_pitch_correlation": 0.9861,
+          "pitch_std_cents": [
+            22.5324,
+            22.8016
+          ],
+          "detrended_std_cents": [
+            8.2776,
+            8.4851
+          ]
+        },
+        {
+          "trace_ids": [
+            2,
+            9
+          ],
+          "shared_frames": 60,
+          "shared_span_s": 17.25,
+          "median_frequency_ratio": 2.46059,
+          "relative_pitch_difference_rms_cents": 2.453,
+          "relative_pitch_difference_mad_cents": 0.9515,
+          "pitch_correlation": 0.987,
+          "detrended_pitch_correlation": 0.9511,
+          "pitch_std_cents": [
+            12.0403,
+            13.28
+          ],
+          "detrended_std_cents": [
+            6.1763,
+            6.2616
+          ]
+        },
+        {
+          "trace_ids": [
+            4,
+            9
+          ],
+          "shared_frames": 60,
+          "shared_span_s": 17.25,
+          "median_frequency_ratio": 1.99984,
+          "relative_pitch_difference_rms_cents": 2.5428,
+          "relative_pitch_difference_mad_cents": 0.6763,
+          "pitch_correlation": 0.9889,
+          "detrended_pitch_correlation": 0.9552,
+          "pitch_std_cents": [
+            12.279,
+            13.28
+          ],
+          "detrended_std_cents": [
+            6.143,
+            6.2616
+          ]
+        },
+        {
+          "trace_ids": [
+            3,
+            4
+          ],
+          "shared_frames": 101,
+          "shared_span_s": 27.75,
+          "median_frequency_ratio": 0.84213,
+          "relative_pitch_difference_rms_cents": 2.9426,
+          "relative_pitch_difference_mad_cents": 0.7348,
+          "pitch_correlation": 0.9909,
+          "detrended_pitch_correlation": 0.9404,
+          "pitch_std_cents": [
+            20.3907,
+            20.8603
+          ],
+          "detrended_std_cents": [
+            8.0275,
+            8.1162
+          ]
+        },
+        {
+          "trace_ids": [
+            3,
+            9
+          ],
+          "shared_frames": 58,
+          "shared_span_s": 17.25,
+          "median_frequency_ratio": 1.68406,
+          "relative_pitch_difference_rms_cents": 3.0026,
+          "relative_pitch_difference_mad_cents": 0.9931,
+          "pitch_correlation": 0.9855,
+          "detrended_pitch_correlation": 0.9481,
+          "pitch_std_cents": [
+            11.9172,
+            12.9111
+          ],
+          "detrended_std_cents": [
+            6.3195,
+            6.3376
+          ]
+        },
+        {
+          "trace_ids": [
+            2,
+            5
+          ],
+          "shared_frames": 108,
+          "shared_span_s": 28.75,
+          "median_frequency_ratio": 0.84608,
+          "relative_pitch_difference_rms_cents": 3.1543,
+          "relative_pitch_difference_mad_cents": 1.7175,
+          "pitch_correlation": 0.9917,
+          "detrended_pitch_correlation": 0.9445,
+          "pitch_std_cents": [
+            21.9377,
+            21.7548
+          ],
+          "detrended_std_cents": [
+            8.2377,
+            8.4878
+          ]
+        },
+        {
+          "trace_ids": [
+            3,
+            5
+          ],
+          "shared_frames": 93,
+          "shared_span_s": 27.75,
+          "median_frequency_ratio": 0.57907,
+          "relative_pitch_difference_rms_cents": 3.4319,
+          "relative_pitch_difference_mad_cents": 1.8867,
+          "pitch_correlation": 0.9853,
+          "detrended_pitch_correlation": 0.9118,
+          "pitch_std_cents": [
+            19.6318,
+            19.9635
+          ],
+          "detrended_std_cents": [
+            7.9605,
+            8.1904
+          ]
+        },
+        {
+          "trace_ids": [
+            4,
+            5
+          ],
+          "shared_frames": 108,
+          "shared_span_s": 28.75,
+          "median_frequency_ratio": 0.6877,
+          "relative_pitch_difference_rms_cents": 3.4621,
+          "relative_pitch_difference_mad_cents": 1.882,
+          "pitch_correlation": 0.9889,
+          "detrended_pitch_correlation": 0.9253,
+          "pitch_std_cents": [
+            22.1323,
+            21.7548
+          ],
+          "detrended_std_cents": [
+            8.3538,
+            8.4878
+          ]
+        },
+        {
+          "trace_ids": [
+            5,
+            9
+          ],
+          "shared_frames": 60,
+          "shared_span_s": 17.25,
+          "median_frequency_ratio": 2.90818,
+          "relative_pitch_difference_rms_cents": 3.5136,
+          "relative_pitch_difference_mad_cents": 1.9525,
+          "pitch_correlation": 0.9653,
+          "detrended_pitch_correlation": 0.8878,
+          "pitch_std_cents": [
+            12.4011,
+            13.28
+          ],
+          "detrended_std_cents": [
+            6.928,
+            6.2616
+          ]
+        },
+        {
+          "trace_ids": [
+            2,
+            3
+          ],
+          "shared_frames": 103,
+          "shared_span_s": 29.5,
+          "median_frequency_ratio": 1.46116,
+          "relative_pitch_difference_rms_cents": 4.5912,
+          "relative_pitch_difference_mad_cents": 0.7954,
+          "pitch_correlation": 0.9833,
+          "detrended_pitch_correlation": 0.8857,
+          "pitch_std_cents": [
+            21.8177,
+            20.6323
+          ],
+          "detrended_std_cents": [
+            8.1735,
+            8.0122
+          ]
+        }
+      ]
+    }
+  ]
+}
