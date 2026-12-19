@@ -4,6 +4,7 @@ A trace is a *candidate*. Its ``shape`` describes geometry only: "falling" means
 the pitch went down, not that an aircraft was present.
 """
 
+from bisect import bisect_right
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -56,12 +57,30 @@ class Trace:
         """(time, slope in Hz/s) where the pitch falls fastest over ~2.5 s."""
         half = 1.25
         best = (float(self.times[0]), 0.0)
-        for t in self.times:
-            sel = np.abs(self.times - t) <= half
-            if sel.sum() >= 5:
-                slope = np.polyfit(self.times[sel] - t, self.freqs[sel], 1)[0]
-                if slope < best[1]:
-                    best = (float(t), float(slope))
+        # Finder-produced timestamps are nondecreasing. Search just the
+        # local window instead of allocating a full-length mask for each point.
+        # Expand the binary-search bounds by one representable float, then
+        # reapply the exact original predicate for boundary roundoff.
+        if np.all(np.diff(self.times) >= 0):
+            left = np.searchsorted(self.times, np.nextafter(self.times - half, -np.inf))
+            right = np.searchsorted(self.times, np.nextafter(self.times + half, np.inf), side="right")
+            for t, lo, hi in zip(self.times, left, right):
+                times = self.times[lo:hi]
+                freqs = self.freqs[lo:hi]
+                sel = np.abs(times - t) <= half
+                if sel.sum() >= 5:
+                    slope = np.polyfit(times[sel] - t, freqs[sel], 1)[0]
+                    if slope < best[1]:
+                        best = (float(t), float(slope))
+        else:
+            # Preserve the historical behavior for callers that construct
+            # Trace objects manually with non-monotonic timestamps.
+            for t in self.times:
+                sel = np.abs(self.times - t) <= half
+                if sel.sum() >= 5:
+                    slope = np.polyfit(self.times[sel] - t, self.freqs[sel], 1)[0]
+                    if slope < best[1]:
+                        best = (float(t), float(slope))
         return best
 
     def summary(self):
@@ -109,9 +128,11 @@ def _frame_peaks(snr, freqs, threshold, spacing):
 
 def _predict(track, t, history_s):
     """Extrapolate a track to time ``t`` with a line through its recent points."""
-    times, freqs = np.array(track["t"]), np.array(track["f"])
-    recent = times > times[-1] - history_s
-    times, freqs = times[recent], freqs[recent]
+    # Active track timestamps are appended chronologically. Find the recent
+    # history in the list before allocating arrays, independent of track age.
+    start = bisect_right(track["t"], track["t"][-1] - history_s)
+    times = np.asarray(track["t"][start:])
+    freqs = np.asarray(track["f"][start:])
     if times.size < 5 or times[-1] - times[0] < 0.5 * history_s:
         return freqs[-1]
     slope, level = np.polyfit(times - t, freqs, 1)

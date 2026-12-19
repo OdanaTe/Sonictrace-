@@ -95,6 +95,12 @@ reality a distant aircraft is also quieter.
 - Noise-floor estimates are less reliable within about 7 Hz of the band edges.
 - There is no calibrated per-point uncertainty yet (Phase 2).
 
+## Trace performance audit
+
+See [trace computation microbenchmarks](docs/TRACK_PERFORMANCE.md) for the
+independent equivalence checks and timing results. Full-audio throughput has
+not been measured.
+
 ## Scope and privacy
 
 This project detects signals. It does not calculate where a recording was made,

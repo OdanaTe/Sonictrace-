@@ -1,0 +1,36 @@
+{
+  "real_trace_summaries_exactly_equal": 52,
+  "timings": "3-run median on this worker; predictor uses 200 calls; not end-to-end processing time",
+  "results": [
+    {
+      "points": 240,
+      "seconds_of_trace": 60.0,
+      "steepest_baseline_s": 0.006840445999955591,
+      "steepest_updated_s": 0.006579307999913908,
+      "steepest_speedup": 1.039690800315945,
+      "predict_200_baseline_s": 0.010811278000005586,
+      "predict_200_updated_s": 0.006046636999940347,
+      "predict_speedup": 1.787981980746032
+    },
+    {
+      "points": 14400,
+      "seconds_of_trace": 3600.0,
+      "steepest_baseline_s": 0.7155043689999729,
+      "steepest_updated_s": 0.34935702499990384,
+      "steepest_speedup": 2.0480606308121896,
+      "predict_200_baseline_s": 0.23068582800010518,
+      "predict_200_updated_s": 0.006188396999959878,
+      "predict_speedup": 37.27715400314505
+    },
+    {
+      "points": 28800,
+      "seconds_of_trace": 7200.0,
+      "steepest_baseline_s": 2.0989421950000633,
+      "steepest_updated_s": 0.7409336800000119,
+      "steepest_speedup": 2.83283410061752,
+      "predict_200_baseline_s": 0.42729936900002485,
+      "predict_200_updated_s": 0.0045318630000110716,
+      "predict_speedup": 94.28779488677856
+    }
+  ]
+}
