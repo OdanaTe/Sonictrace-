@@ -10,6 +10,8 @@ and 2 turboprops), and mistook machinery and traffic for falling tones. A forwar
 physics model is included and checked on synthetic paths. The creator's benchmark
 has **not** been run.
 
+[Temporal resolution audit](audits/temporal/README.md) — denser frames reduced some fragmentation but failed to span the Beech drop and increased wrong joins on controlled audio.
+
 [Paired field comparison](docs/window_field/README.md) — the 1 s window followed more of the Beech drop. Neither window spanned it, and fresh passes lacked independent audible timing.
 
 **Taking over this project? Start with [HANDOVER.md](HANDOVER.md).**
