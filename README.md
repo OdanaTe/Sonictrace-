@@ -95,6 +95,12 @@ reality a distant aircraft is also quieter.
 - Noise-floor estimates are less reliable within about 7 Hz of the band edges.
 - There is no calibrated per-point uncertainty yet (Phase 2).
 
+## Independent compression audit
+
+See [the paired synthetic compression audit](audits/compression/README.md)
+for 192 candidate-recovery analyses across four audio conditions. No detector
+changes or new dependencies. This audit is not field validation.
+
 ## Scope and privacy
 
 This project detects signals. It does not calculate where a recording was made,
