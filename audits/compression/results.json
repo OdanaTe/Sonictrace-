@@ -1,0 +1,6266 @@
+{
+  "protocol": "v1",
+  "base_commit": "f4e988c1dce9afbce43b8cc2d96a6d4c77ca3695",
+  "detector_trace_sha256": "603de8b9a0761199683133d339a0565677d623631b9f68265fa9ef29df082afa",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_rate_hz": 16000,
+  "duration_s": 70,
+  "emission_cpa_s": 30.0,
+  "sound_speed_m_s": 343.0,
+  "codec_flags": {
+    "pcm": [
+      ".wav",
+      []
+    ],
+    "aac64": [
+      ".m4a",
+      [
+        "-c:a",
+        "aac",
+        "-profile:a",
+        "aac_low",
+        "-b:a",
+        "64k"
+      ]
+    ],
+    "aac32": [
+      ".m4a",
+      [
+        "-c:a",
+        "aac",
+        "-profile:a",
+        "aac_low",
+        "-b:a",
+        "32k"
+      ]
+    ],
+    "opus24": [
+      ".ogg",
+      [
+        "-c:a",
+        "libopus",
+        "-b:a",
+        "24k"
+      ]
+    ]
+  },
+  "summary": {
+    "pcm": {
+      "positives": 36,
+      "recovered": 27,
+      "paired_losses": 0,
+      "paired_gains": 0,
+      "median_coverage_change": 0.0,
+      "by_cn0": {
+        "9": {
+          "n": 12,
+          "recovered": 4,
+          "median_coverage": 0.23750000000000002
+        },
+        "15": {
+          "n": 12,
+          "recovered": 11,
+          "median_coverage": 1.0
+        },
+        "21": {
+          "n": 12,
+          "recovered": 12,
+          "median_coverage": 1.0
+        }
+      },
+      "negative_controls": {
+        "noise": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "stationary": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "machinery": {
+          "n": 4,
+          "cases_with_falling": 4,
+          "falling_tracks": 4
+        }
+      }
+    },
+    "aac64": {
+      "positives": 36,
+      "recovered": 27,
+      "paired_losses": 0,
+      "paired_gains": 0,
+      "median_coverage_change": 0.0,
+      "by_cn0": {
+        "9": {
+          "n": 12,
+          "recovered": 4,
+          "median_coverage": 0.23125
+        },
+        "15": {
+          "n": 12,
+          "recovered": 11,
+          "median_coverage": 1.0
+        },
+        "21": {
+          "n": 12,
+          "recovered": 12,
+          "median_coverage": 1.0
+        }
+      },
+      "negative_controls": {
+        "noise": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "stationary": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "machinery": {
+          "n": 4,
+          "cases_with_falling": 4,
+          "falling_tracks": 4
+        }
+      }
+    },
+    "aac32": {
+      "positives": 36,
+      "recovered": 25,
+      "paired_losses": 2,
+      "paired_gains": 0,
+      "median_coverage_change": 0.0,
+      "by_cn0": {
+        "9": {
+          "n": 12,
+          "recovered": 3,
+          "median_coverage": 0.134375
+        },
+        "15": {
+          "n": 12,
+          "recovered": 10,
+          "median_coverage": 1.0
+        },
+        "21": {
+          "n": 12,
+          "recovered": 12,
+          "median_coverage": 1.0
+        }
+      },
+      "negative_controls": {
+        "noise": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "stationary": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "machinery": {
+          "n": 4,
+          "cases_with_falling": 4,
+          "falling_tracks": 4
+        }
+      }
+    },
+    "opus24": {
+      "positives": 36,
+      "recovered": 27,
+      "paired_losses": 0,
+      "paired_gains": 0,
+      "median_coverage_change": 0.0,
+      "by_cn0": {
+        "9": {
+          "n": 12,
+          "recovered": 4,
+          "median_coverage": 0.20625
+        },
+        "15": {
+          "n": 12,
+          "recovered": 11,
+          "median_coverage": 1.0
+        },
+        "21": {
+          "n": 12,
+          "recovered": 12,
+          "median_coverage": 1.0
+        }
+      },
+      "negative_controls": {
+        "noise": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "stationary": {
+          "n": 4,
+          "cases_with_falling": 0,
+          "falling_tracks": 0
+        },
+        "machinery": {
+          "n": 4,
+          "cases_with_falling": 4,
+          "falling_tracks": 4
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "case": {
+        "id": "flyby-500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 114.98970966512388,
+        "speed_m_s": 82.07648590449308
+      },
+      "variant": "pcm",
+      "source_sha256": "c121338595ccf82e54bde8c55c398d55d58d4efc2c33b3413e18831831ad2c22",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 114.98970966512388,
+        "speed_m_s": 82.07648590449308
+      },
+      "variant": "aac64",
+      "source_sha256": "c121338595ccf82e54bde8c55c398d55d58d4efc2c33b3413e18831831ad2c22",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 114.98970966512388,
+        "speed_m_s": 82.07648590449308
+      },
+      "variant": "aac32",
+      "source_sha256": "c121338595ccf82e54bde8c55c398d55d58d4efc2c33b3413e18831831ad2c22",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 114.98970966512388,
+        "speed_m_s": 82.07648590449308
+      },
+      "variant": "opus24",
+      "source_sha256": "c121338595ccf82e54bde8c55c398d55d58d4efc2c33b3413e18831831ad2c22",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 116.79438100613899,
+        "speed_m_s": 82.91309954537225
+      },
+      "variant": "pcm",
+      "source_sha256": "e8d47798cd72edb32b57fe1c581fd1d4acd2a6fd854333c0268924ef738f6327",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 116.79438100613899,
+        "speed_m_s": 82.91309954537225
+      },
+      "variant": "aac64",
+      "source_sha256": "e8d47798cd72edb32b57fe1c581fd1d4acd2a6fd854333c0268924ef738f6327",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 116.79438100613899,
+        "speed_m_s": 82.91309954537225
+      },
+      "variant": "aac32",
+      "source_sha256": "e8d47798cd72edb32b57fe1c581fd1d4acd2a6fd854333c0268924ef738f6327",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 116.79438100613899,
+        "speed_m_s": 82.91309954537225
+      },
+      "variant": "opus24",
+      "source_sha256": "e8d47798cd72edb32b57fe1c581fd1d4acd2a6fd854333c0268924ef738f6327",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 107.74874526202714,
+        "speed_m_s": 87.17289590799317
+      },
+      "variant": "pcm",
+      "source_sha256": "6ea1affbed7c13e5fc246d46a39eae7f6fc7e53e02cf85b5b921d8d76208bb15",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 107.74874526202714,
+        "speed_m_s": 87.17289590799317
+      },
+      "variant": "aac64",
+      "source_sha256": "6ea1affbed7c13e5fc246d46a39eae7f6fc7e53e02cf85b5b921d8d76208bb15",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 107.74874526202714,
+        "speed_m_s": 87.17289590799317
+      },
+      "variant": "aac32",
+      "source_sha256": "6ea1affbed7c13e5fc246d46a39eae7f6fc7e53e02cf85b5b921d8d76208bb15",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 107.74874526202714,
+        "speed_m_s": 87.17289590799317
+      },
+      "variant": "opus24",
+      "source_sha256": "6ea1affbed7c13e5fc246d46a39eae7f6fc7e53e02cf85b5b921d8d76208bb15",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 108.53767952853886,
+        "speed_m_s": 73.58336834102886
+      },
+      "variant": "pcm",
+      "source_sha256": "8f9385cd045a836de78fc2d03dfdf34480c864ec4cd8d16d06e1d81062162531",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 108.53767952853886,
+        "speed_m_s": 73.58336834102886
+      },
+      "variant": "aac64",
+      "source_sha256": "8f9385cd045a836de78fc2d03dfdf34480c864ec4cd8d16d06e1d81062162531",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 108.53767952853886,
+        "speed_m_s": 73.58336834102886
+      },
+      "variant": "aac32",
+      "source_sha256": "8f9385cd045a836de78fc2d03dfdf34480c864ec4cd8d16d06e1d81062162531",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          9,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 9,
+        "f0_hz": 108.53767952853886,
+        "speed_m_s": 73.58336834102886
+      },
+      "variant": "opus24",
+      "source_sha256": "8f9385cd045a836de78fc2d03dfdf34480c864ec4cd8d16d06e1d81062162531",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 126.3916265875344,
+        "speed_m_s": 59.933924830377514
+      },
+      "variant": "pcm",
+      "source_sha256": "2743b579e89e20537b51eb376a9277e7a81d729d446ab6ac04b2738ea1155d00",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 125,
+      "coverage": 0.78125,
+      "best_single_trace_coverage": 0.49375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.18166771102269128
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 126.3916265875344,
+        "speed_m_s": 59.933924830377514
+      },
+      "variant": "aac64",
+      "source_sha256": "2743b579e89e20537b51eb376a9277e7a81d729d446ab6ac04b2738ea1155d00",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 124,
+      "coverage": 0.775,
+      "best_single_trace_coverage": 0.4875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.19205347035618142
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 126.3916265875344,
+        "speed_m_s": 59.933924830377514
+      },
+      "variant": "aac32",
+      "source_sha256": "2743b579e89e20537b51eb376a9277e7a81d729d446ab6ac04b2738ea1155d00",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 56,
+      "coverage": 0.35,
+      "best_single_trace_coverage": 0.35,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.0749364242531323
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 126.3916265875344,
+        "speed_m_s": 59.933924830377514
+      },
+      "variant": "opus24",
+      "source_sha256": "2743b579e89e20537b51eb376a9277e7a81d729d446ab6ac04b2738ea1155d00",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 112,
+      "coverage": 0.7,
+      "best_single_trace_coverage": 0.425,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.13729123120979522
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.20058811169858,
+        "speed_m_s": 84.60146299515844
+      },
+      "variant": "pcm",
+      "source_sha256": "e2c7a45c9085211b437267e62e0ef9846822f86ad3d86b122e53ffc6f30f3640",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 31,
+      "coverage": 0.19375,
+      "best_single_trace_coverage": 0.19375,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.23698319185683916
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.20058811169858,
+        "speed_m_s": 84.60146299515844
+      },
+      "variant": "aac64",
+      "source_sha256": "e2c7a45c9085211b437267e62e0ef9846822f86ad3d86b122e53ffc6f30f3640",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 31,
+      "coverage": 0.19375,
+      "best_single_trace_coverage": 0.19375,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.24058220900546928
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.20058811169858,
+        "speed_m_s": 84.60146299515844
+      },
+      "variant": "aac32",
+      "source_sha256": "e2c7a45c9085211b437267e62e0ef9846822f86ad3d86b122e53ffc6f30f3640",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.20058811169858,
+        "speed_m_s": 84.60146299515844
+      },
+      "variant": "opus24",
+      "source_sha256": "e2c7a45c9085211b437267e62e0ef9846822f86ad3d86b122e53ffc6f30f3640",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 45,
+      "coverage": 0.28125,
+      "best_single_trace_coverage": 0.28125,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.20324795329243445
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 75.40846131030132,
+        "speed_m_s": 72.26158215073684
+      },
+      "variant": "pcm",
+      "source_sha256": "51e4f280a5da8f7d428cc9335e696cd35096a4612578ac99cdfd62e1bb3db129",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 109,
+      "coverage": 0.68125,
+      "best_single_trace_coverage": 0.38125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.17452725455080745
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 75.40846131030132,
+        "speed_m_s": 72.26158215073684
+      },
+      "variant": "aac64",
+      "source_sha256": "51e4f280a5da8f7d428cc9335e696cd35096a4612578ac99cdfd62e1bb3db129",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 110,
+      "coverage": 0.6875,
+      "best_single_trace_coverage": 0.38125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.17101787501020285
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 75.40846131030132,
+        "speed_m_s": 72.26158215073684
+      },
+      "variant": "aac32",
+      "source_sha256": "51e4f280a5da8f7d428cc9335e696cd35096a4612578ac99cdfd62e1bb3db129",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 109,
+      "coverage": 0.68125,
+      "best_single_trace_coverage": 0.38125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.17624809748406622
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 75.40846131030132,
+        "speed_m_s": 72.26158215073684
+      },
+      "variant": "opus24",
+      "source_sha256": "51e4f280a5da8f7d428cc9335e696cd35096a4612578ac99cdfd62e1bb3db129",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 107,
+      "coverage": 0.66875,
+      "best_single_trace_coverage": 0.375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.11811860630413429
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 83.5008021279522,
+        "speed_m_s": 59.81607799343472
+      },
+      "variant": "pcm",
+      "source_sha256": "6ef19ef0ffa759d136a117993312f8a3019082bf810f8ad19c51faadd7e30f27",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 144,
+      "coverage": 0.9,
+      "best_single_trace_coverage": 0.9,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09562982506434539
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 83.5008021279522,
+        "speed_m_s": 59.81607799343472
+      },
+      "variant": "aac64",
+      "source_sha256": "6ef19ef0ffa759d136a117993312f8a3019082bf810f8ad19c51faadd7e30f27",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 140,
+      "coverage": 0.875,
+      "best_single_trace_coverage": 0.875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09434448305630262
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 83.5008021279522,
+        "speed_m_s": 59.81607799343472
+      },
+      "variant": "aac32",
+      "source_sha256": "6ef19ef0ffa759d136a117993312f8a3019082bf810f8ad19c51faadd7e30f27",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 142,
+      "coverage": 0.8875,
+      "best_single_trace_coverage": 0.8875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09985395343615026
+    },
+    {
+      "case": {
+        "id": "flyby-500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          15,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 15,
+        "f0_hz": 83.5008021279522,
+        "speed_m_s": 59.81607799343472
+      },
+      "variant": "opus24",
+      "source_sha256": "6ef19ef0ffa759d136a117993312f8a3019082bf810f8ad19c51faadd7e30f27",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 129,
+      "coverage": 0.80625,
+      "best_single_trace_coverage": 0.4625,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.1742617817113022
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.71307823625384,
+        "speed_m_s": 70.71186860717636
+      },
+      "variant": "pcm",
+      "source_sha256": "c24c58f6d16e10945d4b1fc5cb5fbd6ae6a0ed8e9de49725d3b813dd5aae22c2",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 127,
+      "coverage": 0.79375,
+      "best_single_trace_coverage": 0.45,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.11431455140317957
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.71307823625384,
+        "speed_m_s": 70.71186860717636
+      },
+      "variant": "aac64",
+      "source_sha256": "c24c58f6d16e10945d4b1fc5cb5fbd6ae6a0ed8e9de49725d3b813dd5aae22c2",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 127,
+      "coverage": 0.79375,
+      "best_single_trace_coverage": 0.45,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.10879977248964935
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.71307823625384,
+        "speed_m_s": 70.71186860717636
+      },
+      "variant": "aac32",
+      "source_sha256": "c24c58f6d16e10945d4b1fc5cb5fbd6ae6a0ed8e9de49725d3b813dd5aae22c2",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 117,
+      "coverage": 0.73125,
+      "best_single_trace_coverage": 0.425,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.14794455020872244
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          0
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.71307823625384,
+        "speed_m_s": 70.71186860717636
+      },
+      "variant": "opus24",
+      "source_sha256": "c24c58f6d16e10945d4b1fc5cb5fbd6ae6a0ed8e9de49725d3b813dd5aae22c2",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 122,
+      "coverage": 0.7625,
+      "best_single_trace_coverage": 0.43125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.11664636589396929
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.45936708724813,
+        "speed_m_s": 82.51054239759313
+      },
+      "variant": "pcm",
+      "source_sha256": "4721e6904e2c781db5fd5623092ba86108f9d7eb9b2b0b7cfa671e1915776966",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 128,
+      "coverage": 0.8,
+      "best_single_trace_coverage": 0.4375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.14652640054747051
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.45936708724813,
+        "speed_m_s": 82.51054239759313
+      },
+      "variant": "aac64",
+      "source_sha256": "4721e6904e2c781db5fd5623092ba86108f9d7eb9b2b0b7cfa671e1915776966",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 130,
+      "coverage": 0.8125,
+      "best_single_trace_coverage": 0.4375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.14847008118703034
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.45936708724813,
+        "speed_m_s": 82.51054239759313
+      },
+      "variant": "aac32",
+      "source_sha256": "4721e6904e2c781db5fd5623092ba86108f9d7eb9b2b0b7cfa671e1915776966",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 111,
+      "coverage": 0.69375,
+      "best_single_trace_coverage": 0.43125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.15237495038985058
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          1
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 129.45936708724813,
+        "speed_m_s": 82.51054239759313
+      },
+      "variant": "opus24",
+      "source_sha256": "4721e6904e2c781db5fd5623092ba86108f9d7eb9b2b0b7cfa671e1915776966",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 118,
+      "coverage": 0.7375,
+      "best_single_trace_coverage": 0.4125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.14544180754773772
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 96.7316580120482,
+        "speed_m_s": 80.06257322459552
+      },
+      "variant": "pcm",
+      "source_sha256": "8a9266e6dba239f1802ecf8f133d9281b09a5ddd1de44053bbbd91b5c6255822",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 134,
+      "coverage": 0.8375,
+      "best_single_trace_coverage": 0.46875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.1671116360147139
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 96.7316580120482,
+        "speed_m_s": 80.06257322459552
+      },
+      "variant": "aac64",
+      "source_sha256": "8a9266e6dba239f1802ecf8f133d9281b09a5ddd1de44053bbbd91b5c6255822",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 135,
+      "coverage": 0.84375,
+      "best_single_trace_coverage": 0.475,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.18659229055698057
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 96.7316580120482,
+        "speed_m_s": 80.06257322459552
+      },
+      "variant": "aac32",
+      "source_sha256": "8a9266e6dba239f1802ecf8f133d9281b09a5ddd1de44053bbbd91b5c6255822",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 129,
+      "coverage": 0.80625,
+      "best_single_trace_coverage": 0.46875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.17401964329971537
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          2
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 96.7316580120482,
+        "speed_m_s": 80.06257322459552
+      },
+      "variant": "opus24",
+      "source_sha256": "8a9266e6dba239f1802ecf8f133d9281b09a5ddd1de44053bbbd91b5c6255822",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 129,
+      "coverage": 0.80625,
+      "best_single_trace_coverage": 0.4625,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.1253806424121476
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 128.0737783665867,
+        "speed_m_s": 71.45752557666299
+      },
+      "variant": "pcm",
+      "source_sha256": "7a653827b1772c069f75d57634846235ac90f44c9c7509b9723306bccc9ef32a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 130,
+      "coverage": 0.8125,
+      "best_single_trace_coverage": 0.4875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.1105019800079823
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 128.0737783665867,
+        "speed_m_s": 71.45752557666299
+      },
+      "variant": "aac64",
+      "source_sha256": "7a653827b1772c069f75d57634846235ac90f44c9c7509b9723306bccc9ef32a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 137,
+      "coverage": 0.85625,
+      "best_single_trace_coverage": 0.4875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.13333011329252803
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 128.0737783665867,
+        "speed_m_s": 71.45752557666299
+      },
+      "variant": "aac32",
+      "source_sha256": "7a653827b1772c069f75d57634846235ac90f44c9c7509b9723306bccc9ef32a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 125,
+      "coverage": 0.78125,
+      "best_single_trace_coverage": 0.4375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.08733767609207112
+    },
+    {
+      "case": {
+        "id": "flyby-500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          500,
+          21,
+          3
+        ],
+        "distance_m": 500,
+        "cn0_dbhz": 21,
+        "f0_hz": 128.0737783665867,
+        "speed_m_s": 71.45752557666299
+      },
+      "variant": "opus24",
+      "source_sha256": "7a653827b1772c069f75d57634846235ac90f44c9c7509b9723306bccc9ef32a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 130,
+      "coverage": 0.8125,
+      "best_single_trace_coverage": 0.4875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.10733416041464282
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 117.76609990298284,
+        "speed_m_s": 56.62125880820889
+      },
+      "variant": "pcm",
+      "source_sha256": "7a919d487d182674facb57d96b909fab98259b965697614443009bda96cbfd56",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 44,
+      "coverage": 0.275,
+      "best_single_trace_coverage": 0.275,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.1002043287819215
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 117.76609990298284,
+        "speed_m_s": 56.62125880820889
+      },
+      "variant": "aac64",
+      "source_sha256": "7a919d487d182674facb57d96b909fab98259b965697614443009bda96cbfd56",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 43,
+      "coverage": 0.26875,
+      "best_single_trace_coverage": 0.26875,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.10074552733146988
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 117.76609990298284,
+        "speed_m_s": 56.62125880820889
+      },
+      "variant": "aac32",
+      "source_sha256": "7a919d487d182674facb57d96b909fab98259b965697614443009bda96cbfd56",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 43,
+      "coverage": 0.26875,
+      "best_single_trace_coverage": 0.26875,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.10110717358638256
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 117.76609990298284,
+        "speed_m_s": 56.62125880820889
+      },
+      "variant": "opus24",
+      "source_sha256": "7a919d487d182674facb57d96b909fab98259b965697614443009bda96cbfd56",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 36,
+      "coverage": 0.225,
+      "best_single_trace_coverage": 0.225,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.09676719695379103
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 113.11026505689303,
+        "speed_m_s": 88.05120501378127
+      },
+      "variant": "pcm",
+      "source_sha256": "ec09d50eae807a945a4e25f63b6fb24ed5edfc1aed5791d9494331de6efe553a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 113.11026505689303,
+        "speed_m_s": 88.05120501378127
+      },
+      "variant": "aac64",
+      "source_sha256": "ec09d50eae807a945a4e25f63b6fb24ed5edfc1aed5791d9494331de6efe553a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 31,
+      "coverage": 0.19375,
+      "best_single_trace_coverage": 0.19375,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.1852911323222746
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 113.11026505689303,
+        "speed_m_s": 88.05120501378127
+      },
+      "variant": "aac32",
+      "source_sha256": "ec09d50eae807a945a4e25f63b6fb24ed5edfc1aed5791d9494331de6efe553a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 113.11026505689303,
+        "speed_m_s": 88.05120501378127
+      },
+      "variant": "opus24",
+      "source_sha256": "ec09d50eae807a945a4e25f63b6fb24ed5edfc1aed5791d9494331de6efe553a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 97.27730032951152,
+        "speed_m_s": 68.56286579752869
+      },
+      "variant": "pcm",
+      "source_sha256": "0bea4248d761ed461a7870fe4a464675ea56fc13be4a90c67cedea5822d0d3dd",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 67,
+      "coverage": 0.41875,
+      "best_single_trace_coverage": 0.41875,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.11504744500054259
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 97.27730032951152,
+        "speed_m_s": 68.56286579752869
+      },
+      "variant": "aac64",
+      "source_sha256": "0bea4248d761ed461a7870fe4a464675ea56fc13be4a90c67cedea5822d0d3dd",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 68,
+      "coverage": 0.425,
+      "best_single_trace_coverage": 0.425,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.11731216502782359
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 97.27730032951152,
+        "speed_m_s": 68.56286579752869
+      },
+      "variant": "aac32",
+      "source_sha256": "0bea4248d761ed461a7870fe4a464675ea56fc13be4a90c67cedea5822d0d3dd",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 69,
+      "coverage": 0.43125,
+      "best_single_trace_coverage": 0.43125,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.12571635451434537
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 97.27730032951152,
+        "speed_m_s": 68.56286579752869
+      },
+      "variant": "opus24",
+      "source_sha256": "0bea4248d761ed461a7870fe4a464675ea56fc13be4a90c67cedea5822d0d3dd",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 69,
+      "coverage": 0.43125,
+      "best_single_trace_coverage": 0.43125,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.12404301651044998
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 78.73107346248865,
+        "speed_m_s": 63.57310951441178
+      },
+      "variant": "pcm",
+      "source_sha256": "044c996bcbe1b7f93be9c747a4676e341b28cc964c9832954cb05ea9a76ec632",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 32,
+      "coverage": 0.2,
+      "best_single_trace_coverage": 0.2,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.08234968348622863
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 78.73107346248865,
+        "speed_m_s": 63.57310951441178
+      },
+      "variant": "aac64",
+      "source_sha256": "044c996bcbe1b7f93be9c747a4676e341b28cc964c9832954cb05ea9a76ec632",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 30,
+      "coverage": 0.1875,
+      "best_single_trace_coverage": 0.1875,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.07867892816324099
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 78.73107346248865,
+        "speed_m_s": 63.57310951441178
+      },
+      "variant": "aac32",
+      "source_sha256": "044c996bcbe1b7f93be9c747a4676e341b28cc964c9832954cb05ea9a76ec632",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0,
+      "eligible_frames": 160,
+      "matched_frames": 0,
+      "coverage": 0.0,
+      "best_single_trace_coverage": 0.0,
+      "recovered": false,
+      "matched_frequency_rms_hz": null
+    },
+    {
+      "case": {
+        "id": "flyby-1500-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          9,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 9,
+        "f0_hz": 78.73107346248865,
+        "speed_m_s": 63.57310951441178
+      },
+      "variant": "opus24",
+      "source_sha256": "044c996bcbe1b7f93be9c747a4676e341b28cc964c9832954cb05ea9a76ec632",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 30,
+      "coverage": 0.1875,
+      "best_single_trace_coverage": 0.1875,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.07890137894387314
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 100.74518238071624,
+        "speed_m_s": 67.08374956078289
+      },
+      "variant": "pcm",
+      "source_sha256": "dfe9608722d68935ac2c218fe37d8a0f0834c74fe6f84cb14f76cb8abf965ec5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05204314237591767
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 100.74518238071624,
+        "speed_m_s": 67.08374956078289
+      },
+      "variant": "aac64",
+      "source_sha256": "dfe9608722d68935ac2c218fe37d8a0f0834c74fe6f84cb14f76cb8abf965ec5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05102201306652288
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 100.74518238071624,
+        "speed_m_s": 67.08374956078289
+      },
+      "variant": "aac32",
+      "source_sha256": "dfe9608722d68935ac2c218fe37d8a0f0834c74fe6f84cb14f76cb8abf965ec5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05200608785947491
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 100.74518238071624,
+        "speed_m_s": 67.08374956078289
+      },
+      "variant": "opus24",
+      "source_sha256": "dfe9608722d68935ac2c218fe37d8a0f0834c74fe6f84cb14f76cb8abf965ec5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05511221379649718
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 121.775695557218,
+        "speed_m_s": 75.84726564723765
+      },
+      "variant": "pcm",
+      "source_sha256": "f928d46b47d5d3d5f3aedaed8758f7f86962cf8f21e575f466bc0075f99d7077",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 159,
+      "coverage": 0.99375,
+      "best_single_trace_coverage": 0.58125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09838347206157975
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 121.775695557218,
+        "speed_m_s": 75.84726564723765
+      },
+      "variant": "aac64",
+      "source_sha256": "f928d46b47d5d3d5f3aedaed8758f7f86962cf8f21e575f466bc0075f99d7077",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 159,
+      "coverage": 0.99375,
+      "best_single_trace_coverage": 0.58125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09969081533550032
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 121.775695557218,
+        "speed_m_s": 75.84726564723765
+      },
+      "variant": "aac32",
+      "source_sha256": "f928d46b47d5d3d5f3aedaed8758f7f86962cf8f21e575f466bc0075f99d7077",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 157,
+      "coverage": 0.98125,
+      "best_single_trace_coverage": 0.7375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.11735006946604153
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 121.775695557218,
+        "speed_m_s": 75.84726564723765
+      },
+      "variant": "opus24",
+      "source_sha256": "f928d46b47d5d3d5f3aedaed8758f7f86962cf8f21e575f466bc0075f99d7077",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 157,
+      "coverage": 0.98125,
+      "best_single_trace_coverage": 0.98125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09703319719407083
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 80.8056441163503,
+        "speed_m_s": 72.76917593612743
+      },
+      "variant": "pcm",
+      "source_sha256": "f36507a00210852aa8e43ee88d3efecc83808d0860b6c380e6aabe0fff88c4b5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.053186686605168565
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 80.8056441163503,
+        "speed_m_s": 72.76917593612743
+      },
+      "variant": "aac64",
+      "source_sha256": "f36507a00210852aa8e43ee88d3efecc83808d0860b6c380e6aabe0fff88c4b5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05387179938526519
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 80.8056441163503,
+        "speed_m_s": 72.76917593612743
+      },
+      "variant": "aac32",
+      "source_sha256": "f36507a00210852aa8e43ee88d3efecc83808d0860b6c380e6aabe0fff88c4b5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05332915912171534
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 80.8056441163503,
+        "speed_m_s": 72.76917593612743
+      },
+      "variant": "opus24",
+      "source_sha256": "f36507a00210852aa8e43ee88d3efecc83808d0860b6c380e6aabe0fff88c4b5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05514709179039878
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 99.82142547600215,
+        "speed_m_s": 55.96624342219677
+      },
+      "variant": "pcm",
+      "source_sha256": "5c87c650e2a3118d666939c247fd1bf624b75f7153c547d24569f640b3ec5ba3",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05047134799816355
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 99.82142547600215,
+        "speed_m_s": 55.96624342219677
+      },
+      "variant": "aac64",
+      "source_sha256": "5c87c650e2a3118d666939c247fd1bf624b75f7153c547d24569f640b3ec5ba3",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.0529328026454667
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 99.82142547600215,
+        "speed_m_s": 55.96624342219677
+      },
+      "variant": "aac32",
+      "source_sha256": "5c87c650e2a3118d666939c247fd1bf624b75f7153c547d24569f640b3ec5ba3",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04999379645765467
+    },
+    {
+      "case": {
+        "id": "flyby-1500-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          15,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 15,
+        "f0_hz": 99.82142547600215,
+        "speed_m_s": 55.96624342219677
+      },
+      "variant": "opus24",
+      "source_sha256": "5c87c650e2a3118d666939c247fd1bf624b75f7153c547d24569f640b3ec5ba3",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04951026656829136
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 125.38356963009582,
+        "speed_m_s": 72.72962750094914
+      },
+      "variant": "pcm",
+      "source_sha256": "f685d1a36456732c6918309b94aa0246d8539fb68ff1a274c585b76723e40d02",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.035239318788627426
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 125.38356963009582,
+        "speed_m_s": 72.72962750094914
+      },
+      "variant": "aac64",
+      "source_sha256": "f685d1a36456732c6918309b94aa0246d8539fb68ff1a274c585b76723e40d02",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.03596693970652734
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 125.38356963009582,
+        "speed_m_s": 72.72962750094914
+      },
+      "variant": "aac32",
+      "source_sha256": "f685d1a36456732c6918309b94aa0246d8539fb68ff1a274c585b76723e40d02",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04581396666621658
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          0
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 125.38356963009582,
+        "speed_m_s": 72.72962750094914
+      },
+      "variant": "opus24",
+      "source_sha256": "f685d1a36456732c6918309b94aa0246d8539fb68ff1a274c585b76723e40d02",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.036767118140592484
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.08576984594879,
+        "speed_m_s": 87.57952924045335
+      },
+      "variant": "pcm",
+      "source_sha256": "becee1cf07b0fa8b796440b5fe2bb5fb70e9cb1bcbbb2008bbcc9e4269a635b4",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.043387748815065366
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.08576984594879,
+        "speed_m_s": 87.57952924045335
+      },
+      "variant": "aac64",
+      "source_sha256": "becee1cf07b0fa8b796440b5fe2bb5fb70e9cb1bcbbb2008bbcc9e4269a635b4",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.043273869914422086
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.08576984594879,
+        "speed_m_s": 87.57952924045335
+      },
+      "variant": "aac32",
+      "source_sha256": "becee1cf07b0fa8b796440b5fe2bb5fb70e9cb1bcbbb2008bbcc9e4269a635b4",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.044633096413488456
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          1
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.08576984594879,
+        "speed_m_s": 87.57952924045335
+      },
+      "variant": "opus24",
+      "source_sha256": "becee1cf07b0fa8b796440b5fe2bb5fb70e9cb1bcbbb2008bbcc9e4269a635b4",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04569692619197626
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 76.07947105188218,
+        "speed_m_s": 71.16888815458265
+      },
+      "variant": "pcm",
+      "source_sha256": "ba24b7b97e5628c40e810429e5f5983a77379208318b747ee09bdccd96167412",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.02618543036564807
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 76.07947105188218,
+        "speed_m_s": 71.16888815458265
+      },
+      "variant": "aac64",
+      "source_sha256": "ba24b7b97e5628c40e810429e5f5983a77379208318b747ee09bdccd96167412",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.02623832137864821
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 76.07947105188218,
+        "speed_m_s": 71.16888815458265
+      },
+      "variant": "aac32",
+      "source_sha256": "ba24b7b97e5628c40e810429e5f5983a77379208318b747ee09bdccd96167412",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.030349366285018494
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          2
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 76.07947105188218,
+        "speed_m_s": 71.16888815458265
+      },
+      "variant": "opus24",
+      "source_sha256": "ba24b7b97e5628c40e810429e5f5983a77379208318b747ee09bdccd96167412",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.02664522951149647
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 104.09662285319763,
+        "speed_m_s": 89.1152240457929
+      },
+      "variant": "pcm",
+      "source_sha256": "d01c3cdd8f20bbc7a7fb2eaabefe85faa7cf4160cd387451d82b38ceeb2d7c68",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05349438952481084
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 104.09662285319763,
+        "speed_m_s": 89.1152240457929
+      },
+      "variant": "aac64",
+      "source_sha256": "d01c3cdd8f20bbc7a7fb2eaabefe85faa7cf4160cd387451d82b38ceeb2d7c68",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05516773081641013
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 104.09662285319763,
+        "speed_m_s": 89.1152240457929
+      },
+      "variant": "aac32",
+      "source_sha256": "d01c3cdd8f20bbc7a7fb2eaabefe85faa7cf4160cd387451d82b38ceeb2d7c68",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.05679895657420998
+    },
+    {
+      "case": {
+        "id": "flyby-1500-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          1500,
+          21,
+          3
+        ],
+        "distance_m": 1500,
+        "cn0_dbhz": 21,
+        "f0_hz": 104.09662285319763,
+        "speed_m_s": 89.1152240457929
+      },
+      "variant": "opus24",
+      "source_sha256": "d01c3cdd8f20bbc7a7fb2eaabefe85faa7cf4160cd387451d82b38ceeb2d7c68",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.0529925399335075
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 101.70206240649634,
+        "speed_m_s": 69.22585275297462
+      },
+      "variant": "pcm",
+      "source_sha256": "e32dc0bcc557f3b0f822888fcb2087f6281ccbc76520e33ab1f9c812ceb80459",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 3,
+      "falling_tracks": 3,
+      "eligible_frames": 160,
+      "matched_frames": 109,
+      "coverage": 0.68125,
+      "best_single_trace_coverage": 0.58125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.08544397874148875
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 101.70206240649634,
+        "speed_m_s": 69.22585275297462
+      },
+      "variant": "aac64",
+      "source_sha256": "e32dc0bcc557f3b0f822888fcb2087f6281ccbc76520e33ab1f9c812ceb80459",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 97,
+      "coverage": 0.60625,
+      "best_single_trace_coverage": 0.53125,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.08658704298588431
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 101.70206240649634,
+        "speed_m_s": 69.22585275297462
+      },
+      "variant": "aac32",
+      "source_sha256": "e32dc0bcc557f3b0f822888fcb2087f6281ccbc76520e33ab1f9c812ceb80459",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 74,
+      "coverage": 0.4625,
+      "best_single_trace_coverage": 0.4375,
+      "recovered": false,
+      "matched_frequency_rms_hz": 0.08764412511128987
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 101.70206240649634,
+        "speed_m_s": 69.22585275297462
+      },
+      "variant": "opus24",
+      "source_sha256": "e32dc0bcc557f3b0f822888fcb2087f6281ccbc76520e33ab1f9c812ceb80459",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 99,
+      "coverage": 0.61875,
+      "best_single_trace_coverage": 0.55,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.08545212227880147
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.26763421192815,
+        "speed_m_s": 63.20982451840834
+      },
+      "variant": "pcm",
+      "source_sha256": "8aa663ed5d811c412f8083a2b4bbabd0f590703bbe62cc332fe4fa5c0953b39d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 126,
+      "coverage": 0.7875,
+      "best_single_trace_coverage": 0.54375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09253059980611004
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.26763421192815,
+        "speed_m_s": 63.20982451840834
+      },
+      "variant": "aac64",
+      "source_sha256": "8aa663ed5d811c412f8083a2b4bbabd0f590703bbe62cc332fe4fa5c0953b39d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 122,
+      "coverage": 0.7625,
+      "best_single_trace_coverage": 0.51875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.0929189307627661
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.26763421192815,
+        "speed_m_s": 63.20982451840834
+      },
+      "variant": "aac32",
+      "source_sha256": "8aa663ed5d811c412f8083a2b4bbabd0f590703bbe62cc332fe4fa5c0953b39d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 123,
+      "coverage": 0.76875,
+      "best_single_trace_coverage": 0.54375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09684706000341535
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.26763421192815,
+        "speed_m_s": 63.20982451840834
+      },
+      "variant": "opus24",
+      "source_sha256": "8aa663ed5d811c412f8083a2b4bbabd0f590703bbe62cc332fe4fa5c0953b39d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 122,
+      "coverage": 0.7625,
+      "best_single_trace_coverage": 0.51875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09900383988487396
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.91351963454734,
+        "speed_m_s": 71.72364119898756
+      },
+      "variant": "pcm",
+      "source_sha256": "ac44caab1db2f544901e4097963b123524091e24de6f92c0ccd3fe55e8955cc4",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 126,
+      "coverage": 0.7875,
+      "best_single_trace_coverage": 0.7875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.10050819704710189
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.91351963454734,
+        "speed_m_s": 71.72364119898756
+      },
+      "variant": "aac64",
+      "source_sha256": "ac44caab1db2f544901e4097963b123524091e24de6f92c0ccd3fe55e8955cc4",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 126,
+      "coverage": 0.7875,
+      "best_single_trace_coverage": 0.7875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09929624745674519
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.91351963454734,
+        "speed_m_s": 71.72364119898756
+      },
+      "variant": "aac32",
+      "source_sha256": "ac44caab1db2f544901e4097963b123524091e24de6f92c0ccd3fe55e8955cc4",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 111,
+      "coverage": 0.69375,
+      "best_single_trace_coverage": 0.6,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09707862439119662
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 70.91351963454734,
+        "speed_m_s": 71.72364119898756
+      },
+      "variant": "opus24",
+      "source_sha256": "ac44caab1db2f544901e4097963b123524091e24de6f92c0ccd3fe55e8955cc4",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 2,
+      "falling_tracks": 2,
+      "eligible_frames": 160,
+      "matched_frames": 100,
+      "coverage": 0.625,
+      "best_single_trace_coverage": 0.35625,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.09983723209870413
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 104.59238620110355,
+        "speed_m_s": 66.2670623324455
+      },
+      "variant": "pcm",
+      "source_sha256": "c42d7c019957e011fc63026a032b28eedb8bc83709ea8b2ca30eda24a37b3475",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 116,
+      "coverage": 0.725,
+      "best_single_trace_coverage": 0.725,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.07177584696225912
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 104.59238620110355,
+        "speed_m_s": 66.2670623324455
+      },
+      "variant": "aac64",
+      "source_sha256": "c42d7c019957e011fc63026a032b28eedb8bc83709ea8b2ca30eda24a37b3475",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 115,
+      "coverage": 0.71875,
+      "best_single_trace_coverage": 0.71875,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.07311038235067771
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 104.59238620110355,
+        "speed_m_s": 66.2670623324455
+      },
+      "variant": "aac32",
+      "source_sha256": "c42d7c019957e011fc63026a032b28eedb8bc83709ea8b2ca30eda24a37b3475",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 97,
+      "coverage": 0.60625,
+      "best_single_trace_coverage": 0.60625,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.08011010378215276
+    },
+    {
+      "case": {
+        "id": "flyby-3000-9-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          9,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 9,
+        "f0_hz": 104.59238620110355,
+        "speed_m_s": 66.2670623324455
+      },
+      "variant": "opus24",
+      "source_sha256": "c42d7c019957e011fc63026a032b28eedb8bc83709ea8b2ca30eda24a37b3475",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 111,
+      "coverage": 0.69375,
+      "best_single_trace_coverage": 0.69375,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.07367155156879711
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 105.74996872074337,
+        "speed_m_s": 52.43405477904268
+      },
+      "variant": "pcm",
+      "source_sha256": "0592256feb60ac9e8253e38c66a9d83d3370944dfd8f33ed234f3cda55f8ea69",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04297725321961494
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 105.74996872074337,
+        "speed_m_s": 52.43405477904268
+      },
+      "variant": "aac64",
+      "source_sha256": "0592256feb60ac9e8253e38c66a9d83d3370944dfd8f33ed234f3cda55f8ea69",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04305595447451982
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 105.74996872074337,
+        "speed_m_s": 52.43405477904268
+      },
+      "variant": "aac32",
+      "source_sha256": "0592256feb60ac9e8253e38c66a9d83d3370944dfd8f33ed234f3cda55f8ea69",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.044536634430154556
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 105.74996872074337,
+        "speed_m_s": 52.43405477904268
+      },
+      "variant": "opus24",
+      "source_sha256": "0592256feb60ac9e8253e38c66a9d83d3370944dfd8f33ed234f3cda55f8ea69",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04575710769428337
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 115.38874182122532,
+        "speed_m_s": 68.10946043021264
+      },
+      "variant": "pcm",
+      "source_sha256": "5e03069fd716ca4064ce94dc1633b2b9373439878ba6c71b97eb928fc398c28d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.035424276878400184
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 115.38874182122532,
+        "speed_m_s": 68.10946043021264
+      },
+      "variant": "aac64",
+      "source_sha256": "5e03069fd716ca4064ce94dc1633b2b9373439878ba6c71b97eb928fc398c28d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.036405613740739896
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 115.38874182122532,
+        "speed_m_s": 68.10946043021264
+      },
+      "variant": "aac32",
+      "source_sha256": "5e03069fd716ca4064ce94dc1633b2b9373439878ba6c71b97eb928fc398c28d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.03831474999347721
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 115.38874182122532,
+        "speed_m_s": 68.10946043021264
+      },
+      "variant": "opus24",
+      "source_sha256": "5e03069fd716ca4064ce94dc1633b2b9373439878ba6c71b97eb928fc398c28d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.03585692910328708
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 84.56330071452165,
+        "speed_m_s": 78.93409083458798
+      },
+      "variant": "pcm",
+      "source_sha256": "eb994d4fbb1214a7b45737906da0905746f48d198b9f88f741dd8084788469ff",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04415547395739336
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 84.56330071452165,
+        "speed_m_s": 78.93409083458798
+      },
+      "variant": "aac64",
+      "source_sha256": "eb994d4fbb1214a7b45737906da0905746f48d198b9f88f741dd8084788469ff",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04605696906376871
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 84.56330071452165,
+        "speed_m_s": 78.93409083458798
+      },
+      "variant": "aac32",
+      "source_sha256": "eb994d4fbb1214a7b45737906da0905746f48d198b9f88f741dd8084788469ff",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.04637232886425446
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 84.56330071452165,
+        "speed_m_s": 78.93409083458798
+      },
+      "variant": "opus24",
+      "source_sha256": "eb994d4fbb1214a7b45737906da0905746f48d198b9f88f741dd8084788469ff",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.044370376206509736
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.17713421778451,
+        "speed_m_s": 89.48505618849234
+      },
+      "variant": "pcm",
+      "source_sha256": "c05dd22ad620f236b827aac1a383d57778e0553df4fd1c77502ab2456835cf5b",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.061407589997599536
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.17713421778451,
+        "speed_m_s": 89.48505618849234
+      },
+      "variant": "aac64",
+      "source_sha256": "c05dd22ad620f236b827aac1a383d57778e0553df4fd1c77502ab2456835cf5b",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.062077850446883846
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.17713421778451,
+        "speed_m_s": 89.48505618849234
+      },
+      "variant": "aac32",
+      "source_sha256": "c05dd22ad620f236b827aac1a383d57778e0553df4fd1c77502ab2456835cf5b",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.06376430192090193
+    },
+    {
+      "case": {
+        "id": "flyby-3000-15-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          15,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 15,
+        "f0_hz": 109.17713421778451,
+        "speed_m_s": 89.48505618849234
+      },
+      "variant": "opus24",
+      "source_sha256": "c05dd22ad620f236b827aac1a383d57778e0553df4fd1c77502ab2456835cf5b",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.06190435474723942
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 74.95544278646791,
+        "speed_m_s": 88.01142720754613
+      },
+      "variant": "pcm",
+      "source_sha256": "41bcbee3eeaff51aceb550f92bc726eefd6ded36cda3e559ed2ba7c6e0fe77bb",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.026353613523495693
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 74.95544278646791,
+        "speed_m_s": 88.01142720754613
+      },
+      "variant": "aac64",
+      "source_sha256": "41bcbee3eeaff51aceb550f92bc726eefd6ded36cda3e559ed2ba7c6e0fe77bb",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.024445647916320756
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 74.95544278646791,
+        "speed_m_s": 88.01142720754613
+      },
+      "variant": "aac32",
+      "source_sha256": "41bcbee3eeaff51aceb550f92bc726eefd6ded36cda3e559ed2ba7c6e0fe77bb",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.028673627726790066
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-0",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          0
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 74.95544278646791,
+        "speed_m_s": 88.01142720754613
+      },
+      "variant": "opus24",
+      "source_sha256": "41bcbee3eeaff51aceb550f92bc726eefd6ded36cda3e559ed2ba7c6e0fe77bb",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.027637881168488383
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 93.4577016747084,
+        "speed_m_s": 69.47045836938952
+      },
+      "variant": "pcm",
+      "source_sha256": "2644ee1979b375126faf12293e7ccc205936454f6c303a2253cf4e470d3c848d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.024886238891691292
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 93.4577016747084,
+        "speed_m_s": 69.47045836938952
+      },
+      "variant": "aac64",
+      "source_sha256": "2644ee1979b375126faf12293e7ccc205936454f6c303a2253cf4e470d3c848d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.025435788661929404
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 93.4577016747084,
+        "speed_m_s": 69.47045836938952
+      },
+      "variant": "aac32",
+      "source_sha256": "2644ee1979b375126faf12293e7ccc205936454f6c303a2253cf4e470d3c848d",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.025421383998720126
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-1",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          1
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 93.4577016747084,
+        "speed_m_s": 69.47045836938952
+      },
+      "variant": "opus24",
+      "source_sha256": "2644ee1979b375126faf12293e7ccc205936454f6c303a2253cf4e470d3c848d",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.025930428417963593
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.11228550454933,
+        "speed_m_s": 53.97495260141723
+      },
+      "variant": "pcm",
+      "source_sha256": "ae767877fa0dce01b9760335209798b23c430836475f439600802d7ef68faa92",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.024753444921902474
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.11228550454933,
+        "speed_m_s": 53.97495260141723
+      },
+      "variant": "aac64",
+      "source_sha256": "ae767877fa0dce01b9760335209798b23c430836475f439600802d7ef68faa92",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.023905689009953345
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.11228550454933,
+        "speed_m_s": 53.97495260141723
+      },
+      "variant": "aac32",
+      "source_sha256": "ae767877fa0dce01b9760335209798b23c430836475f439600802d7ef68faa92",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.025027423829190043
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-2",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          2
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 98.11228550454933,
+        "speed_m_s": 53.97495260141723
+      },
+      "variant": "opus24",
+      "source_sha256": "ae767877fa0dce01b9760335209798b23c430836475f439600802d7ef68faa92",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.02530955593622871
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 122.66439442086434,
+        "speed_m_s": 70.3061384314605
+      },
+      "variant": "pcm",
+      "source_sha256": "67c9a58e87f020fd84e15b02d9c885abaf88747f5597d676c614b4be8eb7f7ae",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.023504124595340646
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 122.66439442086434,
+        "speed_m_s": 70.3061384314605
+      },
+      "variant": "aac64",
+      "source_sha256": "67c9a58e87f020fd84e15b02d9c885abaf88747f5597d676c614b4be8eb7f7ae",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.024524783915830795
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 122.66439442086434,
+        "speed_m_s": 70.3061384314605
+      },
+      "variant": "aac32",
+      "source_sha256": "67c9a58e87f020fd84e15b02d9c885abaf88747f5597d676c614b4be8eb7f7ae",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.026924350884467232
+    },
+    {
+      "case": {
+        "id": "flyby-3000-21-3",
+        "kind": "flyby",
+        "seed": [
+          41207,
+          3000,
+          21,
+          3
+        ],
+        "distance_m": 3000,
+        "cn0_dbhz": 21,
+        "f0_hz": 122.66439442086434,
+        "speed_m_s": 70.3061384314605
+      },
+      "variant": "opus24",
+      "source_sha256": "67c9a58e87f020fd84e15b02d9c885abaf88747f5597d676c614b4be8eb7f7ae",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1,
+      "eligible_frames": 160,
+      "matched_frames": 160,
+      "coverage": 1.0,
+      "best_single_trace_coverage": 1.0,
+      "recovered": true,
+      "matched_frequency_rms_hz": 0.024053001445866383
+    },
+    {
+      "case": {
+        "id": "noise-0",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          0
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "pcm",
+      "source_sha256": "78c859a05e0f30826dc59fe59d9c3240cf8782c06faf88321efdc7852a147745",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-0",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          0
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac64",
+      "source_sha256": "78c859a05e0f30826dc59fe59d9c3240cf8782c06faf88321efdc7852a147745",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-0",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          0
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac32",
+      "source_sha256": "78c859a05e0f30826dc59fe59d9c3240cf8782c06faf88321efdc7852a147745",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-0",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          0
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "opus24",
+      "source_sha256": "78c859a05e0f30826dc59fe59d9c3240cf8782c06faf88321efdc7852a147745",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-1",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          1
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "pcm",
+      "source_sha256": "8dd94b9113c8f4b1614cc848ee88b71f4cf20fbda4360eb02094f66ad88582b7",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-1",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          1
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac64",
+      "source_sha256": "8dd94b9113c8f4b1614cc848ee88b71f4cf20fbda4360eb02094f66ad88582b7",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-1",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          1
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac32",
+      "source_sha256": "8dd94b9113c8f4b1614cc848ee88b71f4cf20fbda4360eb02094f66ad88582b7",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-1",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          1
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "opus24",
+      "source_sha256": "8dd94b9113c8f4b1614cc848ee88b71f4cf20fbda4360eb02094f66ad88582b7",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-2",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          2
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "pcm",
+      "source_sha256": "4b08e08e7fda5664d74d25fe20ea7ec7f8e3a499bc5e99f5e42b318f2d75f3cc",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-2",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          2
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac64",
+      "source_sha256": "4b08e08e7fda5664d74d25fe20ea7ec7f8e3a499bc5e99f5e42b318f2d75f3cc",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-2",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          2
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac32",
+      "source_sha256": "4b08e08e7fda5664d74d25fe20ea7ec7f8e3a499bc5e99f5e42b318f2d75f3cc",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-2",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          2
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "opus24",
+      "source_sha256": "4b08e08e7fda5664d74d25fe20ea7ec7f8e3a499bc5e99f5e42b318f2d75f3cc",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-3",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          3
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "pcm",
+      "source_sha256": "10c002ab4b70b9ffd78660e41a02cf595d1904a00766ea79c47906f6f544772c",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-3",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          3
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac64",
+      "source_sha256": "10c002ab4b70b9ffd78660e41a02cf595d1904a00766ea79c47906f6f544772c",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-3",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          3
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "aac32",
+      "source_sha256": "10c002ab4b70b9ffd78660e41a02cf595d1904a00766ea79c47906f6f544772c",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "noise-3",
+        "kind": "noise",
+        "seed": [
+          41208,
+          0,
+          3
+        ],
+        "cn0_dbhz": null
+      },
+      "variant": "opus24",
+      "source_sha256": "10c002ab4b70b9ffd78660e41a02cf595d1904a00766ea79c47906f6f544772c",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 0,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-0",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "b0836d32d1a8feaf1834c698d0a6b693deb03e1f1aa476d23882cff8a640b3cf",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-0",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "b0836d32d1a8feaf1834c698d0a6b693deb03e1f1aa476d23882cff8a640b3cf",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-0",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "b0836d32d1a8feaf1834c698d0a6b693deb03e1f1aa476d23882cff8a640b3cf",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-0",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "b0836d32d1a8feaf1834c698d0a6b693deb03e1f1aa476d23882cff8a640b3cf",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-1",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "7394fc49106c4596ff2a04daad79654c517ba92e5ef6005a795e5d69d561d3bf",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-1",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "7394fc49106c4596ff2a04daad79654c517ba92e5ef6005a795e5d69d561d3bf",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-1",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "7394fc49106c4596ff2a04daad79654c517ba92e5ef6005a795e5d69d561d3bf",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-1",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "7394fc49106c4596ff2a04daad79654c517ba92e5ef6005a795e5d69d561d3bf",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-2",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "0b0620ba9082f41cfca11030a631e3df5591d75b44b182899a8da6d0f82289c5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-2",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "0b0620ba9082f41cfca11030a631e3df5591d75b44b182899a8da6d0f82289c5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-2",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "0b0620ba9082f41cfca11030a631e3df5591d75b44b182899a8da6d0f82289c5",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-2",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "0b0620ba9082f41cfca11030a631e3df5591d75b44b182899a8da6d0f82289c5",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-3",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "476c20223dc02aa90036713bdecbbdd40ca69655882b9effa7c4e567b69f18f2",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-3",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "476c20223dc02aa90036713bdecbbdd40ca69655882b9effa7c4e567b69f18f2",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-3",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "476c20223dc02aa90036713bdecbbdd40ca69655882b9effa7c4e567b69f18f2",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "stationary-3",
+        "kind": "stationary",
+        "seed": [
+          41208,
+          1,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "476c20223dc02aa90036713bdecbbdd40ca69655882b9effa7c4e567b69f18f2",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 0
+    },
+    {
+      "case": {
+        "id": "machinery-0",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "b4f78ba1c3e848a361f7370491d329e49b391e742886ff0b1422d4486f057412",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-0",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "b4f78ba1c3e848a361f7370491d329e49b391e742886ff0b1422d4486f057412",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-0",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "b4f78ba1c3e848a361f7370491d329e49b391e742886ff0b1422d4486f057412",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-0",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          0
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "b4f78ba1c3e848a361f7370491d329e49b391e742886ff0b1422d4486f057412",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-1",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "e972f0171c9f76b2ce689ecf54f78a0ce62396e89c4856c2414e2ca23ca39d2a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-1",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "e972f0171c9f76b2ce689ecf54f78a0ce62396e89c4856c2414e2ca23ca39d2a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-1",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "e972f0171c9f76b2ce689ecf54f78a0ce62396e89c4856c2414e2ca23ca39d2a",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-1",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          1
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "e972f0171c9f76b2ce689ecf54f78a0ce62396e89c4856c2414e2ca23ca39d2a",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-2",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "a22695314ecd4474ff5ce313c53ad4aaae4cd532f028bb16d060f0ccebd06710",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-2",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "a22695314ecd4474ff5ce313c53ad4aaae4cd532f028bb16d060f0ccebd06710",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-2",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "a22695314ecd4474ff5ce313c53ad4aaae4cd532f028bb16d060f0ccebd06710",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-2",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          2
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "a22695314ecd4474ff5ce313c53ad4aaae4cd532f028bb16d060f0ccebd06710",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-3",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "pcm",
+      "source_sha256": "85a00ac544ef4a719af2eabfcadf54c0c51cd91079f792eb0e14b2dec5ce3299",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "pcm_f32le",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": null
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-3",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac64",
+      "source_sha256": "85a00ac544ef4a719af2eabfcadf54c0c51cd91079f792eb0e14b2dec5ce3299",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-3",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "aac32",
+      "source_sha256": "85a00ac544ef4a719af2eabfcadf54c0c51cd91079f792eb0e14b2dec5ce3299",
+      "sample_count": 140032,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "aac",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    },
+    {
+      "case": {
+        "id": "machinery-3",
+        "kind": "machinery",
+        "seed": [
+          41208,
+          2,
+          3
+        ],
+        "cn0_dbhz": 18
+      },
+      "variant": "opus24",
+      "source_sha256": "85a00ac544ef4a719af2eabfcadf54c0c51cd91079f792eb0e14b2dec5ce3299",
+      "sample_count": 140000,
+      "sample_rate_hz": 2000,
+      "stream": {
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "start_time_s": "0.000000"
+      },
+      "total_tracks": 1,
+      "falling_tracks": 1
+    }
+  ]
+}

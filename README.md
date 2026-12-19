@@ -101,6 +101,12 @@ See [trace computation microbenchmarks](docs/TRACK_PERFORMANCE.md) for the
 independent equivalence checks and timing results. Full-audio throughput has
 not been measured.
 
+## Independent compression audit
+
+See [the paired synthetic compression audit](audits/compression/README.md)
+for 192 candidate-recovery analyses across four audio conditions. No detector
+changes or new dependencies. This audit is not field validation.
+
 ## Scope and privacy
 
 This project detects signals. It does not calculate where a recording was made,
